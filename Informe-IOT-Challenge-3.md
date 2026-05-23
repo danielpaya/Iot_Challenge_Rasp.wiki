@@ -4,7 +4,7 @@
 <blockquote>
 <p><strong>Universidad de La Sabana · Facultad de Ingeniería · Asignatura: Internet de las Cosas (IoT 2026-1)</strong><br>
 <strong>Challenge #3 — Fecha límite: 25 de mayo de 2026</strong><br>
-<strong>Repositorio:</strong> <code>https://github.com/&lt;org&gt;/aira-chia-iot</code> · <strong>GitHub Pages:</strong> <code>https://&lt;org&gt;.github.io/aira-chia-iot</code></p>
+
 </blockquote>
 <hr>
 <h2>Tabla de Contenidos</h2>
