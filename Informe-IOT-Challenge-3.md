@@ -138,12 +138,13 @@ Docente | @juanmalk
 
 ### 1.1 Tabla de Co-evaluación del Equipo
 
+### 1.1 Tabla de Co-evaluación del Equipo
+
 | # | Integrante | Rol Principal | Contribuciones Técnicas Principales |
 |---|---|---|---|
-| 1 | *(Integrante 1 — Hardware)* | Ingeniero de Hardware y Firmware | Selección, conexión y calibración básica del ESP32, BME280, MQ135 y PMS5003. Desarrollo del firmware `esp/prueba.ino`, incluyendo la lógica FreeRTOS de doble núcleo, manejo del Mutex y el servidor web embebido local. Diseño del esquemático de interconexión de componentes. |
-| 2 | *(Integrante 2 — Gateway)* | Ingeniero de Edge Computing | Configuración de la Raspberry Pi 4 como Gateway IoT. Instalación y parametrización del broker Mosquitto. Desarrollo y mantenimiento del script orquestador `gateway_local.py`. Configuración del almacenamiento en SQLite con modo WAL y demonización del servicio con systemd. |
-| 3 | *(Integrante 3 — Cloud)* | Ingeniero de Integración Cloud | Configuración de la cuenta e integración con Ubidots (MQTT Cloud). Configuración del proyecto en Supabase (tablas, Row-Level Security y API keys). Gestión segura de variables de entorno (`.env`). Despliegue de la visualización en GitHub Pages. |
-| 4 | *(Integrante 4 — Frontend/QA)* | Ingeniero de Frontend y QA | Desarrollo del dashboard en GitHub Pages (HTML/CSS/JS). Integración de la Web Speech API para alarmas de voz. Diseño e implementación del módulo AIRA (Gemini API). Redacción de la Wiki, protocolo de pruebas y validación funcional del sistema completo. |
+| 1 | Juanita Parra Suárez | Ingeniería de Frontend, Documentación y QA | Coordinación de los diagramas funcionales de arquitectura global. Diseño del tablero de control global en la nube con vistas responsive para móvil y computador, histórico reciente y botones de silenciado remoto protegidos por autenticación. Estructuración del documento final de ingeniería y revisión del material visual de sustentación en inglés. Redacción de las tres actas de reunión del equipo. |
+| 2 | Daniel Pallares Aguirre | Ingeniería de Edge Computing y Backend | Análisis de los recursos del broker de mensajería MQTT. Configuración del script de escucha en el Gateway (Python) para almacenar de forma consistente los datos en la base de datos local. Optimización de queries de base de datos SQLite. Integración del módulo de IA con parámetros predictivos en el backend para proyectar tendencias temporales y generar alertas preventivas. |
+| 3 | Juan Sebastián Ulloa | Ingeniería de Hardware y Firmware (ESP32) | Definición de la estructura JSON que empaqueta las variables ambientales (PM1, PM2.5, PM10, NH3, temperatura, humedad, presión). Implementación de la publicación de mensajes MQTT desde el cliente embebido en el ESP32 hacia el Gateway. Pruebas de latencia en la publicación MQTT y pruebas globales de estrés simulando humo e inyecciones de datos, confirmando propagación al dashboard en menos de 2 segundos. Consolidación del código y empaquetado final del proyecto (.zip). |
 
 ---
 
