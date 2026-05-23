@@ -1535,19 +1535,19 @@ El equipo validó las respuestas de IA mediante los siguientes mecanismos:
 
 Enlace al video de demostración (máximo 5 minutos, reproducible directamente en Microsoft Teams):
 
-> 📹 **Video de validación del prototipo AIRA:** `[Enlace al video en Teams — <insertar URL pública de Teams>]`
+> 📹 **Video de validación del prototipo AIRA:** `[Enlace al video en Teams — <VIDEOOOOOOO>]`
 
 El video incluye: demostración del flujo completo (ESP32 → Mosquitto → Raspberry Pi → SQLite → Ubidots → GitHub Pages → AIRA), evidencia de las alarmas in-situ (LED RGB + buzzer), demostración de la alarma de voz en el navegador y una consulta al módulo AIRA con respuesta de Gemini. Todos los integrantes del equipo aparecen con cámara encendida.
 
 ### Anexo B — Enlace al Repositorio
 
-> **Repositorio GitHub:** `[[https://github.com/<org>/aira-chia-iot](https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Informe-IOT-Challenge-3/_edit)](https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Informe-IOT-Challenge-3)`  
->  **Dashboard GitHub Pages:** `[[https://<org>.github.io/aira-chia-iot](https://danielpaya.github.io/Iot_Challenge_Rasp/)](https://danielpaya.github.io/Iot_Challenge_Rasp/)`  
+> **Repositorio GitHub:** `https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Sistema-IoT-de-Monitoreo-de-Calidad-del-Aire-%E2%80%94-AIRA`
+>  **Dashboard GitHub Pages:** `https://danielpaya.github.io/Iot_Challenge_Rasp/)](https://danielpaya.github.io/Iot_Challenge_Rasp/`  
 
 
 ### Anexo C — Acta de Reunión del Equipo
 
-El acta de reunión del equipo, con los roles asignados, tareas completadas y fechas de entrega, se encuentra en el archivo `docs/acta_reunion_final.md` del repositorio.
+El acta de reunión del equipo, con los roles asignados, tareas completadas y fechas de entrega, se encuentra en el archivo `docs/acta_reunion_final.md` del repositorio. Y se encuentra adjunto en la tarea del challenge.
 
 ---
 
