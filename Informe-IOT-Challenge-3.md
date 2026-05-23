@@ -36,114 +36,16 @@ Campo | Detalle
 -- | --
 Institución | Universidad de La Sabana
 Facultad | Facultad de Ingeniería
+Integrantes | Juanita Parra Suárez, Daniel Felipe Pallares, Juan Sebastián Ulloa 
 Asignatura | Internet de las Cosas — IoT 2026-1
 Desafío | Challenge #3: Sistema IoT de Monitoreo de Calidad del Aire
 Zona de Despliegue | Área periurbana de Chía, Cundinamarca — Región Sabana Centro, Colombia
 Nombre del Sistema | AIRA (Air Intelligence & Remote Analytics)
 Fecha de Entrega | 25 de mayo de 2026, 1:15 p.m.
-Docente | Juan Manuel Aranda Lopez King
+Docente | Juan Manuel Aranda López King
 
 
-<h3>18.2 Validación de las Respuestas de IA</h3>
-<p>El equipo validó las respuestas de IA mediante los siguientes mecanismos:</p>
-<ul>
-<li><strong>Validación técnica del código:</strong> Cada fragmento de código generado o sugerido fue ejecutado en el hardware real (ESP32 + Raspberry Pi) y verificado contra los resultados esperados en la Matriz de Pruebas (Sección 16.2).</li>
-<li><strong>Validación de referencias bibliográficas:</strong> Las referencias IEEE fueron verificadas contra las fuentes originales citadas en el enunciado del Challenge (Infobae, Cambio Colombia, Greenpeace Colombia) y complementadas con fuentes adicionales de la OMS y normativa colombiana.</li>
-<li><strong>Validación de diagramas Mermaid:</strong> Cada diagrama fue renderizado localmente en VS Code con la extensión Mermaid Preview y en el editor de GitHub antes de incluirlo en la Wiki.</li>
-<li><strong>Validación de la arquitectura:</strong> La descripción de la arquitectura fue contrastada con la implementación real del código (<code>gateway_local.py</code>, <code>esp/prueba.ino</code>) para garantizar coherencia entre la documentación y el sistema desplegado.</li>
-</ul>
-<hr>
-<h2>19. Anexos y Referencias Bibliográficas (IEEE)</h2>
-<h3>Anexo A — Video Demostrativo</h3>
-<p>Enlace al video de demostración (máximo 5 minutos, reproducible directamente en Microsoft Teams):</p>
-<blockquote>
-<p>📹 <strong>Video de validación del prototipo AIRA:</strong> <code>[Enlace al video en Teams — &lt;insertar URL pública de Teams&gt;]</code></p>
-</blockquote>
-<p>El video incluye: demostración del flujo completo (ESP32 → Mosquitto → Raspberry Pi → SQLite → Ubidots → GitHub Pages → AIRA), evidencia de las alarmas in-situ (LED RGB + buzzer), demostración de la alarma de voz en el navegador y una consulta al módulo AIRA con respuesta de Gemini. Todos los integrantes del equipo aparecen con cámara encendida.</p>
-<h3>Anexo B — Enlace al Repositorio</h3>
-<blockquote>
-<p> <strong>Repositorio GitHub:</strong> <code>https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Informe-IOT-Challenge-3</code><br>
 
- <strong>
-</p>
-</blockquote>
-<h3>Anexo C — Acta de Reunión del Equipo</h3>
-<p>El acta de reunión del equipo, con los roles asignados, tareas completadas y fechas de entrega, se encuentra en el archivo <code>docs/acta_reunion_final.md</code> del repositorio.</p>
-<hr>
-<h3>Referencias Bibliográficas</h3>
-<p>[1] Infobae Colombia, "Crisis ambiental con consecuencias mortales: la contaminación del aire ya cobra miles de vidas en Colombia," <em>Infobae</em>, jun. 25, 2025. [En línea]. Disponible en: https://www.infobae.com/colombia/2025/06/25/crisis-ambiental-con-consecuencias-mortales-la-contaminacion-del-aire-ya-cobra-miles-de-vidas-en-colombia/. [Accedido: 8-feb-2026].</p>
-<p>[2] Redacción Medio Ambiente, "Detectan metales peligrosos en el aire de la sabana de Bogotá: arsénico y cromo superan umbrales," <em>Cambio Colombia</em>, oct. 25, 2025. [En línea]. Disponible en: https://cambiocolombia.com/medio-ambiente/articulo/2025/10/detectan-metales-peligrosos-en-el-aire-de-la-sabana-de-bogota-cromo-hexavalente-arsenico-y-cobalto-superan-los-umbrales-minimos-de-riesgo-carcinogenico/. [Accedido: 8-feb-2026].</p>
-<p>[3] Greenpeace Colombia, "La calidad del aire en Colombia sigue siendo una amenaza para la salud pública," <em>Greenpeace</em>, mar. 15, 2025. [En línea]. Disponible en: https://www.greenpeace.org/colombia/noticia/campanas/contaminacion/la-calidad-del-aire-en-colombia-sigue-siendo-una-amenaza-para-la-salud-publica/. [Accedido: 8-feb-2026].</p>
-<p>[4] Organización Mundial de la Salud (OMS), <em>Directrices mundiales de la OMS sobre la calidad del aire: material particulado (PM2.5 y PM10), ozono, dióxido de nitrógeno, dióxido de azufre y monóxido de carbono</em>, Ginebra: OMS, 2021. [En línea]. Disponible en: https://www.who.int/publications/i/item/9789240034228. [Accedido: 10-feb-2026].</p>
-<p>[5] E. Behera y T. Sharma, "Secondary particulate matter formation from ammonia in the atmosphere: a review," <em>Atmospheric Environment</em>, vol. 88, pp. 10–22, 2014. doi: 10.1016/j.atmosenv.2014.01.076.</p>
-<p>[6] Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM), <em>Protocolo para el monitoreo y seguimiento de la calidad del aire — Manual de diseño de sistemas de vigilancia de la calidad del aire</em>, Bogotá: IDEAM, 2010. [En línea]. Disponible en: http://www.ideam.gov.co/web/contaminacion-y-calidad-ambiental/calidad-del-aire. [Accedido: 12-feb-2026].</p>
-<p>[7] Ministerio de Ambiente y Desarrollo Sostenible de Colombia, <em>Resolución 2254 de 2017: Por la cual se adopta la norma de calidad del aire ambiente y se dictan otras disposiciones</em>, Bogotá: MADS, 2017. [En línea]. Disponible en: https://www.minambiente.gov.co/index.php/component/k2/item/8829. [Accedido: 12-feb-2026].</p>
-<p>[8] Eclipse Foundation, <em>Mosquitto — An Open Source MQTT Broker</em>, versión 2.0, 2023. [En línea]. Disponible en: https://mosquitto.org/documentation/. [Accedido: 15-feb-2026].</p>
-<p>[9] Espressif Systems, <em>ESP32 Technical Reference Manual</em>, versión 5.1, Shanghai: Espressif, 2023. [En línea]. Disponible en: https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf. [Accedido: 15-feb-2026].</p>
-<p>[10] Supabase Inc., <em>Supabase Documentation: Row Level Security</em>, 2024. [En línea]. Disponible en: https://supabase.com/docs/guides/auth/row-level-security. [Accedido: 20-feb-2026].</p>
-<p>[11] Google LLC, <em>Gemini API Documentation: Models and Parameters</em>, 2025. [En línea]. Disponible en: https://ai.google.dev/api/generate-content. [Accedido: 22-feb-2026].</p>
-<p>[12] OASIS Standards, <em>MQTT Version 3.1.1 — OASIS Standard</em>, 2014. [En línea]. Disponible en: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html. [Accedido: 23-feb-2026].</p>
-<hr>
-<blockquote>
-<p><em>Este documento constituye la Wiki técnica oficial del Challenge #3 de la asignatura Internet de las Cosas (IoT 2026-1) de la Facultad de Ingeniería de la Universidad de La Sabana. Todos los códigos, diagramas y configuraciones presentados corresponden a la implementación real del prototipo AIRA desplegado en el laboratorio. Las referencias bibliográficas siguen el estándar IEEE para documentación técnica de ingeniería.</em></p>
-</blockquote>
-<hr>
-<p><strong>Última actualización:</strong> 23 de mayo de 2026 | <strong>Versión del documento:</strong> 1.0.0</p></body></html><!--EndFragment-->
-</body>
-</html># Sistema IoT de Monitoreo de Calidad del Aire — AIRA
-
-> **Universidad de La Sabana · Facultad de Ingeniería · Asignatura: Internet de las Cosas (IoT 2026-1)**  
-> **Challenge #3 — Fecha límite: 25 de mayo de 2026**  
-> **Repositorio:** `https://github.com/<org>/aira-chia-iot` · **GitHub Pages:** `https://<org>.github.io/aira-chia-iot`
-
----
-
-## Tabla de Contenidos
-
-1. [[Portada e Información General](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#1-portada-e-informaci%C3%B3n-general)](#1-portada-e-información-general)
-2. [[Resumen Ejecutivo (Bilingüe)](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#2-resumen-ejecutivo-biling%C3%BCe)](#2-resumen-ejecutivo-bilingüe)
-3. [[Contextualización del Problema](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#3-contextualizaci%C3%B3n-del-problema)](#3-contextualización-del-problema)
-4. [[Matriz de Trazabilidad de Requerimientos](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#4-matriz-de-trazabilidad-de-requerimientos)](#4-matriz-de-trazabilidad-de-requerimientos)
-5. [[Arquitectura General](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#5-arquitectura-general)](#5-arquitectura-general)
-6. [[Diseño de Hardware](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#6-dise%C3%B1o-de-hardware)](#6-diseño-de-hardware)
-7. [[Diseño de Software Embebido](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#7-dise%C3%B1o-de-software-embebido)](#7-diseño-de-software-embebido)
-8. [[Edge Gateway — Raspberry Pi](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#8-edge-gateway--raspberry-pi)](#8-edge-gateway--raspberry-pi)
-9. [[Persistencia Local con SQLite](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#9-persistencia-local-con-sqlite)](#9-persistencia-local-con-sqlite)
-10. [[Protocolo MQTT hacia Ubidots](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#10-protocolo-mqtt-hacia-ubidots)](#10-protocolo-mqtt-hacia-ubidots)
-11. [[Persistencia en Supabase y Alarmas de Voz](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#11-persistencia-en-supabase-y-alarmas-de-voz)](#11-persistencia-en-supabase-y-alarmas-de-voz)
-12. [[Módulo de Inteligencia Artificial — AIRA](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#12-m%C3%B3dulo-de-inteligencia-artificial--aira)](#12-módulo-de-inteligencia-artificial--aira)
-13. [[Demonización con systemd](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#13-demonizaci%C3%B3n-con-systemd)](#13-demonización-con-systemd)
-14. [[Proceso de Duplicación Paso a Paso](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#14-proceso-de-duplicaci%C3%B3n-paso-a-paso)](#14-proceso-de-duplicación-paso-a-paso)
-15. [[Modelo de Negocio — Business Model Canvas de AIRA](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#15-modelo-de-negocio--business-model-canvas-de-aira)](#15-modelo-de-negocio--business-model-canvas-de-aira)
-16. [[Configuración Experimental y Protocolo de Pruebas](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#16-configuraci%C3%B3n-experimental-y-protocolo-de-pruebas)](#16-configuración-experimental-y-protocolo-de-pruebas)
-17. [[Limitaciones y Trabajo Futuro](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#17-limitaciones-y-trabajo-futuro)](#17-limitaciones-y-trabajo-futuro)
-18. [[Uso de Inteligencia Artificial en el Desarrollo](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#18-uso-de-inteligencia-artificial-en-el-desarrollo)](#18-uso-de-inteligencia-artificial-en-el-desarrollo)
-19. [[Anexos y Referencias Bibliográficas (IEEE)](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#19-anexos-y-referencias-bibliogr%C3%A1ficas-ieee)](#19-anexos-y-referencias-bibliográficas-ieee)
-
----
-
-## 1. Portada e Información General
-
-| Campo | Detalle |
-|---|---|
-| **Institución** | Universidad de La Sabana |
-| **Facultad** | Facultad de Ingeniería |
-| **Asignatura** | Internet de las Cosas — IoT 2026-1 |
-| **Desafío** | Challenge #3: Sistema IoT de Monitoreo de Calidad del Aire |
-| **Zona de Despliegue** | Área periurbana de Chía, Cundinamarca — Región Sabana Centro, Colombia |
-| **Nombre del Sistema** | **AIRA** (*Air Intelligence & Remote Analytics*) |
-| **Fecha de Entrega** | 25 de mayo de 2026, 1:15 p.m. |
-| **Docente** | Juan Manuel Aranda Lopez King |
-
-### 1.1 Tabla de Co-evaluación del Equipo
-
-### 1.1 Tabla de Co-evaluación del Equipo
-
-| # | Integrante | Rol Principal | Contribuciones Técnicas Principales |
-|---|---|---|---|
-| 1 | Juanita Parra Suárez | Ingeniería de Frontend, Documentación y QA | Coordinación de los diagramas funcionales de arquitectura global. Diseño del tablero de control global en la nube con vistas responsive para móvil y computador, histórico reciente y botones de silenciado remoto protegidos por autenticación. Estructuración del documento final de ingeniería y revisión del material visual de sustentación en inglés. Redacción de las tres actas de reunión del equipo. |
-| 2 | Daniel Pallares Aguirre | Ingeniería de Edge Computing y Backend | Análisis de los recursos del broker de mensajería MQTT. Configuración del script de escucha en el Gateway (Python) para almacenar de forma consistente los datos en la base de datos local. Optimización de queries de base de datos SQLite. Integración del módulo de IA con parámetros predictivos en el backend para proyectar tendencias temporales y generar alertas preventivas. |
-| 3 | Juan Sebastián Ulloa | Ingeniería de Hardware y Firmware (ESP32) | Definición de la estructura JSON que empaqueta las variables ambientales (PM1, PM2.5, PM10, NH3, temperatura, humedad, presión). Implementación de la publicación de mensajes MQTT desde el cliente embebido en el ESP32 hacia el Gateway. Pruebas de latencia en la publicación MQTT y pruebas globales de estrés simulando humo e inyecciones de datos, confirmando propagación al dashboard en menos de 2 segundos. Consolidación del código y empaquetado final del proyecto (.zip). |
 
 ---
 
@@ -1639,9 +1541,9 @@ El video incluye: demostración del flujo completo (ESP32 → Mosquitto → Rasp
 
 ### Anexo B — Enlace al Repositorio
 
-> 🔗 **Repositorio GitHub:** `https://github.com/<org>/aira-chia-iot`  
-> 🌐 **Dashboard GitHub Pages:** `https://<org>.github.io/aira-chia-iot`  
-> 📊 **Dashboard Ubidots:** `https://app.ubidots.com/ubi/dashboards/<dashboard-id>` (acceso con credenciales compartidas al docente)
+> **Repositorio GitHub:** `[https://github.com/<org>/aira-chia-iot](https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Informe-IOT-Challenge-3/_edit)`  
+>  **Dashboard GitHub Pages:** `[https://<org>.github.io/aira-chia-iot](https://danielpaya.github.io/Iot_Challenge_Rasp/)`  
+
 
 ### Anexo C — Acta de Reunión del Equipo
 
