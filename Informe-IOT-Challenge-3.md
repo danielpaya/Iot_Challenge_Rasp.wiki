@@ -64,9 +64,10 @@ Docente | @juanmalk
 <p>El video incluye: demostración del flujo completo (ESP32 → Mosquitto → Raspberry Pi → SQLite → Ubidots → GitHub Pages → AIRA), evidencia de las alarmas in-situ (LED RGB + buzzer), demostración de la alarma de voz en el navegador y una consulta al módulo AIRA con respuesta de Gemini. Todos los integrantes del equipo aparecen con cámara encendida.</p>
 <h3>Anexo B — Enlace al Repositorio</h3>
 <blockquote>
-<p>🔗 <strong>Repositorio GitHub:</strong> <code>https://github.com/&lt;org&gt;/aira-chia-iot</code><br>
-🌐 <strong>Dashboard GitHub Pages:</strong> <code>https://&lt;org&gt;.github.io/aira-chia-iot</code><br>
-📊 <strong>Dashboard Ubidots:</strong> <code>https://app.ubidots.com/ubi/dashboards/&lt;dashboard-id&gt;</code> (acceso con credenciales compartidas al docente)</p>
+<p> <strong>Repositorio GitHub:</strong> <code>https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Informe-IOT-Challenge-3</code><br>
+
+ <strong>
+</p>
 </blockquote>
 <h3>Anexo C — Acta de Reunión del Equipo</h3>
 <p>El acta de reunión del equipo, con los roles asignados, tareas completadas y fechas de entrega, se encuentra en el archivo <code>docs/acta_reunion_final.md</code> del repositorio.</p>
