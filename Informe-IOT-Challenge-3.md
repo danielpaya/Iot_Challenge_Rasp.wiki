@@ -135,7 +135,7 @@ Docente | @juanmalk
 | **Zona de Despliegue** | Área periurbana de Chía, Cundinamarca — Región Sabana Centro, Colombia |
 | **Nombre del Sistema** | **AIRA** (*Air Intelligence & Remote Analytics*) |
 | **Fecha de Entrega** | 25 de mayo de 2026, 1:15 p.m. |
-| **Docente** | @juanmalk |
+| **Docente** | Juan Manuel Aranda Lopez King |
 
 ### 1.1 Tabla de Co-evaluación del Equipo
 
