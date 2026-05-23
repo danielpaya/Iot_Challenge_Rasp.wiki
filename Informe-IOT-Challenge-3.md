@@ -41,12 +41,10 @@ Desafío | Challenge #3: Sistema IoT de Monitoreo de Calidad del Aire
 Zona de Despliegue | Área periurbana de Chía, Cundinamarca — Región Sabana Centro, Colombia
 Nombre del Sistema | AIRA (Air Intelligence & Remote Analytics)
 Fecha de Entrega | 25 de mayo de 2026, 1:15 p.m.
-Docente | @juanmalk
+Docente | Juan Manuel Aranda Lopez King
 
 
-<h3>18.2 Instrucciones Exactas Enviadas a la IA</h3>
-<p>Las instrucciones completas enviadas a Claude para la redacción de esta Wiki están documentadas en el archivo <code>docs/ai_prompts/wiki_prompt.md</code> del repositorio, conforme al estándar de transparencia exigido por el docente.</p>
-<h3>18.3 Validación de las Respuestas de IA</h3>
+<h3>18.2 Validación de las Respuestas de IA</h3>
 <p>El equipo validó las respuestas de IA mediante los siguientes mecanismos:</p>
 <ul>
 <li><strong>Validación técnica del código:</strong> Cada fragmento de código generado o sugerido fue ejecutado en el hardware real (ESP32 + Raspberry Pi) y verificado contra los resultados esperados en la Matriz de Pruebas (Sección 16.2).</li>
