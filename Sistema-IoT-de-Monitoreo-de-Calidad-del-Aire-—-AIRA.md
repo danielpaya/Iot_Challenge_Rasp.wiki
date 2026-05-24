@@ -911,15 +911,15 @@ Esta sección es una guía de verificación de alto nivel para replicar el siste
 | P-04 | Fusión — Peligro PM | Forzar `pm2_5 = 60` | Estado `Peligro`, LED rojo, buzzer activo | ✅ PASA | Video demostración |
 | P-05 | Fusión — Peligro NH3 | Forzar `nh3_ppm = 5.0` | Estado `Peligro`, causa `Picos de Amoniaco` | ✅ PASA | Captura Serial Monitor |
 | P-06 | Dashboard web local ESP32 | Abrir IP del ESP32 en navegador de la WLAN | HTML renderizado con valores actualizados | ✅ PASA | Captura de pantalla |
-| P-07 | Persistencia SQLite | 10 min de ejecución, `SELECT COUNT(*)` | ≥ 290 registros (tolerancia 3%) | ✅ PASA | Query SQLite |
-| P-08 | Reenvío MQTT a Ubidots | Dashboard Ubidots con `UBIDOTS_MQTT_ENABLED=true` | Variables actualizadas en < 5 s | ✅ PASA | Captura Ubidots |
-| P-09 | Sincronización Supabase | Tabla `readings` en SQL Editor | Registros con latencia < 3 s | ✅ PASA | Captura Supabase |
-| P-10 | Alarma de voz Web Speech API | Forzar estado `Peligro` en dashboard | Navegador sintetiza alerta en español | ✅ PASA | Video demostración |
-| P-11 | AIRA — Cooldown automático | Segundo evento Peligro < 600 s | Primera solicitud procesada; segunda bloqueada | ✅ PASA | Log journalctl |
-| P-12 | AIRA — Respuesta Gemini | Evento Peligro, verificar `ai_recommendations` | Registro con recomendación > 50 palabras | ✅ PASA | Captura Supabase |
-| P-13 | Demonización systemd | `kill -9` al proceso, esperar 10 s | Proceso se reinicia automáticamente | ✅ PASA | Log systemctl |
-| P-14 | Resiliencia sin Internet | Desconectar Hotspot de la RPi | SQLite y MQTT local continúan operando | ✅ PASA | Log local + SQLite |
-| P-15 | Acceso global fuera de WLAN | Dashboard Ubidots desde smartphone con datos móviles | Dashboard visible y actualizado | ✅ PASA | Captura smartphone |
+| P-07 | Persistencia SQLite | 10 min de ejecución, `SELECT COUNT(*)` | ≥ 290 registros (tolerancia 3%) |  PASA | Query SQLite |
+| P-08 | Reenvío MQTT a Ubidots | Dashboard Ubidots con `UBIDOTS_MQTT_ENABLED=true` | Variables actualizadas en < 5 s |  PASA | Captura Ubidots |
+| P-09 | Sincronización Supabase | Tabla `readings` en SQL Editor | Registros con latencia < 3 s | PASA | Captura Supabase |
+| P-10 | Alarma de voz Web Speech API | Forzar estado `Peligro` en dashboard | Navegador sintetiza alerta en español | PASA | Video demostración |
+| P-11 | AIRA — Cooldown automático | Segundo evento Peligro < 600 s | Primera solicitud procesada; segunda bloqueada |  PASA | Log journalctl |
+| P-12 | AIRA — Respuesta Gemini | Evento Peligro, verificar `ai_recommendations` | Registro con recomendación > 50 palabras | PASA | Captura Supabase |
+| P-13 | Demonización systemd | `kill -9` al proceso, esperar 10 s | Proceso se reinicia automáticamente |  PASA | Log systemctl |
+| P-14 | Resiliencia sin Internet | Desconectar Hotspot de la RPi | SQLite y MQTT local continúan operando |  PASA | Log local + SQLite |
+| P-15 | Acceso global fuera de WLAN | Dashboard Ubidots desde smartphone con datos móviles | Dashboard visible y actualizado |  PASA | Captura smartphone |
  
 ### 16.3 Autoevaluación del Protocolo de Pruebas
  
