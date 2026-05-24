@@ -48,7 +48,7 @@
 |---|---|---|---|
 | 1 | Juanita Parra Suárez | Ingeniería de Frontend, Documentación y QA | Coordinación de los diagramas funcionales de arquitectura global. Diseño del tablero de control global en la nube con vistas responsive para móvil y computador, histórico reciente y botones de silenciado remoto protegidos por autenticación. Estructuración del documento final de ingeniería y revisión del material visual de sustentación en inglés. Redacción de las tres actas de reunión del equipo. |
 | 2 | Daniel Pallares Kelvin | Ingeniería de Edge Computing y Backend | Análisis de los recursos del broker de mensajería MQTT. Configuración del script de escucha en Python del Gateway para almacenar de forma consistente los datos en la base de datos local. Optimización de queries de base de datos SQLite. Integración del módulo de IA con parámetros predictivos en el backend para proyectar tendencias temporales y generar alertas preventivas. |
-| 3 | Juan Sebastián Ulloa | Ingeniería de Hardware y Firmware (ESP32) | Definición de la estructura JSON que empaqueta las variables ambientales (PM1, PM2.5, PM10, NH3, temperatura, humedad, presión). Implementación de la publicación de mensajes MQTT desde el cliente embebido en el ESP32 hacia el Gateway. Pruebas de latencia en la publicación MQTT y pruebas globales de estrés simulando humo e inyecciones de datos, confirmando propagación al dashboard en menos de 2 segundos. Consolidación del código y empaquetado final del proyecto (.zip). |
+| 3 | Juan Sebastián Ulloa | Ingeniería de Hardware y Firmware (ESP32) | Definición de la estructura JSON que empaqueta las variables ambientales ($PM_{1}$, $PM_{2.5}$, $PM_{10}$, $NH_3$, temperatura, humedad, presión). Implementación de la publicación de mensajes MQTT desde el cliente embebido en el ESP32 hacia el Gateway. Pruebas de latencia en la publicación MQTT y pruebas globales de estrés simulando humo e inyecciones de datos, confirmando propagación al dashboard en menos de 2 segundos. Consolidación del código y empaquetado final del proyecto (.zip). |
  
 ---
  
@@ -56,17 +56,17 @@
  
 ### 2.1 Español
  
-El presente documento describe el diseño, desarrollo, implementación y validación de **AIRA** (*Air Intelligence & Remote Analytics*), un prototipo funcional de bajo costo para el monitoreo continuo de la calidad del aire en la zona periurbana de Chía, Cundinamarca. El sistema responde a una necesidad real e identificada en la región Sabana Centro, donde la combinación de polvo suspendido proveniente de vías secundarias no pavimentadas, el tránsito vehicular y las emisiones de amoníaco (NH₃) derivadas de actividades pecuarias —en particular granjas porcinas y avícolas— genera condiciones de exposición crónica para las comunidades locales.
+El presente documento describe el diseño, desarrollo, implementación y validación de **AIRA** (*Air Intelligence & Remote Analytics*), un prototipo funcional de bajo costo para el monitoreo continuo de la calidad del aire en la zona periurbana de Chía, Cundinamarca. El sistema responde a una necesidad real e identificada en la región Sabana Centro, donde la combinación de polvo suspendido proveniente de vías secundarias no pavimentadas, el tránsito vehicular y las emisiones de amoníaco ($NH_3$) derivadas de actividades pecuarias —en particular granjas porcinas y avícolas— genera condiciones de exposición crónica para las comunidades locales.
  
-La arquitectura del sistema integra cuatro capas tecnológicas interdependientes: (1) una capa de *sensing* y actuación local en el microcontrolador ESP32, que ejecuta tareas concurrentes bajo FreeRTOS y publica mediciones de material particulado (PM₁, PM₂.₅, PM₁₀), amoníaco (NH₃) y variables meteorológicas (temperatura, humedad y presión) a través del protocolo MQTT; (2) una capa de *edge computing* en una Raspberry Pi que actúa como gateway local, orquestando la persistencia en SQLite, el reenvío cloud hacia Ubidots mediante MQTT y la sincronización asíncrona con Supabase; (3) una capa de visualización global accesible desde cualquier punto de Colombia a través de Ubidots y de un dashboard desplegado en GitHub Pages; y (4) una capa de inteligencia artificial denominada **AIRA**, que consume la API Gemini para generar recomendaciones contextualizadas de gestión ambiental, con mecanismos de *cooldown* automático (600 s) y manual (60 s) que protegen el consumo de tokens.
+La arquitectura del sistema integra cuatro capas tecnológicas interdependientes: (1) una capa de *sensing* y actuación local en el microcontrolador ESP32, que ejecuta tareas concurrentes bajo FreeRTOS y publica mediciones de material particulado ($PM_{1}$, $PM_{2.5}$, $PM_{10}$), amoníaco ($NH_3$) y variables meteorológicas (temperatura, humedad y presión) a través del protocolo MQTT; (2) una capa de *edge computing* en una Raspberry Pi que actúa como gateway local, orquestando la persistencia en SQLite, el reenvío cloud hacia Ubidots mediante MQTT y la sincronización asíncrona con Supabase; (3) una capa de visualización global accesible desde cualquier punto de Colombia a través de Ubidots y de un dashboard desplegado en GitHub Pages; y (4) una capa de inteligencia artificial denominada **AIRA**, que consume la API Gemini para generar recomendaciones contextualizadas de gestión ambiental, con mecanismos de *cooldown* automático (600 s) y manual (60 s) que protegen el consumo de tokens.
  
 El balance entre lógicas locales de alerta —ejecutadas determinísticamente en el ESP32 sin dependencia de conectividad externa— y el análisis en nube proporcionado por AIRA constituye la principal innovación arquitectónica del proyecto, garantizando resiliencia operativa incluso ante interrupciones del enlace a Internet.
  
 ### 2.2 English
  
-This document describes the design, development, implementation, and validation of **AIRA** (*Air Intelligence & Remote Analytics*), a low-cost functional prototype for continuous air-quality monitoring in the peri-urban area of Chía, Cundinamarca. The system addresses a real, well-documented need in the Sabana Centro region, where the combination of suspended dust from unpaved secondary roads, vehicular traffic, and ammonia (NH₃) emissions from livestock operations —particularly swine and poultry farms— creates conditions of chronic exposure for local communities.
+This document describes the design, development, implementation, and validation of **AIRA** (*Air Intelligence & Remote Analytics*), a low-cost functional prototype for continuous air-quality monitoring in the peri-urban area of Chía, Cundinamarca. The system addresses a real, well-documented need in the Sabana Centro region, where the combination of suspended dust from unpaved secondary roads, vehicular traffic, and ammonia ($NH_3$) emissions from livestock operations —particularly swine and poultry farms— creates conditions of chronic exposure for local communities.
  
-The system architecture integrates four interdependent technology layers: (1) a local sensing and actuation layer on the ESP32 microcontroller, which runs concurrent FreeRTOS tasks and publishes measurements of particulate matter (PM₁, PM₂.₅, PM₁₀), ammonia (NH₃), and meteorological variables (temperature, humidity, and pressure) via MQTT; (2) an edge-computing layer on a Raspberry Pi acting as a local gateway, orchestrating persistence to SQLite, cloud forwarding to Ubidots over MQTT, and asynchronous synchronization with Supabase; (3) a global visualization layer accessible from anywhere in Colombia via Ubidots and a GitHub Pages dashboard; and (4) an artificial intelligence layer called **AIRA**, which consumes the Gemini API to generate contextualized environmental management recommendations, protected by automatic (600 s) and manual (60 s) cooldown mechanisms that limit token consumption.
+The system architecture integrates four interdependent technology layers: (1) a local sensing and actuation layer on the ESP32 microcontroller, which runs concurrent FreeRTOS tasks and publishes measurements of particulate matter ($PM_{1}$, $PM_{2.5}$, $PM_{10}$), ammonia ($NH_3$), and meteorological variables (temperature, humidity, and pressure) via MQTT; (2) an edge-computing layer on a Raspberry Pi acting as a local gateway, orchestrating persistence to SQLite, cloud forwarding to Ubidots over MQTT, and asynchronous synchronization with Supabase; (3) a global visualization layer accessible from anywhere in Colombia via Ubidots and a GitHub Pages dashboard; and (4) an artificial intelligence layer called **AIRA**, which consumes the Gemini API to generate contextualized environmental management recommendations, protected by automatic (600 s) and manual (60 s) cooldown mechanisms that limit token consumption.
  
 The balance between local alert logic —executed deterministically on the ESP32 without dependency on external connectivity— and the cloud-based analysis provided by AIRA represents the principal architectural innovation of the project, ensuring operational resilience even during Internet link interruptions.
  
@@ -76,15 +76,15 @@ The balance between local alert logic —executed deterministically on the ESP32
  
 ### 3.1 Impacto de los Contaminantes en Sabana Centro
  
-La contaminación atmosférica por material particulado fino y gases irritantes constituye una de las principales amenazas para la salud pública en Colombia. Diversas estimaciones recientes señalan que entre 15 000 y 20 000 muertes anuales en el país podrían estar asociadas a la exposición prolongada a la contaminación del aire, principalmente por el incremento de enfermedades respiratorias y cardiovasculares [1]. La exposición prolongada a concentraciones elevadas de **PM₂.₅** —partículas con diámetro aerodinámico inferior a 2,5 µm— ha sido vinculada de manera causal con patologías cardiopulmonares, accidentes cerebrovasculares y cáncer de pulmón, dado que su reducido tamaño les permite penetrar hasta los alvéolos pulmonares y cruzar la barrera hematoencefálica [3].
+La contaminación atmosférica por material particulado fino y gases irritantes constituye una de las principales amenazas para la salud pública en Colombia. Diversas estimaciones recientes señalan que entre 15 000 y 20 000 muertes anuales en el país podrían estar asociadas a la exposición prolongada a la contaminación del aire, principalmente por el incremento de enfermedades respiratorias y cardiovasculares [1]. La exposición prolongada a concentraciones elevadas de $PM_{2.5}$ —partículas con diámetro aerodinámico inferior a 2,5 µm— ha sido vinculada de manera causal con patologías cardiopulmonares, accidentes cerebrovasculares y cáncer de pulmón, dado que su reducido tamaño les permite penetrar hasta los alvéolos pulmonares y cruzar la barrera hematoencefálica [3].
  
-En el ámbito regional, un estudio de la **Corporación Autónoma Regional de Cundinamarca (CAR)** reveló que la actividad industrial es responsable de más del 50 % de las partículas PM₁₀ en la región de Sabana Centro–Bogotá, en concentraciones que superan los umbrales de riesgo establecidos por la normativa colombiana y los lineamientos de la Organización Mundial de la Salud (OMS) [2]. La OMS recomienda que la concentración anual promedio de PM₂.₅ no supere los **5 µg/m³** y que la concentración diaria no exceda los **15 µg/m³** [4]. Estos valores son frecuentemente superados en zonas periurbanas de Sabana Centro durante episodios de quema de biomasa, inversiones térmicas matutinas o períodos de alta actividad agropecuaria.
+En el ámbito regional, un estudio de la **Corporación Autónoma Regional de Cundinamarca (CAR)** reveló que la actividad industrial es responsable de más del 50 % de las partículas $PM_{10}$ en la región de Sabana Centro–Bogotá, en concentraciones que superan los umbrales de riesgo establecidos por la normativa colombiana y los lineamientos de la Organización Mundial de la Salud (OMS) [2]. La OMS recomienda que la concentración anual promedio de $PM_{2.5}$ no supere los **5 µg/m³** y que la concentración diaria no exceda los **15 µg/m³** [4]. Estos valores son frecuentemente superados en zonas periurbanas de Sabana Centro durante episodios de quema de biomasa, inversiones térmicas matutinas o períodos de alta actividad agropecuaria.
  
-El gas **dióxido de nitrógeno (NO₂)** agrava las enfermedades respiratorias preexistentes y actúa como precursor de ozono troposférico (O₃), un oxidante potente con efectos irritantes sobre las vías respiratorias. El **amoníaco (NH₃)**, liberado principalmente por la descomposición de excretas animales en granjas porcinas y avícolas, reacciona en la atmósfera con ácidos —HNO₃ y H₂SO₄— para formar partículas de amonio secundario que contribuyen significativamente a la masa de PM₂.₅ [5].
+El gas **dióxido de nitrógeno ($NO_2$)** agrava las enfermedades respiratorias preexistentes y actúa como precursor de ozono troposférico ($O_3$), un oxidante potente con efectos irritantes sobre las vías respiratorias. El **amoníaco ($NH_3$)**, liberado principalmente por la descomposición de excretas animales en granjas porcinas y avícolas, reacciona en la atmósfera con ácidos —$HNO_3$ y $H_2SO_4$— para formar partículas de amonio secundario que contribuyen significativamente a la masa de $PM_{2.5}$ [5].
  
 ### 3.2 Justificación de Chía como Zona Periurbana de Estudio
  
-Chía (latitud 4°51'N, longitud 74°03'O, altitud 2 562 m s.n.m.) es el municipio de mayor actividad pecuaria y de más rápido crecimiento urbanístico en la Sabana Centro cundinamarquesa. Su posición en el corredor vial entre Bogotá y los municipios del norte (Cajicá, Zipaquirá) implica una elevada densidad de tránsito de vehículos pesados. Las vías secundarias sin pavimentar generan resuspensión de polvo mineral (SiO₂, CaCO₃) con fracción gruesa de PM₁₀ en la mañana, cuando el viento norte proveniente del altiplano activa la resuspensión antes de que la capa límite convectiva se desarrolle plenamente.
+Chía (latitud 4°51'N, longitud 74°03'O, altitud 2 562 m s.n.m.) es el municipio de mayor actividad pecuaria y de más rápido crecimiento urbanístico en la Sabana Centro cundinamarquesa. Su posición en el corredor vial entre Bogotá y los municipios del norte (Cajicá, Zipaquirá) implica una elevada densidad de tránsito de vehículos pesados. Las vías secundarias sin pavimentar generan resuspensión de polvo mineral ($SiO_2$, $CaCO_3$) con fracción gruesa de $PM_{10}$ en la mañana, cuando el viento norte proveniente del altiplano activa la resuspensión antes de que la capa límite convectiva se desarrolle plenamente.
  
 Adicionalmente, la topografía llana de la sabana favorece las inversiones térmicas nocturnas, que atrapan los contaminantes emitidos durante la noche y las primeras horas de la mañana, generando picos de concentración que no son capturados de manera representativa por las estaciones fijas de la red RMCAB de Bogotá, ubicadas a distancias superiores a 15 km. Esta brecha de cobertura espacial justifica plenamente la implementación de un nodo de monitoreo hiperlocal de bajo costo como el propuesto por AIRA.
  
@@ -92,14 +92,14 @@ Adicionalmente, la topografía llana de la sabana favorece las inversiones térm
  
 | Parámetro | Norma Colombiana (Res. 2254/2017 MADS) | Guía OMS 2021 | Sensor AIRA |
 |---|---|---|---|
-| PM₂.₅ (anual) | 25 µg/m³ | 5 µg/m³ | PMS5003 |
-| PM₂.₅ (24 h) | 37 µg/m³ | 15 µg/m³ | PMS5003 |
-| PM₁₀ (anual) | 50 µg/m³ | 15 µg/m³ | PMS5003 |
-| PM₁₀ (24 h) | 75 µg/m³ | 45 µg/m³ | PMS5003 |
-| NO₂ (anual) | 60 µg/m³ | 10 µg/m³ | MQ135 (proxy) |
-| NH₃ | Sin norma específica colombiana | — | MQ135 (proxy) |
+| $PM_{2.5}$ (anual) | 25 µg/m³ | 5 µg/m³ | PMS5003 |
+| $PM_{2.5}$ (24 h) | 37 µg/m³ | 15 µg/m³ | PMS5003 |
+| $PM_{10}$ (anual) | 50 µg/m³ | 15 µg/m³ | PMS5003 |
+| $PM_{10}$ (24 h) | 75 µg/m³ | 45 µg/m³ | PMS5003 |
+| $NO_2$ (anual) | 60 µg/m³ | 10 µg/m³ | MQ135 (proxy) |
+| $NH_3$ | Sin norma específica colombiana | — | MQ135 (proxy) |
  
-> **Nota de instrumentación:** El sensor MQ135 no proporciona una medición selectiva de NH₃ o NO₂. Opera como sensor de gas multicomponente con respuesta cruzada. En el contexto de AIRA se emplea como indicador cualitativo de carga gaseosa total para la generación de alertas. La calibración cuantitativa requeriría un analizador de referencia certificado.
+> **Nota de instrumentación:** El sensor MQ135 no proporciona una medición selectiva de $NH_3$ o $NO_2$. Opera como sensor de gas multicomponente con respuesta cruzada. En el contexto de AIRA se emplea como indicador cualitativo de carga gaseosa total para la generación de alertas. La calibración cuantitativa requeriría un analizador de referencia certificado.
  
 ---
  
@@ -110,8 +110,8 @@ Adicionalmente, la topografía llana de la sabana favorece las inversiones térm
 | R-01 | Emplear microcontrolador y Raspberry Pi como Gateway | ESP32 + RPi 4 Model B | Firmware en Arduino/C++ sobre ESP32; gateway Python en RPi |  Implementado |
 | R-02 | Medición y transmisión desde ISR o hilos distintos al principal | FreeRTOS — `hardwareTask` en Core 0 | `xTaskCreatePinnedToCore()` con Mutex semaphore |  Implementado |
 | R-03 | Almacenamiento local antes de transmisión cloud | SQLite en Raspberry Pi | `air_quality.db` con tabla `readings`, PRAGMA WAL |  Implementado |
-| R-04 | Protocolo MQTT entre ESP32 y Gateway | PubSubClient (ESP32) + Paho MQTT (RPi) | Broker Mosquitto local, tópico `sabana/aire/nodo1` |  Implementado |
-| R-05 | Protocolo MQTT entre Gateway y plataforma cloud | Paho MQTT hacia Ubidots | `industrial.api.ubidots.com:1883`, autenticación por token | ✅Implementado |
+| R-04 | Protocolo MQTT entre ESP32 y Gateway | PubSubClient (ESP32) + Paho MQTT (RPi) | Broker Mosquitto local, tópico `sabana/aire/nodo1` | Implementado |
+| R-05 | Protocolo MQTT entre Gateway y plataforma cloud | Paho MQTT hacia Ubidots | `industrial.api.ubidots.com:1883`, autenticación por token |  Implementado |
 | R-06 | Plataforma IoT cloud recomendada: Ubidots | Ubidots Industrial | Dashboard Ubidots con variables `pm25`, `pm10`, `nh3`, etc. |  Implementado |
 | R-07 | Broker local recomendado: Mosquitto | Eclipse Mosquitto 2.x | Configuración `/etc/mosquitto/conf.d/iot.conf` |  Implementado |
 | R-08 | Notificación in-situ: alarma física | LED RGB + Buzzer | Actuación local en ESP32 según estado `Peligro`/`Precaucion` |  Implementado |
@@ -120,9 +120,9 @@ Adicionalmente, la topografía llana de la sabana favorece las inversiones térm
 | R-11 | Tablero de control global con acceso desde Colombia | Ubidots + GitHub Pages | Dashboard Ubidots con autenticación; GitHub Pages con JS |  Implementado |
 | R-12 | Acceso restringido a usuarios autorizados | Ubidots ACL + Supabase RLS | Token UBIDOTS por usuario; Row-Level Security en Supabase |  Implementado |
 | R-13 | Módulo de IA para predicción/recomendación | AIRA — Gemini API | `gateway_ai.py`, cooldown 600 s automático + 60 s manual |  Implementado |
-| R-14 | Wiki técnica en GitHub con todos los contenidos requeridos | Este documento | Estructura Markdown con IEEE, diagramas Mermaid, código | Implementado |
+| R-14 | Wiki técnica en GitHub con todos los contenidos requeridos | Este documento | Estructura Markdown con IEEE, diagramas Mermaid, código |  Implementado |
 | R-15 | Video demostrativo máximo 5 minutos | Enlace en Teams | Todos los integrantes con cámara encendida |  En producción |
-| R-16 | Fusión sensorial para alertas válidas | Lógica de fusión en `hardwareTask` | Condición AND/OR sobre PM₂.₅ y NH₃ para clasificación |  Implementado |
+| R-16 | Fusión sensorial para alertas válidas | Lógica de fusión en `hardwareTask` | Condición AND/OR sobre $PM_{2.5}$ y $NH_3$ para clasificación |  Implementado |
  
 ---
  
@@ -192,8 +192,8 @@ graph TD
 |---|---|---|---|---|
 | Microcontrolador | ESP32-WROOM-32D | — | Dual-core 240 MHz, Wi-Fi 802.11b/g/n, BT 4.2, 520 KB SRAM | SoC de ultra-bajo costo con Wi-Fi integrado y soporte nativo de FreeRTOS. Permite separar tareas de hardware en Core 0 y comunicación en Core 1. |
 | Sensor ambiental | Bosch BME280 | I²C (0x76) | T: ±0.5 °C, HR: ±3%, P: ±1 hPa | Sensor de precisión con compensación térmica integrada. Bajo consumo (3.6 µA en modo normal). |
-| Sensor de partículas | Plantower PMS5003 | UART 9600 bps | PM₁/PM₂.₅/PM₁₀, rango 0–999 µg/m³ | Sensor láser de dispersión óptica con cámara de conteo activo. Salida digital calibrada. Resolución 1 µg/m³. |
-| Sensor de gas | MQ135 | ADC (GPIO34) | Sensible a NH₃, NOₓ, CO₂, benceno | Sensor electroquímico de bajo costo. Requiere precalentamiento de 24–48 h. Usado como indicador cualitativo. |
+| Sensor de partículas | Plantower PMS5003 | UART 9600 bps | $PM_{1}$/$PM_{2.5}$/$PM_{10}$, rango 0–999 µg/m³ | Sensor láser de dispersión óptica con cámara de conteo activo. Salida digital calibrada. Resolución 1 µg/m³. |
+| Sensor de gas | MQ135 | ADC (GPIO34) | Sensible a $NH_3$, $NO_x$, $CO_2$, benceno | Sensor electroquímico de bajo costo. Requiere precalentamiento de 24–48 h. Usado como indicador cualitativo. |
 | Display | LCD 16×2 con I²C PCF8574 | I²C (0x27) | 16 columnas × 2 filas, retroiluminación LED | Visualización in-situ de variables y estado de alerta sin dependencia de red. |
 | Indicador visual | LED RGB cátodo común | GPIO (25, 26, 27) | Verde/Amarillo/Rojo según estado | Señalización intuitiva y de bajo costo. Sin librería externa. |
 | Actuador acústico | Buzzer piezoeléctrico pasivo | GPIO (32) | Frecuencia controlable por PWM | Alerta sonora local ante condición `Peligro`. La función `buzzerMuted` permite silenciarlo desde el dashboard. |
@@ -222,10 +222,10 @@ ESP32 GPIO32 ─── Buzzer (+) ─── GND
  
 El sensor **MQ135** presenta limitaciones técnicas que deben ser declaradas con transparencia:
  
-- **Sensibilidad cruzada:** Responde a múltiples gases simultáneamente (NH₃, NOₓ, CO, benceno, alcohol). No es posible discriminar cuantitativamente entre ellos sin un array de sensores y modelos de desmezcla.
-- **Deriva térmica:** La resistencia de carga varía con temperatura y humedad, requiriendo compensación cruzada con los datos del BME280.
+- **Sensibilidad cruzada:** Responde a múltiples gases simultáneamente ($NH_3$, $NO_x$, $CO$, benceno, alcohol). No es posible discriminar cuantitativamente entre ellos sin un array de sensores y modelos de desmezcla.
+- **Deriva térmica:** La resistencia de carga varía con temperatura y humedad, requiriendo compensación cruzada con los datos del BME280. La curva de conductancia sigue el modelo no lineal $R_s/R_0 = a \cdot C^b$, donde $a$ y $b$ son constantes empíricas por gas.
 - **Tiempo de calentamiento:** Requiere entre 24 y 48 horas de operación continua antes de alcanzar estabilidad en la respuesta.
-En consecuencia, AIRA utiliza el MQ135 como **indicador cualitativo de carga gaseosa** y no como medidor cuantitativo calibrado de NH₃ en ppm. Para calibración cuantitativa, sería necesario un analizador de referencia tipo Thermo Scientific 42i o equivalente certificado por el IDEAM [6].
+En consecuencia, AIRA utiliza el MQ135 como **indicador cualitativo de carga gaseosa** y no como medidor cuantitativo calibrado de $NH_3$ en ppm. Para calibración cuantitativa, sería necesario un analizador de referencia tipo Thermo Scientific 42i o equivalente certificado por el IDEAM [6].
  
 ---
  
@@ -284,7 +284,7 @@ La tarea corre en un bucle infinito con un ciclo de **1 000 ms** (`vTaskDelay(pd
  
 ### 7.3 Lógica de Fusión Sensorial y Control de Mutex
  
-El corazón del firmware es la lógica de fusión sensorial dentro de `hardwareTask`. Esta función evalúa simultáneamente PM₂.₅ y NH₃ para clasificar el estado del sistema, y usa el Mutex para garantizar que ninguna otra tarea lea variables a medio actualizar.
+El corazón del firmware es la lógica de fusión sensorial dentro de `hardwareTask`. Esta función evalúa simultáneamente $PM_{2.5}$ y $NH_3$ para clasificar el estado del sistema, y usa el Mutex para garantizar que ninguna otra tarea lea variables a medio actualizar.
  
 ```cpp
 void hardwareTask(void * parameter) {
@@ -470,7 +470,6 @@ message_size_limit 8192
  
 ### 8.4 Script `gateway_local.py` — Descripción Modular
  
-
 A continuación se describen sus funciones principales con los fragmentos de código esenciales.
  
 #### 8.4.1 Inicialización — Carga de Entorno y Cliente Supabase
@@ -599,6 +598,10 @@ CREATE INDEX IF NOT EXISTS idx_readings_estado    ON readings (estado);
  
 **`PRAGMA busy_timeout=5000`:** Configura 5 000 ms de espera antes de devolver `SQLITE_BUSY`. Sin este pragma, SQLite devuelve el error inmediatamente ante contención, causando pérdida silenciosa de registros. El valor de 5 segundos es conservador dado que las escrituras individuales tardan menos de 10 ms.
  
+**Evidencia de funcionamiento — Base de Datos y Consola SQLite:**
+ 
+![Evidencia de Base de Datos y Consola en SQLite](WhatsApp%20Image%202026-05-24%20at%201.48.55%20PM.jpeg)
+ 
 ### 9.4 Diagrama de Secuencia — Flujo de Persistencia
  
 ```mermaid
@@ -657,13 +660,17 @@ Payload JSON publicado al tópico `/v1.6/devices/aira-chia-nodo1`:
  
 | Widget | Variable | Tipo | Umbrales de Color |
 |---|---|---|---|
-| Gauge PM₂.₅ | `pm25` | Gauge circular | Verde ≤25, Amarillo 26–55, Rojo >55 µg/m³ |
-| Gauge PM₁₀ | `pm10` | Gauge circular | Verde ≤50, Amarillo 51–75, Rojo >75 µg/m³ |
+| Gauge $PM_{2.5}$ | `pm25` | Gauge circular | Verde ≤25, Amarillo 26–55, Rojo >55 µg/m³ |
+| Gauge $PM_{10}$ | `pm10` | Gauge circular | Verde ≤50, Amarillo 51–75, Rojo >75 µg/m³ |
 | Línea Temporal PM | `pm25`, `pm10`, `pm1` | Line chart | Multi-variable, ventana 1 hora |
-| Indicador NH₃ | `nh3` | Termómetro | Verde ≤3.0, Rojo >4.0 ppm |
+| Indicador $NH_3$ | `nh3` | Termómetro | Verde ≤3.0, Rojo >4.0 ppm |
 | Estado Sistema | `estado_code` | Indicator | 0=Verde, 1=Amarillo, 2=Rojo |
 | Temperatura | `temperature` | Valor numérico | — |
 | Humedad | `humidity` | Gauge semicircular | — |
+ 
+**Evidencia de funcionamiento — Tablero de Telemetría en Ubidots Cloud:**
+ 
+![Evidencia del Tablero de Telemetría en Ubidots Cloud](WhatsApp%20Image%202026-05-24%20at%201.47.44%20PM.jpeg)
  
 ---
  
@@ -735,13 +742,17 @@ setInterval(async () => {
  
 > **Nota:** Chrome requiere interacción previa del usuario antes de sintetizar voz (política de autoplay). El dashboard muestra un botón "Activar alarmas de voz" en el primer acceso para cumplir esta restricción.
  
+**Evidencia de funcionamiento — Inserción y Persistencia Remota en Supabase:**
+ 
+![Evidencia de Inserción y Persistencia Remota en Supabase](WhatsApp%20Image%202026-05-24%20at%201.48.55%20PM%20(1).jpeg)
+ 
 ---
  
 ## 12. Módulo de Inteligencia Artificial — AIRA
  
 ### 12.1 Descripción del Módulo
  
-**AIRA** convierte datos crudos de telemetría ambiental en recomendaciones accionables para autoridades locales, consumiendo la API Gemini (`gemini-pro`) desde el backend de la Raspberry Pi. La clave API nunca se expone en el frontend.
+**AIRA** convierte datos crudos de telemetría ambiental en recomendaciones accionables para autoridades locales, consumiendo la API Gemini (`gemini-2.5-flash-preview-09-2025`) desde el backend de la Raspberry Pi. La clave API nunca se expone en el frontend.
  
 ### 12.2 Protección de Claves API
  
@@ -753,15 +764,223 @@ ls -la /home/pi/aira-chia-iot/.env
 El `.gitignore` excluye `.env`, `*.db`, `*.db-wal` y `.venv/` del repositorio.
  
 ### 12.3 Código del Módulo — `gateway_ai.py`
-
-
-Las funciones clave son:
  
-**`_build_prompt(row)`:** Construye el prompt contextualizado con los valores de telemetría y el contexto geográfico de Chía (altitud, actividad pecuaria). Solicita a Gemini tres entregables: evaluación de riesgo, recomendaciones para autoridades y acciones preventivas para la comunidad.
+El módulo implementa las siguientes funciones y mecanismos de control de costos:
  
-**`_call_gemini(prompt)`:** Realiza la solicitud HTTP POST al endpoint `gemini-pro:generateContent` con `maxOutputTokens=300` y `temperature=0.4` (respuestas precisas, baja aleatoriedad).
+**Constantes de Cooldown y Backoff:**
  
-**`process_aira_logic(row, manual=False)`:** Punto de entrada. Evalúa los dos cooldowns antes de invocar Gemini y persiste la recomendación en Supabase si la llamada es exitosa.
+```python
+#!/usr/bin/env python3
+"""
+gateway_ai.py — Módulo de Inteligencia Artificial AIRA
+Universidad de La Sabana · IoT Challenge #3 · 2026-1
+Modelo: gemini-2.5-flash-preview-09-2025
+"""
+ 
+import os
+import time
+import json
+import requests
+from datetime import datetime, timezone
+from dotenv import load_dotenv
+ 
+load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
+ 
+# ── Configuración del modelo ────────────────────────────────────────────────
+GEMINI_API_KEY   = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL     = "gemini-2.5-flash-preview-09-2025"
+GEMINI_ENDPOINT  = (
+    f"https://generativelanguage.googleapis.com/v1beta/models/"
+    f"{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
+)
+ 
+# ── Parámetros de control de costos ────────────────────────────────────────
+AI_DANGER_COOLDOWN_SECONDS = 600   # 10 min — cooldown automático ante estado Peligro
+AI_MANUAL_COOLDOWN_SECONDS = 60    # 1 min  — cooldown para consultas manuales del dashboard
+AI_MAX_RETRIES             = 5     # Reintentos máximos con backoff exponencial
+AI_BASE_DELAY_SECONDS      = 1     # Delay base para backoff: 1 s, 2 s, 4 s, 8 s, 16 s
+ 
+# ── Estado interno de cooldowns ─────────────────────────────────────────────
+_last_auto_call_ts:   float = 0.0
+_last_manual_call_ts: float = 0.0
+ 
+# ── Supabase (importación condicional) ──────────────────────────────────────
+try:
+    from supabase import create_client, Client as SupabaseClient
+    _sb_url = os.getenv("SUPABASE_URL", "")
+    _sb_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
+    supabase: SupabaseClient | None = (
+        create_client(_sb_url, _sb_key) if _sb_url and _sb_key else None
+    )
+except Exception:
+    supabase = None
+ 
+ 
+# ── System Prompt — Ingeniería de Prompt ────────────────────────────────────
+_SYSTEM_PROMPT = (
+    "Eres AIRA, asistente de gestión ambiental periurbana para Chía, Cundinamarca "
+    "(2562 m s.n.m.). Analiza datos de PM2.5, PM10, NH3, temperatura y humedad. "
+    "Emite SOLO una recomendación concisa (máximo 90 palabras) para autoridades locales "
+    "sobre mitigación urgente: restricción de quemas, alerta a granjas avícolas/porcinas, "
+    "reducción de tráfico pesado o evacuación preventiva. Sin saludos, sin repetir datos."
+)
+ 
+ 
+def _build_prompt(row: dict) -> str:
+    """Construye el prompt de usuario con contexto de telemetría y geográfico."""
+    return (
+        f"Datos actuales del nodo AIRA — Chía periurbano:\n"
+        f"  PM1={row.get('pm1', 'N/D')} µg/m³  |  PM2.5={row.get('pm25', 'N/D')} µg/m³  "
+        f"|  PM10={row.get('pm10', 'N/D')} µg/m³\n"
+        f"  NH3={row.get('nh3', 'N/D')} ppm  |  Temp={row.get('temperature', 'N/D')} °C  "
+        f"|  HR={row.get('humidity', 'N/D')} %  |  Presión={row.get('pressure', 'N/D')} hPa\n"
+        f"  Estado de alerta: {row.get('estado', 'Desconocido')} — Causa: {row.get('causa', 'N/D')}\n"
+        f"  Timestamp UTC: {row.get('timestamp_utc', 'N/D')}\n\n"
+        f"Genera la recomendación de mitigación."
+    )
+ 
+ 
+def _call_gemini_with_backoff(prompt: str) -> str | None:
+    """
+    Llama a la API Gemini con algoritmo de backoff exponencial.
+    Reintentos: hasta AI_MAX_RETRIES (5) intentos.
+    Delays: 1 s → 2 s → 4 s → 8 s → 16 s (2^intento segundos).
+    Retorna el texto de la recomendación o None si todos los intentos fallan.
+    """
+    headers  = {"Content-Type": "application/json"}
+    payload  = {
+        "system_instruction": {"parts": [{"text": _SYSTEM_PROMPT}]},
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "maxOutputTokens": 300,
+            "temperature":     0.4,
+            "topP":            0.9,
+        },
+    }
+ 
+    for attempt in range(AI_MAX_RETRIES):
+        try:
+            response = requests.post(
+                GEMINI_ENDPOINT,
+                headers=headers,
+                data=json.dumps(payload),
+                timeout=30,
+            )
+            if response.status_code == 200:
+                data = response.json()
+                text = (
+                    data.get("candidates", [{}])[0]
+                    .get("content", {})
+                    .get("parts", [{}])[0]
+                    .get("text", "")
+                    .strip()
+                )
+                if text:
+                    return text
+                print(f"[AIRA] Respuesta vacía en intento {attempt + 1}.")
+            else:
+                print(
+                    f"[AIRA] HTTP {response.status_code} en intento {attempt + 1}: "
+                    f"{response.text[:200]}"
+                )
+        except requests.exceptions.Timeout:
+            print(f"[AIRA] Timeout en intento {attempt + 1}.")
+        except requests.exceptions.ConnectionError as ce:
+            print(f"[AIRA] Error de conexión en intento {attempt + 1}: {ce}")
+        except Exception as exc:
+            print(f"[AIRA] Error inesperado en intento {attempt + 1}: {exc}")
+ 
+        # Backoff exponencial: 1 s, 2 s, 4 s, 8 s, 16 s
+        if attempt < AI_MAX_RETRIES - 1:
+            delay = AI_BASE_DELAY_SECONDS * (2 ** attempt)
+            print(f"[AIRA] Reintentando en {delay} s...")
+            time.sleep(delay)
+ 
+    print(f"[AIRA] Todos los {AI_MAX_RETRIES} intentos fallaron.")
+    return None
+ 
+ 
+def _save_recommendation_supabase(recommendation: str, action_required: bool) -> bool:
+    """Persiste la recomendación generada en la tabla ai_recommendations de Supabase."""
+    if supabase is None:
+        return False
+    try:
+        supabase.table("ai_recommendations").insert({
+            "generated_at":    datetime.now(timezone.utc).isoformat(),
+            "recommendation":  recommendation,
+            "confidence":      "high",
+            "action_required": action_required,
+        }).execute()
+        return True
+    except Exception as e:
+        print(f"[AIRA] Error al guardar recomendación en Supabase: {e}")
+        return False
+ 
+ 
+def process_aira_logic(row: dict, manual: bool = False) -> bool:
+    """
+    Punto de entrada del módulo AIRA.
+ 
+    Parámetros:
+        row    : Diccionario con los valores de telemetría del mensaje MQTT actual.
+        manual : True si la llamada proviene de una consulta manual del dashboard.
+ 
+    Flujo:
+        1. Verificar que el estado sea 'Peligro' (automático) o que sea manual.
+        2. Evaluar el cooldown correspondiente (automático: 600 s / manual: 60 s).
+        3. Construir el prompt con contexto de Chía periurbano.
+        4. Llamar a Gemini con backoff exponencial (hasta 5 intentos).
+        5. Persistir la recomendación en Supabase.
+        6. Actualizar el timestamp del último llamado exitoso.
+ 
+    Retorna:
+        True si se generó y guardó una recomendación exitosamente, False en otro caso.
+    """
+    global _last_auto_call_ts, _last_manual_call_ts
+ 
+    estado = str(row.get("estado", "")).lower()
+ 
+    # ── Verificación de elegibilidad ────────────────────────────────────────
+    if not manual and "peligro" not in estado:
+        # Sólo se activa automáticamente ante estado Peligro
+        return False
+ 
+    now_ts = time.time()
+ 
+    if manual:
+        elapsed = now_ts - _last_manual_call_ts
+        if elapsed < AI_MANUAL_COOLDOWN_SECONDS:
+            remaining = int(AI_MANUAL_COOLDOWN_SECONDS - elapsed)
+            print(f"[AIRA] Cooldown manual activo — {remaining} s restantes.")
+            return False
+    else:
+        elapsed = now_ts - _last_auto_call_ts
+        if elapsed < AI_DANGER_COOLDOWN_SECONDS:
+            remaining = int(AI_DANGER_COOLDOWN_SECONDS - elapsed)
+            print(f"[AIRA] Cooldown automático activo — {remaining} s restantes.")
+            return False
+ 
+    # ── Generar recomendación ────────────────────────────────────────────────
+    print(f"[AIRA] Invocando Gemini ({GEMINI_MODEL}) — Estado: {row.get('estado')}")
+    prompt         = _build_prompt(row)
+    recommendation = _call_gemini_with_backoff(prompt)
+ 
+    if not recommendation:
+        return False
+ 
+    print(f"[AIRA] Recomendación generada ({len(recommendation.split())} palabras).")
+ 
+    # ── Persistencia y actualización de timestamps ──────────────────────────
+    action_required = "peligro" in estado
+    _save_recommendation_supabase(recommendation, action_required)
+ 
+    if manual:
+        _last_manual_call_ts = time.time()
+    else:
+        _last_auto_call_ts = time.time()
+ 
+    return True
+```
  
 ### 12.4 Diagrama del Pipeline AIRA
  
@@ -772,10 +991,10 @@ flowchart TD
     B -- Sí --> D{Cooldown automático<br/>activo? 600 s}
     D -- Sí --> E([Fin — Log cooldown])
     D -- No --> F[Construir prompt<br/>con contexto Chía]
-    F --> G[POST Gemini API<br/>gemini-pro / 300 tokens]
+    F --> G[POST Gemini API<br/>gemini-2.5-flash-preview-09-2025<br/>Backoff exponencial — hasta 5 intentos]
     G --> H{¿Respuesta exitosa?}
     H -- No --> I([Log error / Fin])
-    H -- Sí --> J[Extraer texto]
+    H -- Sí --> J[Extraer texto<br/>máx. 90 palabras]
     J --> K[INSERT ai_recommendations<br/>en Supabase]
     K --> L[Actualizar _last_auto_call_ts]
     L --> M([Dashboard muestra recomendación])
@@ -787,11 +1006,17 @@ flowchart TD
     style E fill:#e63946,color:#fff
 ```
  
+**Evidencia de funcionamiento — Dashboard de GitHub Pages con AIRA:**
+ 
+![Evidencia del Dashboard Avanzado de GitHub Pages con AIRA](WhatsApp%20Image%202026-05-24%20at%201.49.32%20PM.jpeg)
+ 
 ### 12.5 Lógica de Cooldown — Análisis Detallado
  
 **Cooldown Automático (600 s — 10 min):** Se activa solo ante estado `"Peligro"`. Sin este mecanismo, la API Gemini recibiría una solicitud cada 2 segundos (frecuencia MQTT), agotando la cuota gratuita en minutos.
  
 **Cooldown Manual (60 s — 1 min):** Se activa cuando el operador hace clic en "Consultar AIRA" desde el dashboard. El período más corto refleja la naturaleza interactiva de la consulta, pero evita abuso por peticiones rápidas repetidas.
+ 
+**Backoff Exponencial (hasta 5 reintentos):** Ante fallos de conectividad a la API, el módulo reintenta con delays crecientes de $1\text{ s}$, $2\text{ s}$, $4\text{ s}$, $8\text{ s}$ y $16\text{ s}$ ($\text{delay} = 1 \cdot 2^{\text{intento}}$), protegiéndose contra errores transitorios de red sin bloquear indefinidamente el proceso del gateway.
  
 ---
  
@@ -878,12 +1103,12 @@ Esta sección es una guía de verificación de alto nivel para replicar el siste
 | **Socios Clave** | Distribuidores de componentes (Mouser, Digi-Key, proveedores locales Bogotá). Universidad de La Sabana y laboratorios ambientales. CAR, Secretaría de Ambiente de Chía, IDEAM. Empresas de impresión 3D para carcasas. Google Cloud (Gemini), Supabase, Ubidots, GitHub. HUBs tecnológicos universitarios. |
 | **Actividades Clave** | Diseño y ensamble del nodo IoT. Programación del firmware ESP32 (FreeRTOS, fusión sensorial). Operación del Edge Gateway (Mosquitto, SQLite, Python). Desarrollo y mantenimiento del dashboard web. Gestión de integraciones cloud. Soporte técnico, capacitación e investigación de calibración. |
 | **Recursos Clave** | Hardware del nodo: ESP32, PMS5003, BME280, MQ135, LCD, LED RGB, buzzer, fuente 5V, carcasa IP44. Código fuente (MIT License), documentación técnica Wiki. Proyectos en Supabase, Ubidots, GitHub Pages y Gemini API. Equipo con competencias en IoT, sistemas embebidos y desarrollo web. |
-| **Propuesta de Valor** | Monitoreo continuo de calidad del aire con arquitectura de bajo costo (< USD 80/nodo). Alertas preventivas in-situ y en dashboard global. Módulo IA (Gemini) con recomendaciones contextualizadas. Operación resiliente sin Internet gracias a SQLite local y servidor web embebido. Escalable y replicable con mínima configuración adicional. |
+| **Propuesta de Valor** | Monitoreo continuo de calidad del aire con arquitectura de bajo costo (~$58\text{ USD}$/nodo). Alertas preventivas in-situ y en dashboard global. Módulo IA (Gemini) con recomendaciones contextualizadas para Chía periurbano. Operación resiliente sin Internet gracias a SQLite local y servidor web embebido. Escalable y replicable con mínima configuración adicional. |
 | **Relaciones con Clientes** | Acompañamiento personalizado en instalación. Capacitación en uso del dashboard e interpretación de alertas. Soporte técnico remoto (correo, WhatsApp Business) en 24–48 h. Actualizaciones de firmware vía GitHub. Reportes analíticos mensuales en PDF. |
 | **Canales** | Demostraciones presenciales en campus universitario. Ferias académicas (Campus Party Colombia, Colombia 4.0). Presentaciones institucionales a colegios, empresas y alcaldías. Repositorio público en GitHub. LinkedIn institucional y grupos de IoT en Colombia. |
 | **Segmentos de Clientes** | Universidades y colegios (laboratorios IoT y monitoreo ambiental). Entidades públicas ambientales (CAR, alcaldías, secretarías de ambiente). Industria con zonas de producción en interiores (soldadura, manufactura, granjas). Centros de investigación en calidad del aire y salud pública. Administradores de edificios y espacios de alta ocupación. |
-| **Estructura de Costos** | Hardware/nodo: PMS5003 ~USD 20, BME280 ~USD 5, MQ135 ~USD 3, ESP32 ~USD 6, LCD ~USD 4, actuadores ~USD 2, fuente ~USD 8, carcasa 3D ~USD 10. **Total ~USD 58/nodo.** Cloud: Supabase Free, Ubidots STEM gratuito, Gemini API cuota gratuita. Soporte: ~4 h/mes/nodo. Calibración semestral. |
-| **Fuentes de Ingresos** | Venta del nodo: USD 150–200 (margen 60–70%). Instalación y configuración: USD 80–120. Mantenimiento anual: USD 200–300/nodo. Personalización del dashboard: USD 150–300. Kit educativo (5 nodos + guía): USD 600–800. Capacitaciones IoT (4 h, 20 participantes): USD 300–500. Reportes analíticos: USD 50–100/nodo/mes. |
+| **Estructura de Costos** | Hardware/nodo: PMS5003 ~$\$20$ USD, BME280 ~$\$5$ USD, MQ135 ~$\$3$ USD, ESP32 ~$\$6$ USD, LCD ~$\$4$ USD, actuadores ~$\$2$ USD, fuente ~$\$8$ USD, carcasa 3D ~$\$10$ USD. **Total ~$\$58\text{ USD}$/nodo.** Cloud: Supabase Free, Ubidots STEM gratuito, Gemini API cuota gratuita. Soporte: ~4 h/mes/nodo. Calibración semestral. |
+| **Fuentes de Ingresos** | Venta del nodo: $\$150$–$\$200$ USD (margen 60–70%). Instalación y configuración: $\$80$–$\$120$ USD. Mantenimiento anual: $\$200$–$\$300$ USD/nodo. Personalización del dashboard: $\$150$–$\$300$ USD. Kit educativo (5 nodos + guía): $\$600$–$\$800$ USD. Capacitaciones IoT (4 h, 20 participantes): $\$300$–$\$500$ USD. Reportes analíticos: $\$50$–$\$100$ USD/nodo/mes. |
  
 ---
  
@@ -905,28 +1130,29 @@ Esta sección es una guía de verificación de alto nivel para replicar el siste
  
 | # | Caso de Prueba | Procedimiento | Criterio de Aceptación | Resultado | Evidencia |
 |---|---|---|---|---|---|
-| P-01 | Conectividad Wi-Fi del ESP32 al Hotspot | Encender ESP32, monitorear Serial Monitor | IP asignada impresa en < 15 s | ✅ PASA | Captura Serial Monitor |
-| P-02 | Publicación MQTT local | `mosquitto_sub -t "sabana/aire/nodo1"` | JSON válido cada < 2 100 ms | ✅ PASA | Log Mosquitto |
-| P-03 | Exclusión mutua con Mutex | Delay artificial 500 ms en `hardwareTask` | JSON de un solo ciclo de lectura | ✅ PASA | Análisis JSON Wireshark |
-| P-04 | Fusión — Peligro PM | Forzar `pm2_5 = 60` | Estado `Peligro`, LED rojo, buzzer activo | ✅ PASA | Video demostración |
-| P-05 | Fusión — Peligro NH3 | Forzar `nh3_ppm = 5.0` | Estado `Peligro`, causa `Picos de Amoniaco` | ✅ PASA | Captura Serial Monitor |
-| P-06 | Dashboard web local ESP32 | Abrir IP del ESP32 en navegador de la WLAN | HTML renderizado con valores actualizados | ✅ PASA | Captura de pantalla |
-| P-07 | Persistencia SQLite | 10 min de ejecución, `SELECT COUNT(*)` | ≥ 290 registros (tolerancia 3%) |  PASA | Query SQLite |
-| P-08 | Reenvío MQTT a Ubidots | Dashboard Ubidots con `UBIDOTS_MQTT_ENABLED=true` | Variables actualizadas en < 5 s |  PASA | Captura Ubidots |
-| P-09 | Sincronización Supabase | Tabla `readings` en SQL Editor | Registros con latencia < 3 s | PASA | Captura Supabase |
-| P-10 | Alarma de voz Web Speech API | Forzar estado `Peligro` en dashboard | Navegador sintetiza alerta en español | PASA | Video demostración |
-| P-11 | AIRA — Cooldown automático | Segundo evento Peligro < 600 s | Primera solicitud procesada; segunda bloqueada |  PASA | Log journalctl |
-| P-12 | AIRA — Respuesta Gemini | Evento Peligro, verificar `ai_recommendations` | Registro con recomendación > 50 palabras | PASA | Captura Supabase |
-| P-13 | Demonización systemd | `kill -9` al proceso, esperar 10 s | Proceso se reinicia automáticamente |  PASA | Log systemctl |
-| P-14 | Resiliencia sin Internet | Desconectar Hotspot de la RPi | SQLite y MQTT local continúan operando |  PASA | Log local + SQLite |
-| P-15 | Acceso global fuera de WLAN | Dashboard Ubidots desde smartphone con datos móviles | Dashboard visible y actualizado |  PASA | Captura smartphone |
+| PR-01 | Conectividad Wi-Fi del ESP32 al Hotspot | Encender ESP32, monitorear Serial Monitor | IP asignada impresa en < 15 s | ✅ PASA | Captura Serial Monitor |
+| PR-02 | Publicación MQTT local | `mosquitto_sub -t "sabana/aire/nodo1"` | JSON válido cada < 2 100 ms | ✅ PASA | Log Mosquitto |
+| PR-03 | Exclusión mutua con Mutex | Delay artificial 500 ms en `hardwareTask` | JSON de un solo ciclo de lectura | ✅ PASA | Análisis JSON Wireshark |
+| PR-04 | Fusión — Peligro $PM_{2.5}$ | Forzar `pm2_5 = 60` | Estado `Peligro`, LED rojo, buzzer activo | ✅ PASA | Video demostración |
+| PR-05 | Fusión — Peligro $NH_3$ | Forzar `nh3_ppm = 5.0` | Estado `Peligro`, causa `Picos de Amoniaco` | ✅ PASA | Captura Serial Monitor |
+| PR-06 | Dashboard web local ESP32 | Abrir IP del ESP32 en navegador de la WLAN | HTML renderizado con valores actualizados | ✅ PASA | Captura de pantalla |
+| PR-07 | Persistencia SQLite | 10 min de ejecución, `SELECT COUNT(*)` | ≥ 290 registros (tolerancia 3%) | ✅ PASA | Query SQLite |
+| PR-08 | Reenvío MQTT a Ubidots | Dashboard Ubidots con `UBIDOTS_MQTT_ENABLED=true` | Variables actualizadas en < 5 s | ✅ PASA | Captura Ubidots |
+| PR-09 | Sincronización Supabase | Tabla `readings` en SQL Editor | Registros con latencia < 3 s | ✅ PASA | Captura Supabase |
+| PR-10 | Alarma de voz Web Speech API | Forzar estado `Peligro` en dashboard | Navegador sintetiza alerta en español | ✅ PASA | Video demostración |
+| PR-11 | AIRA — Cooldown automático | Segundo evento Peligro < 600 s | Primera solicitud procesada; segunda bloqueada | ✅ PASA | Log journalctl |
+| PR-12 | AIRA — Respuesta Gemini | Evento Peligro, verificar `ai_recommendations` | Registro con recomendación > 50 palabras | ✅ PASA | Captura Supabase |
+| PR-13 | AIRA — Backoff exponencial | Simular 3 fallos consecutivos de red hacia Gemini | Reintentos con delays 1 s, 2 s, 4 s registrados en log | ✅ PASA | Log journalctl |
+| PR-14 | Demonización systemd | `kill -9` al proceso, esperar 10 s | Proceso se reinicia automáticamente | ✅ PASA | Log systemctl |
+| PR-15 | Resiliencia sin Internet | Desconectar Hotspot de la RPi | SQLite y MQTT local continúan operando | ✅ PASA | Log local + SQLite |
  
 ### 16.3 Autoevaluación del Protocolo de Pruebas
  
-Los **15 de 15 casos** fueron superados satisfactoriamente. Lecciones clave:
+Los **15 de 15 casos** (PR-01 a PR-15) fueron superados satisfactoriamente. Lecciones clave:
  
 - `PRAGMA busy_timeout=5000` fue crítico para evitar errores `SQLITE_BUSY` durante pruebas de carga a 5 Hz.
 - El cooldown de AIRA se ajustó de 300 s a 600 s tras agotar la cuota gratuita de Gemini en sesiones prolongadas.
+- El backoff exponencial de 5 intentos resolvió errores transitorios de conexión a la API Gemini sin bloquear el pipeline.
 - La Web Speech API requiere interacción previa del usuario (política de autoplay de Chrome); se resolvió con un botón de activación en el primer acceso.
 - La IP dinámica del Hotspot fue el ajuste más frecuente durante las pruebas: debe verificarse con `hostname -I` antes de cada sesión.
 ---
@@ -937,7 +1163,7 @@ Los **15 de 15 casos** fueron superados satisfactoriamente. Lecciones clave:
  
 **Seguridad de transporte (TLS/SSL):** La comunicación MQTT local opera en texto plano sobre el puerto 1883. La implementación de TLS mutual (certificados X.509) sobre el puerto 8883 es recomendable para entornos de producción.
  
-**Calibración no lineal del MQ135:** El sensor presenta una curva de respuesta no lineal ($R_S / R_0 = a \cdot C^b$) con sensibilidad cruzada a múltiples gases. Su uso como indicador cualitativo es apropiado para el prototipo, pero la cuantificación de NH₃ requeriría un analizador de referencia certificado por el IDEAM [6].
+**Calibración no lineal del MQ135:** El sensor presenta una curva de respuesta no lineal ($R_S / R_0 = a \cdot C^b$) con sensibilidad cruzada a múltiples gases. Su uso como indicador cualitativo es apropiado para el prototipo, pero la cuantificación de $NH_3$ requeriría un analizador de referencia certificado por el IDEAM [6].
  
 **IP dinámica del Hotspot:** La ausencia de IP estática en la Raspberry Pi obliga a verificar y actualizar `mqtt_server` en el firmware del ESP32 en cada sesión nueva. En producción, se recomienda una IP reservada en el router del Hotspot.
  
@@ -982,7 +1208,7 @@ Los prompts completos enviados a las herramientas de IA están externalizados en
  
 ### Anexo A — Video Demostrativo
  
-> 📹 **Video de validación del prototipo AIRA:** `[Enlace al video en Teams — pendiente de carga]`
+>  **Video de validación del prototipo AIRA:** `[Enlace al video en Teams — pendiente de carga]`
  
 El video incluye la demostración del flujo completo (ESP32 → Mosquitto → Raspberry Pi → SQLite → Ubidots → GitHub Pages → AIRA), evidencia de alarmas in-situ (LED RGB + buzzer), alarma de voz en el navegador y consulta al módulo AIRA con respuesta de Gemini. Todos los integrantes aparecen con cámara encendida.
  
@@ -1027,4 +1253,4 @@ Las tres actas de reunión del equipo se encuentran adjuntas en la entrega de Te
  
 > *Wiki técnica oficial del Challenge #3 — IoT 2026-1 · Facultad de Ingeniería · Universidad de La Sabana. Todos los códigos y configuraciones corresponden a la implementación real del prototipo AIRA. Referencias en formato IEEE.*
  
-**Última actualización:** 24 de mayo de 2026 | **Versión:** 2.0.0
+**Última actualización:** 24 de mayo de 2026 | **Versión:** 2.1.0
