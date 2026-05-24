@@ -107,22 +107,22 @@ Adicionalmente, la topografía llana de la sabana favorece las inversiones térm
  
 | ID | Requisito del Challenge | Componente del Sistema | Implementación Técnica | Estado |
 |---|---|---|---|---|
-| R-01 | Emplear microcontrolador y Raspberry Pi como Gateway | ESP32 + RPi 4 Model B | Firmware en Arduino/C++ sobre ESP32; gateway Python en RPi | ✅ Implementado |
-| R-02 | Medición y transmisión desde ISR o hilos distintos al principal | FreeRTOS — `hardwareTask` en Core 0 | `xTaskCreatePinnedToCore()` con Mutex semaphore | ✅ Implementado |
-| R-03 | Almacenamiento local antes de transmisión cloud | SQLite en Raspberry Pi | `air_quality.db` con tabla `readings`, PRAGMA WAL | ✅ Implementado |
-| R-04 | Protocolo MQTT entre ESP32 y Gateway | PubSubClient (ESP32) + Paho MQTT (RPi) | Broker Mosquitto local, tópico `sabana/aire/nodo1` | ✅ Implementado |
-| R-05 | Protocolo MQTT entre Gateway y plataforma cloud | Paho MQTT hacia Ubidots | `industrial.api.ubidots.com:1883`, autenticación por token | ✅ Implementado |
-| R-06 | Plataforma IoT cloud recomendada: Ubidots | Ubidots Industrial | Dashboard Ubidots con variables `pm25`, `pm10`, `nh3`, etc. | ✅ Implementado |
-| R-07 | Broker local recomendado: Mosquitto | Eclipse Mosquitto 2.x | Configuración `/etc/mosquitto/conf.d/iot.conf` | ✅ Implementado |
-| R-08 | Notificación in-situ: alarma física | LED RGB + Buzzer | Actuación local en ESP32 según estado `Peligro`/`Precaucion` | ✅ Implementado |
-| R-09 | Visualización tiempo real en dispositivo IoT | Pantalla LCD I²C 16×2 | Librería LiquidCrystal_I2C, actualización cada segundo | ✅ Implementado |
-| R-10 | Tablero de control local (servidor embebido ESP32) | WebServer ESP32 (port 80) | Endpoint `/` con HTML dinámico usando Mutex | ✅ Implementado |
-| R-11 | Tablero de control global con acceso desde Colombia | Ubidots + GitHub Pages | Dashboard Ubidots con autenticación; GitHub Pages con JS | ✅ Implementado |
-| R-12 | Acceso restringido a usuarios autorizados | Ubidots ACL + Supabase RLS | Token UBIDOTS por usuario; Row-Level Security en Supabase | ✅ Implementado |
-| R-13 | Módulo de IA para predicción/recomendación | AIRA — Gemini API | `gateway_ai.py`, cooldown 600 s automático + 60 s manual | ✅ Implementado |
-| R-14 | Wiki técnica en GitHub con todos los contenidos requeridos | Este documento | Estructura Markdown con IEEE, diagramas Mermaid, código | ✅ Implementado |
-| R-15 | Video demostrativo máximo 5 minutos | Enlace en Teams | Todos los integrantes con cámara encendida | ✅ En producción |
-| R-16 | Fusión sensorial para alertas válidas | Lógica de fusión en `hardwareTask` | Condición AND/OR sobre $PM_{2.5}$ y $NH_3$ para clasificación | ✅ Implementado |
+| R-01 | Emplear microcontrolador y Raspberry Pi como Gateway | ESP32 + RPi 4 Model B | Firmware en Arduino/C++ sobre ESP32; gateway Python en RPi |  Implementado |
+| R-02 | Medición y transmisión desde ISR o hilos distintos al principal | FreeRTOS — `hardwareTask` en Core 0 | `xTaskCreatePinnedToCore()` con Mutex semaphore |  Implementado |
+| R-03 | Almacenamiento local antes de transmisión cloud | SQLite en Raspberry Pi | `air_quality.db` con tabla `readings`, PRAGMA WAL |  Implementado |
+| R-04 | Protocolo MQTT entre ESP32 y Gateway | PubSubClient (ESP32) + Paho MQTT (RPi) | Broker Mosquitto local, tópico `sabana/aire/nodo1` |  Implementado |
+| R-05 | Protocolo MQTT entre Gateway y plataforma cloud | Paho MQTT hacia Ubidots | `industrial.api.ubidots.com:1883`, autenticación por token | Implementado |
+| R-06 | Plataforma IoT cloud recomendada: Ubidots | Ubidots Industrial | Dashboard Ubidots con variables `pm25`, `pm10`, `nh3`, etc. |  Implementado |
+| R-07 | Broker local recomendado: Mosquitto | Eclipse Mosquitto 2.x | Configuración `/etc/mosquitto/conf.d/iot.conf` |  Implementado |
+| R-08 | Notificación in-situ: alarma física | LED RGB + Buzzer | Actuación local en ESP32 según estado `Peligro`/`Precaucion` |  Implementado |
+| R-09 | Visualización tiempo real en dispositivo IoT | Pantalla LCD I²C 16×2 | Librería LiquidCrystal_I2C, actualización cada segundo |  Implementado |
+| R-10 | Tablero de control local (servidor embebido ESP32) | WebServer ESP32 (port 80) | Endpoint `/` con HTML dinámico usando Mutex |  Implementado |
+| R-11 | Tablero de control global con acceso desde Colombia | Ubidots + GitHub Pages | Dashboard Ubidots con autenticación; GitHub Pages con JS |  Implementado |
+| R-12 | Acceso restringido a usuarios autorizados | Ubidots ACL + Supabase RLS | Token UBIDOTS por usuario; Row-Level Security en Supabase | Implementado |
+| R-13 | Módulo de IA para predicción/recomendación | AIRA — Gemini API | `gateway_ai.py`, cooldown 600 s automático + 60 s manual |  Implementado |
+| R-14 | Wiki técnica en GitHub con todos los contenidos requeridos | Este documento | Estructura Markdown con IEEE, diagramas Mermaid, código |  Implementado |
+| R-15 | Video demostrativo máximo 5 minutos | Enlace en Teams | Todos los integrantes con cámara encendida |  En producción |
+| R-16 | Fusión sensorial para alertas válidas | Lógica de fusión en `hardwareTask` | Condición AND/OR sobre $PM_{2.5}$ y $NH_3$ para clasificación |  Implementado |
  
 ---
  
@@ -1192,21 +1192,21 @@ Esta sección es una guía de verificación de alto nivel para replicar el siste
 | # | Caso de Prueba | Procedimiento | Criterio de Aceptación | Resultado | Evidencia |
 |---|---|---|---|---|---|
 | PR-01 | Conectividad Wi-Fi del ESP32 al Hotspot | Encender ESP32, monitorear Serial Monitor | IP asignada impresa en < 15 s | ✅ PASA | Captura Serial Monitor |
-| PR-02 | Publicación MQTT local | `mosquitto_sub -t "sabana/aire/nodo1"` | JSON válido cada < 2 100 ms | ✅ PASA | Log Mosquitto |
-| PR-03 | Exclusión mutua con Mutex | Delay artificial 500 ms en `hardwareTask` | JSON de un solo ciclo de lectura | ✅ PASA | Análisis JSON Wireshark |
-| PR-04 | Fusión — Peligro $PM_{2.5}$ | Forzar `pm2_5 = 60` | Estado `Peligro`, LED rojo, buzzer activo | ✅ PASA | Video demostración |
-| PR-05 | Fusión — Peligro $NH_3$ | Forzar `nh3_ppm = 5.0` | Estado `Peligro`, causa `Picos de Amoniaco` | ✅ PASA | Captura Serial Monitor |
-| PR-06 | Dashboard web local ESP32 | Abrir IP del ESP32 en navegador de la WLAN | HTML renderizado con valores actualizados | ✅ PASA | Captura de pantalla |
-| PR-07 | Persistencia SQLite | 10 min de ejecución, `SELECT COUNT(*)` | ≥ 290 registros (tolerancia 3%) | ✅ PASA | Query SQLite |
-| PR-08 | Reenvío MQTT a Ubidots | Dashboard Ubidots con `UBIDOTS_MQTT_ENABLED=true` | Variables actualizadas en < 5 s | ✅ PASA | Captura Ubidots |
-| PR-09 | Sincronización Supabase | Tabla `readings` en SQL Editor | Registros con latencia < 3 s | ✅ PASA | Captura Supabase |
-| PR-10 | Alarma de voz Web Speech API | Forzar estado `Peligro` en dashboard | Navegador sintetiza alerta en español | ✅ PASA | Video demostración |
-| PR-11 | AIRA — Cooldown automático | Segundo evento Peligro < 600 s | Primera solicitud procesada; segunda bloqueada | ✅ PASA | Log journalctl |
-| PR-12 | AIRA — Respuesta Gemini | Evento Peligro, verificar `ai_recommendations` | Registro con recomendación > 50 palabras | ✅ PASA | Captura Supabase |
-| PR-13 | AIRA — Backoff exponencial | Simular 3 fallos consecutivos de red hacia Gemini | Reintentos con delays 1 s, 2 s, 4 s registrados en log | ✅ PASA | Log journalctl |
-| PR-14 | Demonización systemd | `kill -9` al proceso, esperar 10 s | Proceso se reinicia automáticamente | ✅ PASA | Log systemctl |
-| PR-15 | Resiliencia sin Internet | Desconectar Hotspot de la RPi | SQLite y MQTT local continúan operando | ✅ PASA | Log local + SQLite |
-| PR-16 | Control remoto de alarma física | Botón GitHub Pages → Supabase → Raspberry Pi → MQTT → ESP32 → buzzer silenciado | Buzzer deja de sonar en < 3 s tras pulsar "Silenciar" en el dashboard global | ✅ PASA | Video demostración |
+| PR-02 | Publicación MQTT local | `mosquitto_sub -t "sabana/aire/nodo1"` | JSON válido cada < 2 100 ms |  PASA | Log Mosquitto |
+| PR-03 | Exclusión mutua con Mutex | Delay artificial 500 ms en `hardwareTask` | JSON de un solo ciclo de lectura |  PASA | Análisis JSON Wireshark |
+| PR-04 | Fusión — Peligro $PM_{2.5}$ | Forzar `pm2_5 = 60` | Estado `Peligro`, LED rojo, buzzer activo |  PASA | Video demostración |
+| PR-05 | Fusión — Peligro $NH_3$ | Forzar `nh3_ppm = 5.0` | Estado `Peligro`, causa `Picos de Amoniaco` |  PASA | Captura Serial Monitor |
+| PR-06 | Dashboard web local ESP32 | Abrir IP del ESP32 en navegador de la WLAN | HTML renderizado con valores actualizados |  PASA | Captura de pantalla |
+| PR-07 | Persistencia SQLite | 10 min de ejecución, `SELECT COUNT(*)` | ≥ 290 registros (tolerancia 3%) |  PASA | Query SQLite |
+| PR-08 | Reenvío MQTT a Ubidots | Dashboard Ubidots con `UBIDOTS_MQTT_ENABLED=true` | Variables actualizadas en < 5 s |  PASA | Captura Ubidots |
+| PR-09 | Sincronización Supabase | Tabla `readings` en SQL Editor | Registros con latencia < 3 s |  PASA | Captura Supabase |
+| PR-10 | Alarma de voz Web Speech API | Forzar estado `Peligro` en dashboard | Navegador sintetiza alerta en español |  PASA | Video demostración |
+| PR-11 | AIRA — Cooldown automático | Segundo evento Peligro < 600 s | Primera solicitud procesada; segunda bloqueada |  PASA | Log journalctl |
+| PR-12 | AIRA — Respuesta Gemini | Evento Peligro, verificar `ai_recommendations` | Registro con recomendación > 50 palabras |  PASA | Captura Supabase |
+| PR-13 | AIRA — Backoff exponencial | Simular 3 fallos consecutivos de red hacia Gemini | Reintentos con delays 1 s, 2 s, 4 s registrados en log |  PASA | Log journalctl |
+| PR-14 | Demonización systemd | `kill -9` al proceso, esperar 10 s | Proceso se reinicia automáticamente |  PASA | Log systemctl |
+| PR-15 | Resiliencia sin Internet | Desconectar Hotspot de la RPi | SQLite y MQTT local continúan operando | PASA | Log local + SQLite |
+| PR-16 | Control remoto de alarma física | Botón GitHub Pages → Supabase → Raspberry Pi → MQTT → ESP32 → buzzer silenciado | Buzzer deja de sonar en < 3 s tras pulsar "Silenciar" en el dashboard global |  PASA | Video demostración |
  
 ### 16.3 Autoevaluación del Protocolo de Pruebas
  
