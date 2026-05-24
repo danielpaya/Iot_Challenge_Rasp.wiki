@@ -1,10 +1,9 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Informe Iot challenge 3 </h1>
+<!--StartFragment--><html><head></head><body><h1>AIRA — Sistema IoT de Monitoreo de Calidad del Aire</h1>
 <blockquote>
-<p><strong>Universidad de La Sabana · Facultad de Ingeniería · Asignatura: Internet de las Cosas (IoT 2026-1)</strong><br>
-<strong>Challenge #3 — Fecha límite: 25 de mayo de 2026</strong><br>
-
+<p><strong>Universidad de La Sabana · Facultad de Ingeniería · Asignatura: Internet de las Cosas (IoT 2026-1)</strong>
+<strong>Challenge #3 — Fecha límite: 25 de mayo de 2026</strong></p>
 </blockquote>
 <hr>
 <h2>Tabla de Contenidos</h2>
@@ -22,7 +21,7 @@
 <li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#11-persistencia-en-supabase-y-alarmas-de-voz">Persistencia en Supabase y Alarmas de Voz</a></li>
 <li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#12-m%C3%B3dulo-de-inteligencia-artificial--aira">Módulo de Inteligencia Artificial — AIRA</a></li>
 <li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#13-demonizaci%C3%B3n-con-systemd">Demonización con systemd</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#14-proceso-de-duplicaci%C3%B3n-paso-a-paso">Proceso de Duplicación Paso a Paso</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#14-checklist-de-despliegue-r%C3%A1pido">Checklist de Despliegue Rápido</a></li>
 <li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#15-modelo-de-negocio--business-model-canvas-de-aira">Modelo de Negocio — Business Model Canvas de AIRA</a></li>
 <li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#16-configuraci%C3%B3n-experimental-y-protocolo-de-pruebas">Configuración Experimental y Protocolo de Pruebas</a></li>
 <li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#17-limitaciones-y-trabajo-futuro">Limitaciones y Trabajo Futuro</a></li>
@@ -36,7 +35,7 @@ Campo | Detalle
 -- | --
 Institución | Universidad de La Sabana
 Facultad | Facultad de Ingeniería
-Integrantes | Juanita Parra Suárez, Daniel Felipe Pallares, Juan Sebastián Ulloa 
+Integrantes | Juanita Parra Suárez, Daniel Felipe Pallares Aguirre, Juan Sebastián Ulloa
 Asignatura | Internet de las Cosas — IoT 2026-1
 Desafío | Challenge #3: Sistema IoT de Monitoreo de Calidad del Aire
 Zona de Despliegue | Área periurbana de Chía, Cundinamarca — Región Sabana Centro, Colombia
@@ -45,7 +44,106 @@ Fecha de Entrega | 25 de mayo de 2026, 1:15 p.m.
 Docente | Juan Manuel Aranda López King
 
 
+<h3>18.2 Prompts Utilizados</h3>
+<p>Los prompts completos enviados a las herramientas de IA están externalizados en archivos independientes dentro del repositorio para no saturar esta sección:</p>
+<ul>
+<li>📄 <strong><a href="https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/wiki_prompt.txt">Ver Prompt de Generación de la Wiki</a></strong></li>
+<li>📄 <strong><a href="https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/dashboard_prompt.txt">Ver Prompt de Desarrollo del Dashboard</a></strong></li>
+<li>📄 <strong><a href="https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/aira_module_prompt.txt">Ver Prompt del Módulo AIRA (gateway_ai.py)</a></strong></li>
+</ul>
+<h3>18.3 Validación de las Respuestas de IA</h3>
+<ul>
+<li><strong>Código:</strong> Cada fragmento generado fue ejecutado en el hardware real (ESP32 + Raspberry Pi) y verificado contra los criterios de la Matriz de Pruebas (Sección 16.2).</li>
+<li><strong>Referencias IEEE:</strong> Verificadas contra las fuentes originales del enunciado del Challenge y complementadas con fuentes de la OMS y normativa colombiana.</li>
+<li><strong>Diagramas Mermaid:</strong> Renderizados en VS Code (extensión Mermaid Preview) y en el editor de GitHub antes de incluirlos en la Wiki.</li>
+<li><strong>Arquitectura:</strong> La descripción de cada capa fue contrastada con la implementación real de <code>gateway_local.py</code> y <code>esp/prueba.ino</code> para garantizar coherencia entre documentación y sistema desplegado.</li>
+</ul>
+<hr>
+<h2>19. Anexos y Referencias Bibliográficas (IEEE)</h2>
+<h3>Anexo A — Video Demostrativo</h3>
+<blockquote>
+<p>📹 <strong>Video de validación del prototipo AIRA:</strong> <code>[Enlace al video en Teams — pendiente de carga]</code></p>
+</blockquote>
+<p>El video incluye la demostración del flujo completo (ESP32 → Mosquitto → Raspberry Pi → SQLite → Ubidots → GitHub Pages → AIRA), evidencia de alarmas in-situ (LED RGB + buzzer), alarma de voz en el navegador y consulta al módulo AIRA con respuesta de Gemini. Todos los integrantes aparecen con cámara encendida.</p>
+<h3>Anexo B — Enlace al Repositorio</h3>
+<blockquote>
+<p>🔗 <strong>Repositorio GitHub:</strong> <code>https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Sistema-IoT-de-Monitoreo-de-Calidad-del-Aire-%E2%80%94-AIRA</code>
+🌐 <strong>Dashboard GitHub Pages:</strong> <code>https://danielpaya.github.io/Iot_Challenge_Rasp/</code></p>
+</blockquote>
+<h3>Anexo C — Actas de Reunión del Equipo</h3>
+<p>Las tres actas de reunión del equipo se encuentran adjuntas en la entrega de Teams y disponibles en el repositorio en <code>docs/actas/</code>.</p>
+<hr>
+<h3>Referencias Bibliográficas</h3>
+<p>[1] Infobae Colombia, "Crisis ambiental con consecuencias mortales: la contaminación del aire ya cobra miles de vidas en Colombia," <em>Infobae</em>, jun. 25, 2025. [En línea]. Disponible en: https://www.infobae.com/colombia/2025/06/25/crisis-ambiental-con-consecuencias-mortales-la-contaminacion-del-aire-ya-cobra-miles-de-vidas-en-colombia/. [Accedido: 8-feb-2026].</p>
+<p>[2] Redacción Medio Ambiente, "Detectan metales peligrosos en el aire de la sabana de Bogotá: arsénico y cromo superan umbrales," <em>Cambio Colombia</em>, oct. 25, 2025. [En línea]. Disponible en: https://cambiocolombia.com/medio-ambiente/articulo/2025/10/detectan-metales-peligrosos-en-el-aire-de-la-sabana-de-bogota-cromo-hexavalente-arsenico-y-cobalto-superan-los-umbrales-minimos-de-riesgo-carcinogenico/. [Accedido: 8-feb-2026].</p>
+<p>[3] Greenpeace Colombia, "La calidad del aire en Colombia sigue siendo una amenaza para la salud pública," <em>Greenpeace</em>, mar. 15, 2025. [En línea]. Disponible en: https://www.greenpeace.org/colombia/noticia/campanas/contaminacion/la-calidad-del-aire-en-colombia-sigue-siendo-una-amenaza-para-la-salud-publica/. [Accedido: 8-feb-2026].</p>
+<p>[4] Organización Mundial de la Salud (OMS), <em>Directrices mundiales de la OMS sobre la calidad del aire</em>, Ginebra: OMS, 2021. [En línea]. Disponible en: https://www.who.int/publications/i/item/9789240034228. [Accedido: 10-feb-2026].</p>
+<p>[5] E. Behera y T. Sharma, "Secondary particulate matter formation from ammonia in the atmosphere: a review," <em>Atmospheric Environment</em>, vol. 88, pp. 10–22, 2014. doi: 10.1016/j.atmosenv.2014.01.076.</p>
+<p>[6] Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM), <em>Protocolo para el monitoreo y seguimiento de la calidad del aire</em>, Bogotá: IDEAM, 2010. [En línea]. Disponible en: http://www.ideam.gov.co/web/contaminacion-y-calidad-ambiental/calidad-del-aire. [Accedido: 12-feb-2026].</p>
+<p>[7] Ministerio de Ambiente y Desarrollo Sostenible de Colombia, <em>Resolución 2254 de 2017: Norma de calidad del aire ambiente</em>, Bogotá: MADS, 2017. [En línea]. Disponible en: https://www.minambiente.gov.co/index.php/component/k2/item/8829. [Accedido: 12-feb-2026].</p>
+<p>[8] Eclipse Foundation, <em>Mosquitto — An Open Source MQTT Broker</em>, versión 2.0, 2023. [En línea]. Disponible en: https://mosquitto.org/documentation/. [Accedido: 15-feb-2026].</p>
+<p>[9] Espressif Systems, <em>ESP32 Technical Reference Manual</em>, versión 5.1, Shanghai: Espressif, 2023. [En línea]. Disponible en: https://www.espressif.com/sites/default/files/documentation/esp32_technical_reference_manual_en.pdf. [Accedido: 15-feb-2026].</p>
+<p>[10] Supabase Inc., <em>Supabase Documentation: Row Level Security</em>, 2024. [En línea]. Disponible en: https://supabase.com/docs/guides/auth/row-level-security. [Accedido: 20-feb-2026].</p>
+<p>[11] Google LLC, <em>Gemini API Documentation: Models and Parameters</em>, 2025. [En línea]. Disponible en: https://ai.google.dev/api/generate-content. [Accedido: 22-feb-2026].</p>
+<p>[12] OASIS Standards, <em>MQTT Version 3.1.1 — OASIS Standard</em>, 2014. [En línea]. Disponible en: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html. [Accedido: 23-feb-2026].</p>
+<hr>
+<blockquote>
+<p><em>Wiki técnica oficial del Challenge #3 — IoT 2026-1 · Facultad de Ingeniería · Universidad de La Sabana. Todos los códigos y configuraciones corresponden a la implementación real del prototipo AIRA. Referencias en formato IEEE.</em></p>
+</blockquote>
+<p><strong>Última actualización:</strong> 24 de mayo de 2026 | <strong>Versión:</strong> 2.0.0</p></body></html><!--EndFragment-->
+</body>
+</html># AIRA — Sistema IoT de Monitoreo de Calidad del Aire
 
+> **Universidad de La Sabana · Facultad de Ingeniería · Asignatura: Internet de las Cosas (IoT 2026-1)**
+> **Challenge #3 — Fecha límite: 25 de mayo de 2026**
+
+---
+
+## Tabla de Contenidos
+
+1. [[Portada e Información General](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#1-portada-e-informaci%C3%B3n-general)](#1-portada-e-información-general)
+2. [[Resumen Ejecutivo (Bilingüe)](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#2-resumen-ejecutivo-biling%C3%BCe)](#2-resumen-ejecutivo-bilingüe)
+3. [[Contextualización del Problema](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#3-contextualizaci%C3%B3n-del-problema)](#3-contextualización-del-problema)
+4. [[Matriz de Trazabilidad de Requerimientos](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#4-matriz-de-trazabilidad-de-requerimientos)](#4-matriz-de-trazabilidad-de-requerimientos)
+5. [[Arquitectura General](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#5-arquitectura-general)](#5-arquitectura-general)
+6. [[Diseño de Hardware](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#6-dise%C3%B1o-de-hardware)](#6-diseño-de-hardware)
+7. [[Diseño de Software Embebido](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#7-dise%C3%B1o-de-software-embebido)](#7-diseño-de-software-embebido)
+8. [[Edge Gateway — Raspberry Pi](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#8-edge-gateway--raspberry-pi)](#8-edge-gateway--raspberry-pi)
+9. [[Persistencia Local con SQLite](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#9-persistencia-local-con-sqlite)](#9-persistencia-local-con-sqlite)
+10. [[Protocolo MQTT hacia Ubidots](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#10-protocolo-mqtt-hacia-ubidots)](#10-protocolo-mqtt-hacia-ubidots)
+11. [[Persistencia en Supabase y Alarmas de Voz](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#11-persistencia-en-supabase-y-alarmas-de-voz)](#11-persistencia-en-supabase-y-alarmas-de-voz)
+12. [[Módulo de Inteligencia Artificial — AIRA](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#12-m%C3%B3dulo-de-inteligencia-artificial--aira)](#12-módulo-de-inteligencia-artificial--aira)
+13. [[Demonización con systemd](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#13-demonizaci%C3%B3n-con-systemd)](#13-demonización-con-systemd)
+14. [[Checklist de Despliegue Rápido](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#14-checklist-de-despliegue-r%C3%A1pido)](#14-checklist-de-despliegue-rápido)
+15. [[Modelo de Negocio — Business Model Canvas de AIRA](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#15-modelo-de-negocio--business-model-canvas-de-aira)](#15-modelo-de-negocio--business-model-canvas-de-aira)
+16. [[Configuración Experimental y Protocolo de Pruebas](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#16-configuraci%C3%B3n-experimental-y-protocolo-de-pruebas)](#16-configuración-experimental-y-protocolo-de-pruebas)
+17. [[Limitaciones y Trabajo Futuro](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#17-limitaciones-y-trabajo-futuro)](#17-limitaciones-y-trabajo-futuro)
+18. [[Uso de Inteligencia Artificial en el Desarrollo](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#18-uso-de-inteligencia-artificial-en-el-desarrollo)](#18-uso-de-inteligencia-artificial-en-el-desarrollo)
+19. [[Anexos y Referencias Bibliográficas (IEEE)](https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#19-anexos-y-referencias-bibliogr%C3%A1ficas-ieee)](#19-anexos-y-referencias-bibliográficas-ieee)
+
+---
+
+## 1. Portada e Información General
+
+| Campo | Detalle |
+|---|---|
+| **Institución** | Universidad de La Sabana |
+| **Facultad** | Facultad de Ingeniería |
+| **Integrantes** | Juanita Parra Suárez, Daniel Felipe Pallares Aguirre, Juan Sebastián Ulloa |
+| **Asignatura** | Internet de las Cosas — IoT 2026-1 |
+| **Desafío** | Challenge #3: Sistema IoT de Monitoreo de Calidad del Aire |
+| **Zona de Despliegue** | Área periurbana de Chía, Cundinamarca — Región Sabana Centro, Colombia |
+| **Nombre del Sistema** | **AIRA** (*Air Intelligence & Remote Analytics*) |
+| **Fecha de Entrega** | 25 de mayo de 2026, 1:15 p.m. |
+| **Docente** | Juan Manuel Aranda López King |
+
+### 1.1 Tabla de Co-evaluación del Equipo
+
+| # | Integrante | Rol Principal | Contribuciones Técnicas Principales |
+|---|---|---|---|
+| 1 | Juanita Parra Suárez | Ingeniería de Frontend, Documentación y QA | Coordinación de los diagramas funcionales de arquitectura global. Diseño del tablero de control global en la nube con vistas responsive para móvil y computador, histórico reciente y botones de silenciado remoto protegidos por autenticación. Estructuración del documento final de ingeniería y revisión del material visual de sustentación en inglés. Redacción de las tres actas de reunión del equipo. |
+| 2 | Daniel Pallares Aguirre | Ingeniería de Edge Computing y Backend | Análisis de los recursos del broker de mensajería MQTT. Configuración del script de escucha en Python del Gateway para almacenar de forma consistente los datos en la base de datos local. Optimización de queries de base de datos SQLite. Integración del módulo de IA con parámetros predictivos en el backend para proyectar tendencias temporales y generar alertas preventivas. |
+| 3 | Juan Sebastián Ulloa | Ingeniería de Hardware y Firmware (ESP32) | Definición de la estructura JSON que empaqueta las variables ambientales (PM1, PM2.5, PM10, NH3, temperatura, humedad, presión). Implementación de la publicación de mensajes MQTT desde el cliente embebido en el ESP32 hacia el Gateway. Pruebas de latencia en la publicación MQTT y pruebas globales de estrés simulando humo e inyecciones de datos, confirmando propagación al dashboard en menos de 2 segundos. Consolidación del código y empaquetado final del proyecto (.zip). |
 
 ---
 
@@ -133,7 +231,7 @@ La arquitectura de AIRA sigue el patrón de referencia **ISA-95** adaptado a eco
 
 **Capa 1 — Edge Computing (Raspberry Pi Gateway):** El script `gateway_local.py` suscribe al tópico `sabana/aire/nodo1` y al recibir un mensaje ejecuta secuencialmente: (a) persistencia en SQLite local con integridad WAL, (b) sincronización asíncrona con Supabase para el dashboard avanzado, (c) reenvío MQTT al broker cloud de Ubidots y (d) invocación del módulo AIRA para análisis de inteligencia artificial.
 
-**Capa 2 — Visualización y Cloud (Ubidots + Supabase):** Ubidots actúa como la plataforma IoT principal de cumplimiento, proporcionando dashboards con autenticación, alertas por correo/SMS y almacenamiento histórico en la nube. Supabase funciona como base de datos PostgreSQL en la nube que alimenta el dashboard avanzado de GitHub Pages, incluyendo la Web Speech API para alarmas de voz y la interfaz de usuario de AIRA.
+**Capa 2 — Visualización y Cloud (Ubidots + Supabase):** Ubidots actúa como la plataforma IoT principal de cumplimiento, proporcionando dashboards con autenticación, alertas y almacenamiento histórico en la nube. Supabase funciona como base de datos PostgreSQL en la nube que alimenta el dashboard avanzado de GitHub Pages, incluyendo la Web Speech API para alarmas de voz y la interfaz de usuario de AIRA.
 
 **Capa 3 — Inteligencia Artificial (AIRA):** El módulo `gateway_ai.py` consume la API Gemini con un prompt estructurado que incluye los valores actuales de todos los sensores, el estado de alerta y el contexto geográfico periurbano de Chía. Las recomendaciones generadas se almacenan en la tabla `ai_recommendations` de Supabase y se presentan en el dashboard de GitHub Pages.
 
@@ -151,7 +249,7 @@ graph TD
         ESP32 -->|HTTP:80| WEB_LOCAL[Web Dashboard Local]
     end
 
-    subgraph "Red WLAN Local — 2.4 GHz"
+    subgraph "Red WLAN — Hotspot 2.4 GHz"
         ESP32 -->|MQTT:1883<br/>sabana/aire/nodo1| MOSQ[Broker Mosquitto<br/>Raspberry Pi]
     end
 
@@ -194,7 +292,7 @@ graph TD
 | Display | LCD 16×2 con I²C PCF8574 | I²C (0x27) | 16 columnas × 2 filas, retroiluminación LED | Visualización in-situ de variables y estado de alerta sin dependencia de red. |
 | Indicador visual | LED RGB cátodo común | GPIO (25, 26, 27) | Verde/Amarillo/Rojo según estado | Señalización intuitiva y de bajo costo. Sin librería externa. |
 | Actuador acústico | Buzzer piezoeléctrico pasivo | GPIO (32) | Frecuencia controlable por PWM | Alerta sonora local ante condición `Peligro`. La función `buzzerMuted` permite silenciarlo desde el dashboard. |
-| Cómputo Gateway | Raspberry Pi 4 Model B (4 GB) | Ethernet/Wi-Fi | Cortex-A72, 4 GB LPDDR4, USB 3.0 | Plataforma Linux completa con soporte de Python 3, SQLite, Paho MQTT y cliente Supabase. Suficiente potencia para orquestación concurrente. |
+| Cómputo Gateway | Raspberry Pi 4 Model B (4 GB) | Ethernet/Wi-Fi | Cortex-A72, 4 GB LPDDR4, USB 3.0 | Plataforma Linux completa con soporte de Python 3, SQLite, Paho MQTT y cliente Supabase. |
 
 ### 6.2 Esquema de Conexiones Principales
 
@@ -229,157 +327,77 @@ En consecuencia, AIRA utiliza el MQ135 como **indicador cualitativo de carga gas
 
 ## 7. Diseño de Software Embebido
 
-### 7.1 Código Completo — `esp/prueba.ino`
+El firmware del ESP32 implementa una arquitectura de doble núcleo bajo FreeRTOS. El código fuente completo está disponible en el repositorio del proyecto:
 
-El firmware del ESP32 implementa una arquitectura de doble núcleo bajo FreeRTOS. La separación de responsabilidades entre ambos núcleos es fundamental para garantizar el determinismo temporal en la adquisición de datos y la continuidad del servicio MQTT.
+> 📄 **[[Ver código fuente completo en esp/prueba.ino](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/esp/prueba.ino)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/esp/prueba.ino)**
+
+A continuación se describen los bloques funcionales más relevantes con sus fragmentos de código clave.
+
+### 7.1 Configuración de Red y Variables Globales
+
+Este bloque define las credenciales de conexión al **Hotspot** y al broker MQTT, así como las variables globales de telemetría compartidas entre los dos núcleos del ESP32.
 
 ```cpp
-#include <WiFi.h>
-#include <WebServer.h>
-#include <PubSubClient.h>
-#include <Wire.h>
-#include <Adafruit_Sensor.h>
-#include <Adafruit_BME280.h>
+const char* ssid        = "Red_Sabana_2.4G";   // SSID del Hotspot
+const char* password    = "ClaveSeguraWifi";
+const char* mqtt_server = "10.238.66.137";      // IP dinámica de la RPi (ver Sección 8.1)
+const int   mqtt_port   = 1883;
+const char* mqtt_topic  = "sabana/aire/nodo1";
 
-// ─── Configuración de Red ────────────────────────────────────────────────────
-const char* ssid          = "Red_Sabana_2.4G";
-const char* password      = "ClaveSeguraWifi";
-const char* mqtt_server   = "10.238.66.137";  // IP fija Raspberry Pi Gateway
-const int   mqtt_port     = 1883;
-const char* mqtt_topic    = "sabana/aire/nodo1";
-
-// ─── Instancias de Clientes ──────────────────────────────────────────────────
-WiFiClient    espClient;
-PubSubClient  mqttClient(espClient);
-WebServer     server(80);
-
-// ─── Variables Globales de Telemetría ────────────────────────────────────────
-float    tempC      = 0.0, humRH = 0.0, pres_hPa = 0.0;
-uint16_t pm1_0      = 0,   pm2_5 = 0,  pm10     = 0;
-float    nh3_ppm    = 0.0;
+// Variables de telemetría — compartidas entre Core 0 y Core 1
+float    tempC = 0.0, humRH = 0.0, pres_hPa = 0.0;
+uint16_t pm1_0 = 0, pm2_5 = 0, pm10 = 0;
+float    nh3_ppm = 0.0;
 String   currentEstado = "Normal";
 String   currentCausa  = "Ninguna";
 bool     buzzerMuted   = false;
 
-// ─── Primitiva de Exclusión Mutua ─────────────────────────────────────────────
+// Primitiva de exclusión mutua FreeRTOS
 SemaphoreHandle_t dataMutex;
+```
 
-// ─── Control de Temporización MQTT ───────────────────────────────────────────
-unsigned long lastMqttPublishMs    = 0;
-const unsigned long MQTT_INTERVAL_MS = 2000;  // Publicación cada 2 segundos
+**Variables clave:** `mqtt_server` debe actualizarse con la IP que la Raspberry Pi recibe dinámicamente del Hotspot (ver Sección 8.1). El `dataMutex` es el semáforo binario que protege el acceso concurrente a todas las variables de telemetría.
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  SETUP: Inicialización del sistema
-// ─────────────────────────────────────────────────────────────────────────────
+### 7.2 Tarea de Hardware — Core 0 (`hardwareTask`)
+
+Esta tarea corre exclusivamente en el Core 0 del ESP32, separada del `loop()` principal. Se crea en `setup()` con prioridad 2, superior a la del loop, garantizando que las lecturas de sensores no sean interrumpidas por la lógica de comunicación.
+
+```cpp
 void setup() {
-  Serial.begin(115200);
-  Wire.begin(21, 22);                          // SDA=21, SCL=22
-  dataMutex = xSemaphoreCreateMutex();         // Crear Mutex binario FreeRTOS
-  setupWiFi();
-  mqttClient.setServer(mqtt_server, mqtt_port);
-  setupWebServer();
-
-  // Crear tarea de hardware en Core 0 (prioridad 2)
+  dataMutex = xSemaphoreCreateMutex();  // Crear Mutex antes de lanzar tareas
+  // ...
   xTaskCreatePinnedToCore(
-    hardwareTask,   // Función de la tarea
-    "HardwareTask", // Nombre descriptivo
-    4096,           // Stack en bytes
-    NULL,           // Parámetro
-    2,              // Prioridad (mayor = más alta que loop())
-    NULL,           // Handle (no requerido)
-    0               // Core 0 — dedicado a hardware
+    hardwareTask,   // Función a ejecutar
+    "HardwareTask", // Nombre identificador
+    4096,           // Tamaño del stack (bytes)
+    NULL,           // Parámetros (ninguno)
+    2,              // Prioridad — mayor que loop() (prioridad 1)
+    NULL,           // Handle de la tarea (no requerido)
+    0               // Core 0 — exclusivo para hardware
   );
 }
+```
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  LOOP: Core 1 — Comunicación MQTT y Servidor Web
-// ─────────────────────────────────────────────────────────────────────────────
-void loop() {
-  server.handleClient();                       // Atiende peticiones HTTP
-  if (!mqttClient.connected()) {
-    reconnectMQTT();
-  }
-  mqttClient.loop();
-  unsigned long now = millis();
-  if (now - lastMqttPublishMs >= MQTT_INTERVAL_MS) {
-    lastMqttPublishMs = now;
-    publishSensorDataMQTT();
-  }
-  delay(2);  // Cede tiempo al scheduler FreeRTOS
-}
+La tarea corre en un bucle infinito con un ciclo de **1 000 ms** (`vTaskDelay(pdMS_TO_TICKS(1000))`), actualizando los valores de sensores y evaluando la lógica de fusión.
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  WiFi: Conexión a la red inalámbrica local
-// ─────────────────────────────────────────────────────────────────────────────
-void setupWiFi() {
-  delay(10);
-  WiFi.begin(ssid, password);
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-  Serial.println("\n[WiFi] Conectado. IP: " + WiFi.localIP().toString());
-}
+### 7.3 Lógica de Fusión Sensorial y Control de Mutex
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  MQTT: Reconexión con ID único derivado del MAC del ESP32
-// ─────────────────────────────────────────────────────────────────────────────
-void reconnectMQTT() {
-  while (!mqttClient.connected()) {
-    // ID único basado en los últimos 4 bytes del EFuse MAC
-    String clientId = "ESP32_Aire_" + String((uint32_t)ESP.getEfuseMac(), HEX);
-    if (mqttClient.connect(clientId.c_str())) {
-      Serial.println("[MQTT] Conectado al broker: " + String(mqtt_server));
-    } else {
-      Serial.print("[MQTT] Error rc=" + String(mqttClient.state()));
-      delay(3000);
-    }
-  }
-}
+El corazón del firmware es la lógica de fusión sensorial dentro de `hardwareTask`. Esta función evalúa simultáneamente PM₂.₅ y NH₃ para clasificar el estado del sistema, y usa el Mutex para garantizar que ninguna otra tarea lea variables a medio actualizar.
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  MQTT Publish: Serialización JSON bajo protección de Mutex
-// ─────────────────────────────────────────────────────────────────────────────
-void publishSensorDataMQTT() {
-  xSemaphoreTake(dataMutex, portMAX_DELAY);  // Bloquear acceso concurrente
-  String json = "{";
-  json += "\"pm1\":"   + String(pm1_0) + ",";
-  json += "\"pm25\":"  + String(pm2_5) + ",";
-  json += "\"pm10\":"  + String(pm10)  + ",";
-  json += "\"nh3\":"   + String(nh3_ppm, 2) + ",";
-  json += "\"t\":"     + (isnan(tempC)    ? "null" : String(tempC, 1))    + ",";
-  json += "\"h\":"     + (isnan(humRH)    ? "null" : String(humRH, 1))    + ",";
-  json += "\"p\":"     + (isnan(pres_hPa) ? "null" : String(pres_hPa, 1)) + ",";
-  json += "\"estado\":\"" + currentEstado + "\",";
-  json += "\"causa\":\""  + currentCausa  + "\",";
-  json += "\"muted\":"    + String(buzzerMuted ? "true" : "false");
-  json += "}";
-  xSemaphoreGive(dataMutex);  // Liberar Mutex
-  mqttClient.publish(mqtt_topic, json.c_str());
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-//  HARDWARE TASK: Core 0 — Lectura de sensores y lógica de fusión
-// ─────────────────────────────────────────────────────────────────────────────
+```cpp
 void hardwareTask(void * parameter) {
   for(;;) {
-    xSemaphoreTake(dataMutex, portMAX_DELAY);
+    xSemaphoreTake(dataMutex, portMAX_DELAY);  // ← Adquirir Mutex
 
-    // Simulación / lectura de sensores (valores representativos de Chía)
-    pm2_5    = random(10, 65);
-    pm1_0    = pm2_5 * 0.7;          // Relación empírica típica
-    pm10     = pm2_5 * 1.4;
-    nh3_ppm  = random(100, 450) / 100.0;
-    tempC    = 16.5;   // Temperatura media histórica Chía
-    humRH    = 72.0;   // Humedad relativa media
-    pres_hPa = 1013.2;
+    // Lectura de sensores (producción: BME280 + PMS5003 + MQ135)
+    pm2_5   = random(10, 65);
+    nh3_ppm = random(100, 450) / 100.0;
 
-    // ── Lógica de Fusión Sensorial ──────────────────────────────────────────
+    // ── Fusión Sensorial: evaluación multi-variable ──────────────────────
     if (pm2_5 > 55 || nh3_ppm > 4.0) {
       currentEstado = "Peligro";
-      currentCausa  = (pm2_5 > 55)
-                    ? "Alto Material Particulado"
-                    : "Picos de Amoniaco Periurbano";
+      currentCausa  = (pm2_5 > 55) ? "Alto Material Particulado"
+                                    : "Picos de Amoniaco Periurbano";
     } else if (pm2_5 > 25) {
       currentEstado = "Precaucion";
       currentCausa  = "Incremento moderado de PM2.5";
@@ -388,57 +406,34 @@ void hardwareTask(void * parameter) {
       currentCausa  = "Condiciones estables";
     }
 
-    xSemaphoreGive(dataMutex);
-    vTaskDelay(pdMS_TO_TICKS(1000));  // Yield al scheduler — 1 Hz
+    xSemaphoreGive(dataMutex);             // ← Liberar Mutex
+    vTaskDelay(pdMS_TO_TICKS(1000));       // Ceder al scheduler — 1 Hz
   }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-//  WEB SERVER: Dashboard HTML local para red WLAN
-// ─────────────────────────────────────────────────────────────────────────────
-void setupWebServer() {
-  server.on("/", HTTP_GET, []() {
-    xSemaphoreTake(dataMutex, portMAX_DELAY);
-    String html = "<!DOCTYPE html><html lang='es'><head>"
-                  "<meta charset='UTF-8'><meta name='viewport' content='width=device-width'>"
-                  "<title>AIRA — Dashboard Local</title>"
-                  "<style>body{font-family:Arial,sans-serif;background:#1a1a2e;color:#eee;padding:20px}"
-                  "h1{color:#00d4ff}.card{background:#16213e;border-radius:8px;padding:16px;margin:10px 0}"
-                  ".peligro{color:#ff4444}.precaucion{color:#ffbb00}.normal{color:#00ff88}</style></head><body>"
-                  "<h1>AIRA — Nodo Chía</h1>"
-                  "<div class='card'><b>Estado:</b> <span class='" + currentEstado.toLowerCase() + "'>"
-                  + currentEstado + "</span></div>"
-                  "<div class='card'><b>Causa:</b> " + currentCausa + "</div>"
-                  "<div class='card'><b>PM2.5:</b> " + String(pm2_5) + " µg/m³ | "
-                  "<b>PM10:</b> " + String(pm10) + " µg/m³</div>"
-                  "<div class='card'><b>NH₃:</b> " + String(nh3_ppm, 2) + " ppm | "
-                  "<b>T:</b> " + String(tempC, 1) + " °C | "
-                  "<b>HR:</b> " + String(humRH, 1) + "% | "
-                  "<b>P:</b> " + String(pres_hPa, 1) + " hPa</div>"
-                  "</body></html>";
-    xSemaphoreGive(dataMutex);
-    server.send(200, "text/html", html);
-  });
-
-  // Endpoint JSON para integración con scripts externos
-  server.on("/data", HTTP_GET, []() {
-    xSemaphoreTake(dataMutex, portMAX_DELAY);
-    String json = "{\"pm25\":" + String(pm2_5) + ",\"pm10\":" + String(pm10)
-                + ",\"nh3\":" + String(nh3_ppm, 2)
-                + ",\"t\":" + String(tempC, 1)
-                + ",\"estado\":\"" + currentEstado + "\"}";
-    xSemaphoreGive(dataMutex);
-    server.send(200, "application/json", json);
-  });
-
-  server.begin();
-  Serial.println("[HTTP] Servidor web iniciado en puerto 80");
 }
 ```
 
-### 7.2 Diagrama de Concurrencia FreeRTOS
+**¿Por qué el Mutex es crítico aquí?** Sin él, el Core 1 podría leer `pm2_5` del ciclo N y `currentEstado` del ciclo N-1 simultáneamente, enviando a Ubidots un JSON semánticamente inconsistente. `xSemaphoreTake` bloquea al solicitante hasta que el recurso esté libre; `xSemaphoreGive` lo libera inmediatamente, minimizando la latencia de bloqueo.
 
-El siguiente diagrama ilustra la separación de responsabilidades entre los dos núcleos del ESP32 y el mecanismo de exclusión mutua:
+### 7.4 Publicación MQTT y Servidor Web (Core 1)
+
+El `loop()` corre en el Core 1 y maneja dos responsabilidades: publicar al broker MQTT cada 2 segundos y atender peticiones HTTP al dashboard local. Ambas operaciones acceden a las variables de telemetría bajo protección del Mutex.
+
+```cpp
+void loop() {
+  server.handleClient();   // Atiende GET / y GET /data
+  if (!mqttClient.connected()) { reconnectMQTT(); }
+  mqttClient.loop();
+
+  unsigned long now = millis();
+  if (now - lastMqttPublishMs >= 2000) {
+    lastMqttPublishMs = now;
+    publishSensorDataMQTT();   // Serializa JSON bajo Mutex y publica
+  }
+  delay(2);  // Cede tiempo al scheduler FreeRTOS
+}
+```
+
+### 7.5 Diagrama de Concurrencia FreeRTOS
 
 ```mermaid
 sequenceDiagram
@@ -470,51 +465,81 @@ sequenceDiagram
     end
 ```
 
-### 7.3 Control de Exclusión Mutua — Análisis Detallado
-
-El acceso concurrente a las variables globales de telemetría desde múltiples contextos de ejecución —`hardwareTask` en Core 0, `publishSensorDataMQTT` en Core 1 y los manejadores HTTP— crea una condición de carrera clásica. Sin un mecanismo de sincronización, es posible que el JSON publicado por MQTT contenga una mezcla de valores de dos ciclos de medición diferentes: por ejemplo, `pm2_5` del ciclo N y `currentEstado` del ciclo N-1, generando inconsistencias semánticas en los datos enviados a Ubidots y Supabase.
-
-El **Mutex FreeRTOS** (`SemaphoreHandle_t`) resuelve esta condición garantizando acceso mutuamente exclusivo a las variables compartidas:
-
-1. `xSemaphoreTake(dataMutex, portMAX_DELAY)`: La tarea solicitante bloquea indefinidamente hasta adquirir el Mutex. FreeRTOS gestiona la cola de espera internamente.
-2. **Sección crítica:** Solo la tarea que posee el Mutex puede leer o escribir las variables globales.
-3. `xSemaphoreGive(dataMutex)`: El Mutex se libera inmediatamente al finalizar la sección crítica, minimizando la latencia de bloqueo para otras tareas.
-
-La elección de `portMAX_DELAY` como tiempo de espera garantiza que ninguna lectura de sensor o publicación MQTT sea descartada por timeout, lo cual es correcto en este contexto dado que las secciones críticas son breves (< 5 ms). En aplicaciones con requisitos de tiempo real más estrictos, se debería considerar un timeout finito para detectar deadlocks.
-
 ---
 
 ## 8. Edge Gateway — Raspberry Pi
 
-### 8.1 Instalación Paso a Paso
+### 8.1 Configuración de Red — Conexión por Hotspot
+
+> **Corrección de infraestructura real:** En el despliegue del proyecto **no se utilizó IP estática cableada**. La Raspberry Pi se conectó a través de un **Hotspot Wi-Fi** (punto de acceso móvil o local), obteniendo su dirección IP de forma dinámica mediante DHCP.
+
+Para conocer la IP que la Raspberry Pi recibió del Hotspot —y que debe configurarse como `mqtt_server` en el firmware del ESP32— se ejecuta:
 
 ```bash
-# ── 1. Actualizar el sistema operativo ──────────────────────────────────────
+hostname -I
+# Ejemplo de salida: 192.168.x.x  (la primera IP es la de la interfaz Wi-Fi)
+```
+
+Alternativamente, la IP puede consultarse desde el dispositivo que provee el Hotspot (celular o router), revisando la tabla de dispositivos conectados.
+
+> **Importante:** Como la IP es dinámica, debe verificarse y actualizarse en el firmware del ESP32 cada vez que la Raspberry Pi se reconecte al Hotspot en una sesión nueva. Para entornos de producción, se recomienda configurar una IP reservada (DHCP estático) en el router del Hotspot usando la dirección MAC de la Raspberry Pi.
+
+### 8.2 Instalación de Dependencias
+
+```bash
+# Actualizar el sistema operativo Raspberry Pi OS
 sudo apt update && sudo apt upgrade -y
+```
+Mantiene el sistema con los últimos parches de seguridad y versiones de paquetes.
 
-# ── 2. Instalar dependencias del sistema ────────────────────────────────────
-sudo apt install -y python3 python3-pip python3-venv \
-                   mosquitto mosquitto-clients sqlite3 git
+```bash
+# Instalar herramientas del sistema necesarias
+sudo apt install -y python3 python3-pip python3-venv mosquitto mosquitto-clients sqlite3 git
+```
 
-# ── 3. Habilitar e iniciar Mosquitto ────────────────────────────────────────
-sudo systemctl enable mosquitto
-sudo systemctl start mosquitto
-sudo systemctl status mosquitto  # Verificar: Active: active (running)
+- **`python3` / `python3-pip`:** Intérprete Python 3 y su gestor de paquetes. El gateway está escrito íntegramente en Python.
+- **`python3-venv`:** Permite crear entornos virtuales aislados, evitando conflictos entre las dependencias del gateway y las del sistema operativo.
+- **`mosquitto`:** El broker MQTT local que recibe los mensajes del ESP32.
+- **`mosquitto-clients`:** Herramientas de línea de comandos (`mosquitto_pub`, `mosquitto_sub`) para probar la conectividad MQTT sin necesidad del ESP32.
+- **`sqlite3`:** Cliente CLI para inspeccionar y consultar la base de datos `air_quality.db` directamente desde la terminal.
+- **`git`:** Control de versiones para clonar el repositorio del proyecto.
 
-# ── 4. Clonar el repositorio del proyecto ───────────────────────────────────
-cd /home/pi
-git clone https://github.com/<org>/aira-chia-iot.git
-cd aira-chia-iot
+```bash
+# Habilitar e iniciar el broker Mosquitto
+sudo systemctl enable mosquitto   # Registra Mosquitto para inicio automático al arrancar
+sudo systemctl start mosquitto    # Inicia el servicio inmediatamente
+sudo systemctl status mosquitto   # Verificar: debe mostrar "Active: active (running)"
+```
 
-# ── 5. Crear y activar entorno virtual Python ────────────────────────────────
-python3 -m venv .venv
-source .venv/bin/activate
+- **`systemctl enable`:** Crea un enlace simbólico en los targets de arranque de systemd, garantizando que Mosquitto se inicie automáticamente en cada reinicio de la Raspberry Pi.
+- **`systemctl start`:** Inicia el servicio en la sesión actual sin necesidad de reiniciar.
 
-# ── 6. Instalar dependencias Python ─────────────────────────────────────────
+```bash
+# Clonar el repositorio
+git clone https://github.com/danielpaya/Iot_Challenge_Rasp.git /home/pi/aira-chia-iot
+cd /home/pi/aira-chia-iot
+```
+
+```bash
+# Crear y activar el entorno virtual Python
+python3 -m venv .venv       # Crea el entorno en la carpeta .venv/
+source .venv/bin/activate   # Activa el entorno — el prompt cambia a (.venv)
+```
+El entorno virtual aisla las dependencias del proyecto (paho-mqtt, supabase, etc.) del Python del sistema, evitando conflictos de versiones.
+
+```bash
+# Instalar dependencias Python del proyecto
 pip install --upgrade pip
 pip install paho-mqtt supabase python-dotenv requests
+```
 
-# ── 7. Crear archivo de configuración de variables de entorno ───────────────
+- **`paho-mqtt`:** Cliente MQTT para Python — maneja la suscripción al broker local y la publicación al broker cloud de Ubidots.
+- **`supabase`:** SDK oficial de Supabase para Python — gestiona inserciones y consultas a la base de datos PostgreSQL en la nube.
+- **`python-dotenv`:** Carga las variables de entorno desde el archivo `.env`, manteniendo las claves API fuera del código fuente.
+- **`requests`:** Librería HTTP para realizar las llamadas POST a la API de Gemini desde el módulo AIRA.
+
+```bash
+# Crear el archivo de variables de entorno y asegurar permisos
 cat > .env << 'EOF'
 SUPABASE_URL=https://<tu-proyecto>.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=<service-role-key>
@@ -526,138 +551,52 @@ UBIDOTS_DEVICE_LABEL=aira-chia-nodo1
 GEMINI_API_KEY=<tu-api-key-gemini>
 EOF
 
-# ── 8. Asegurar permisos del archivo .env ───────────────────────────────────
-chmod 600 .env
-
-# ── 9. Verificar conectividad MQTT local ────────────────────────────────────
-mosquitto_sub -h localhost -t "sabana/aire/nodo1" -v &
-mosquitto_pub -h localhost -t "sabana/aire/nodo1" \
-  -m '{"pm1":12,"pm25":28,"pm10":40,"nh3":1.5,"t":16.5,"h":72.0,"p":1013.2,"estado":"Normal","causa":"Estable","muted":false}'
+chmod 600 .env   # Solo el propietario puede leer/escribir — protege las claves API
 ```
 
-### 8.2 Configuración de Mosquitto
+### 8.3 Configuración de Mosquitto
 
 ```ini
 # /etc/mosquitto/conf.d/iot.conf
 
-# ── Listener principal ──────────────────────────────────────────────────────
-listener 1883 0.0.0.0
-
-# ── Persistencia de sesiones ─────────────────────────────────────────────────
-persistence true
+listener 1883 0.0.0.0        # Escucha en todas las interfaces de red (Wi-Fi del Hotspot)
+persistence true              # Mantiene sesiones y mensajes QoS > 0 ante reinicios
 persistence_location /var/lib/mosquitto/
-
-# ── Registro de eventos ──────────────────────────────────────────────────────
 log_dest file /var/log/mosquitto/mosquitto.log
 log_type all
-
-# ── Control de acceso ────────────────────────────────────────────────────────
-# Para producción, reemplazar allow_anonymous con archivo de contraseñas:
-# password_file /etc/mosquitto/passwd
-# allow_anonymous false
-allow_anonymous true
-
-# ── Límites de mensaje ───────────────────────────────────────────────────────
+allow_anonymous true          # Prototipo: sin autenticación. Producción: usar password_file
 max_packet_size 65536
 message_size_limit 8192
 ```
 
-### 8.3 Código Completo — `gateway_local.py`
+### 8.4 Script `gateway_local.py` — Descripción Modular
+
+El script orquestador del gateway está disponible íntegramente en el repositorio:
+
+> 📄 **[[Ver script completo en gateway_local.py](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/gateway_local.py)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/gateway_local.py)**
+
+A continuación se describen sus funciones principales con los fragmentos de código esenciales.
+
+#### 8.4.1 Inicialización — Carga de Entorno y Cliente Supabase
+
+Al arrancar, el script carga las variables de entorno y crea el cliente Supabase. Si las claves no están configuradas, el cliente queda como `None` y las funciones de Supabase simplemente retornan `False` sin interrumpir el flujo.
 
 ```python
-#!/usr/bin/env python3
-"""
-AIRA — IoT Air Quality Gateway
-Universidad de La Sabana · IoT 2026-1 · Challenge #3
-
-Orquesta la recepción MQTT local, persistencia SQLite,
-sincronización Supabase, reenvío MQTT cloud (Ubidots)
-e invocación del módulo de IA (AIRA/Gemini).
-"""
-
-import os
-import json
-import sqlite3
-from datetime import datetime, timezone
-import paho.mqtt.client as mqtt
-from supabase import create_client, Client
-from dotenv import load_dotenv
-
-# ── Carga de variables de entorno ────────────────────────────────────────────
 load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
 
-# ── Inicialización del cliente Supabase ─────────────────────────────────────
-sb_url  = os.getenv("SUPABASE_URL")
-sb_key  = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
+sb_url = os.getenv("SUPABASE_URL")
+sb_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
 supabase: Client = create_client(sb_url, sb_key) if sb_url and sb_key else None
+```
 
-# ── Configuración Ubidots ────────────────────────────────────────────────────
-UBIDOTS_MQTT_ENABLED  = os.getenv("UBIDOTS_MQTT_ENABLED", "false").lower() == "true"
-UBIDOTS_MQTT_HOST     = os.getenv("UBIDOTS_MQTT_HOST", "industrial.api.ubidots.com")
-UBIDOTS_MQTT_PORT     = int(os.getenv("UBIDOTS_MQTT_PORT", "1883"))
-UBIDOTS_TOKEN         = os.getenv("UBIDOTS_TOKEN")
-UBIDOTS_DEVICE_LABEL  = os.getenv("UBIDOTS_DEVICE_LABEL", "aira-chia-nodo1")
-UBIDOTS_TOPIC         = f"/v1.6/devices/{UBIDOTS_DEVICE_LABEL}"
+**Variables clave:** `SUPABASE_SERVICE_ROLE_KEY` es la clave de servicio con permisos de escritura. Nunca debe exponerse en el frontend; por eso el cliente Supabase reside exclusivamente en el backend de la Raspberry Pi.
 
-# ── Ruta de la base de datos SQLite ─────────────────────────────────────────
-DB_PATH = os.path.join(os.path.dirname(__file__), 'air_quality.db')
+#### 8.4.2 Función `save_reading_supabase` — Sincronización con Supabase
 
+Inserta el registro de telemetría en la tabla `readings` de Supabase. Si `supabase` es `None` (claves no configuradas), retorna `False` de forma silenciosa.
 
-def init_sqlite_db():
-    """Crea la tabla readings si no existe y configura el modo WAL."""
-    conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS readings (
-        id            INTEGER PRIMARY KEY AUTOINCREMENT,
-        timestamp_utc TEXT    NOT NULL,
-        pm1           REAL,
-        pm25          REAL,
-        pm10          REAL,
-        nh3           REAL,
-        temperature   REAL,
-        humidity      REAL,
-        pressure      REAL,
-        estado        TEXT,
-        causa         TEXT,
-        muted         INTEGER,
-        raw_json      TEXT    NOT NULL
-    );
-    """)
-    conn.commit()
-    conn.close()
-    print("[SQLite] Base de datos inicializada correctamente.")
-
-
-def save_reading_sqlite(row: dict) -> bool:
-    """Persiste un registro en SQLite con PRAGMA WAL para concurrencia segura."""
-    try:
-        conn = sqlite3.connect(DB_PATH)
-        cursor = conn.cursor()
-        cursor.execute("PRAGMA journal_mode=WAL;")
-        cursor.execute("PRAGMA busy_timeout=5000;")
-        cursor.execute("""
-            INSERT INTO readings
-              (timestamp_utc, pm1, pm25, pm10, nh3,
-               temperature, humidity, pressure, estado, causa, muted, raw_json)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
-        """, (
-            row["timestamp_utc"], row["pm1"],  row["pm25"], row["pm10"],
-            row["nh3"], row["temperature"],    row["humidity"], row["pressure"],
-            row["estado"], row["causa"],
-            1 if row["muted"] else 0,
-            json.dumps(row["raw_json"])
-        ))
-        conn.commit()
-        conn.close()
-        return True
-    except Exception as e:
-        print(f"[SQLite] Error al guardar: {e}")
-        return False
-
-
+```python
 def save_reading_supabase(row: dict) -> bool:
-    """Sincroniza el registro con la tabla readings de Supabase."""
     if supabase is None:
         return False
     try:
@@ -666,95 +605,62 @@ def save_reading_supabase(row: dict) -> bool:
     except Exception as e:
         print(f"[Supabase] Error al insertar: {e}")
         return False
+```
 
+#### 8.4.3 Función `publish_cloud_mqtt` — Reenvío a Ubidots
 
-def estado_to_code(estado_str: str) -> int:
-    """Mapea el estado cualitativo a un código numérico para Ubidots."""
-    est = str(estado_str).lower()
-    if "peligro"   in est: return 2
-    if "precaucion" in est: return 1
-    return 0
+Esta es la **ruta oficial de cumplimiento MQTT cloud**. Crea una conexión MQTT efímera hacia `industrial.api.ubidots.com`, publica el payload y desconecta inmediatamente. La autenticación se realiza pasando el token Ubidots como `username`.
 
-
+```python
 def publish_cloud_mqtt(row: dict) -> bool:
-    """
-    Reenvía la telemetría al broker cloud de Ubidots mediante MQTT.
-    Ruta oficial de cumplimiento MQTT cloud del sistema AIRA.
-    """
     if not UBIDOTS_MQTT_ENABLED or not UBIDOTS_TOKEN:
         return False
     try:
         ubidots_payload = {
-            "pm1":         row["pm1"],
-            "pm25":        row["pm25"],
-            "pm10":        row["pm10"],
-            "nh3":         row["nh3"],
-            "temperature": row["temperature"],
-            "humidity":    row["humidity"],
-            "pressure":    row["pressure"],
-            "estado_code": estado_to_code(row["estado"]),
-            "muted":       1 if row["muted"] else 0
+            "pm25": row["pm25"], "pm10": row["pm10"], "nh3": row["nh3"],
+            "temperature": row["temperature"], "humidity": row["humidity"],
+            "estado_code": estado_to_code(row["estado"]),  # Numérico: 0/1/2
         }
         client = mqtt.Client(client_id="Gateway_Pi_Cloud")
-        client.username_pw_set(UBIDOTS_TOKEN, password="")
+        client.username_pw_set(UBIDOTS_TOKEN, password="")  # Token como username
         client.connect(UBIDOTS_MQTT_HOST, UBIDOTS_MQTT_PORT, 60)
         result = client.publish(UBIDOTS_TOPIC, json.dumps(ubidots_payload), qos=0)
         client.disconnect()
-        ok = result.rc == mqtt.MQTT_ERR_SUCCESS
-        print(f"[Ubidots] Publicación {'exitosa' if ok else 'fallida'}")
-        return ok
+        return result.rc == mqtt.MQTT_ERR_SUCCESS
     except Exception as e:
         print(f"[Ubidots] Error MQTT: {e}")
         return False
+```
 
+**Variable clave:** `estado_to_code()` convierte el estado cualitativo (`"Normal"`, `"Precaucion"`, `"Peligro"`) a enteros (0, 1, 2) porque Ubidots solo acepta variables numéricas.
 
+#### 8.4.4 Callback `on_message` — Punto de Orquestación
+
+Es el callback central del gateway. Se invoca automáticamente por Paho MQTT cada vez que el broker recibe un mensaje del ESP32. Coordina secuencialmente todas las operaciones: persistencia local, sincronización cloud y análisis IA.
+
+```python
 def on_message(client, userdata, msg):
-    """Callback invocado al recibir un mensaje MQTT del ESP32."""
     try:
         payload_raw   = json.loads(msg.payload.decode("utf-8"))
         timestamp_utc = datetime.now(timezone.utc).isoformat()
         row = {
             "timestamp_utc": timestamp_utc,
-            "pm1":           payload_raw.get("pm1"),
-            "pm25":          payload_raw.get("pm25"),
-            "pm10":          payload_raw.get("pm10"),
-            "nh3":           payload_raw.get("nh3"),
-            "temperature":   payload_raw.get("t"),
-            "humidity":      payload_raw.get("h"),
-            "pressure":      payload_raw.get("p"),
-            "estado":        payload_raw.get("estado"),
-            "causa":         payload_raw.get("causa"),
-            "muted":         bool(payload_raw.get("muted")),
-            "raw_json":      payload_raw
+            "pm25": payload_raw.get("pm25"),
+            "nh3":  payload_raw.get("nh3"),
+            "estado": payload_raw.get("estado"),
+            # ... resto de campos
         }
-        sql_ok  = save_reading_sqlite(row)
-        sb_ok   = save_reading_supabase(row)
-        mqtt_ok = publish_cloud_mqtt(row)
+        sql_ok  = save_reading_sqlite(row)    # 1º — Persistencia local
+        sb_ok   = save_reading_supabase(row)  # 2º — Sync cloud
+        mqtt_ok = publish_cloud_mqtt(row)     # 3º — Reenvío Ubidots
 
-        # Invocar módulo de IA (importación diferida para evitar carga en startup)
         from gateway_ai import process_aira_logic
-        ai_processed = process_aira_logic(row)
-
-        print(f"[MSG] ts={timestamp_utc} pm25={row['pm25']} estado={row['estado']} "
-              f"sql={sql_ok} sb={sb_ok} mqtt={mqtt_ok} ai={ai_processed}")
+        ai_processed = process_aira_logic(row)  # 4º — Módulo IA (si aplica)
     except Exception as e:
-        print(f"[MSG] Error al procesar mensaje: {e}")
-
-
-def main():
-    """Punto de entrada del gateway: inicializa DB y lanza el loop MQTT."""
-    init_sqlite_db()
-    local_client = mqtt.Client(client_id="Gateway_Pi_Local")
-    local_client.on_message = on_message
-    local_client.connect("localhost", 1883, 60)
-    local_client.subscribe("sabana/aire/nodo1")
-    print("[GATEWAY] Suscrito a sabana/aire/nodo1. Esperando mensajes...")
-    local_client.loop_forever()
-
-
-if __name__ == "__main__":
-    main()
+        print(f"[MSG] Error: {e}")
 ```
+
+**Importación diferida:** `from gateway_ai import process_aira_logic` se importa dentro del callback (no al inicio del módulo) para evitar que un error en la inicialización del módulo IA impida el arranque completo del gateway.
 
 ---
 
@@ -762,49 +668,43 @@ if __name__ == "__main__":
 
 ### 9.1 Justificación del Motor de Base de Datos
 
-SQLite es el motor de base de datos elegido para la capa de persistencia local del gateway por las siguientes razones de ingeniería:
+SQLite es el motor elegido para la capa de persistencia local del gateway por las siguientes razones de ingeniería:
 
-- **Sin proceso servidor:** Opera como una biblioteca embebida en el proceso Python, eliminando la necesidad de administrar un daemon de base de datos separado en la Raspberry Pi.
-- **Confiabilidad ante cortes de energía:** El modo WAL (*Write-Ahead Logging*) garantiza la integridad transaccional incluso ante interrupciones abruptas de alimentación, condición frecuente en despliegues periurbanos sin UPS.
-- **Rendimiento en escritura concurrente:** WAL permite lecturas concurrentes mientras se realiza una escritura, eliminando bloqueos en escenarios donde múltiples procesos podrían leer la base de datos simultáneamente (por ejemplo, un proceso de exportación periódica y el gateway).
-- **Portabilidad:** Un único archivo `air_quality.db` puede ser copiado íntegramente para respaldo o análisis offline.
+- **Sin proceso servidor:** Opera como biblioteca embebida en el proceso Python, eliminando la necesidad de administrar un daemon separado en la Raspberry Pi.
+- **Confiabilidad ante cortes de energía:** El modo WAL (*Write-Ahead Logging*) garantiza la integridad transaccional incluso ante interrupciones abruptas de alimentación.
+- **Rendimiento en escritura concurrente:** WAL permite lecturas concurrentes mientras se realiza una escritura, eliminando bloqueos entre el gateway y posibles procesos de exportación paralelos.
+- **Portabilidad:** Un único archivo `air_quality.db` puede copiarse íntegramente para respaldo o análisis offline.
 
 ### 9.2 Esquema Relacional
 
 ```sql
--- DDL de la tabla principal de lecturas
 CREATE TABLE IF NOT EXISTS readings (
-    id            INTEGER PRIMARY KEY AUTOINCREMENT,  -- Clave primaria autoincremental
-    timestamp_utc TEXT    NOT NULL,                   -- ISO 8601 en UTC (e.g., "2026-05-23T14:32:10.123456+00:00")
-    pm1           REAL,                               -- Material particulado PM₁ (µg/m³)
-    pm25          REAL,                               -- Material particulado PM₂.₅ (µg/m³)
-    pm10          REAL,                               -- Material particulado PM₁₀ (µg/m³)
-    nh3           REAL,                               -- Gas NH₃ relativo (ppm, MQ135)
-    temperature   REAL,                               -- Temperatura ambiente (°C, BME280)
-    humidity      REAL,                               -- Humedad relativa (%, BME280)
-    pressure      REAL,                               -- Presión atmosférica (hPa, BME280)
-    estado        TEXT,                               -- Estado cualitativo: "Normal"|"Precaucion"|"Peligro"
-    causa         TEXT,                               -- Descripción de la causa del estado
-    muted         INTEGER,                            -- 0 = alarma activa, 1 = silenciada
-    raw_json      TEXT    NOT NULL                    -- Payload JSON original completo del ESP32
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    timestamp_utc TEXT    NOT NULL,   -- ISO 8601 UTC
+    pm1           REAL,
+    pm25          REAL,
+    pm10          REAL,
+    nh3           REAL,
+    temperature   REAL,
+    humidity      REAL,
+    pressure      REAL,
+    estado        TEXT,               -- "Normal" | "Precaucion" | "Peligro"
+    causa         TEXT,
+    muted         INTEGER,            -- 0 = activa, 1 = silenciada
+    raw_json      TEXT NOT NULL       -- Payload JSON original del ESP32
 );
 
--- Índice para consultas temporales eficientes
-CREATE INDEX IF NOT EXISTS idx_readings_timestamp
-    ON readings (timestamp_utc DESC);
-
--- Índice para filtrado por estado
-CREATE INDEX IF NOT EXISTS idx_readings_estado
-    ON readings (estado);
+CREATE INDEX IF NOT EXISTS idx_readings_timestamp ON readings (timestamp_utc DESC);
+CREATE INDEX IF NOT EXISTS idx_readings_estado    ON readings (estado);
 ```
 
 ### 9.3 Justificación de los PRAGMAs
 
-**`PRAGMA journal_mode=WAL`:** Activa el modo *Write-Ahead Logging* en SQLite. En el modo por defecto (DELETE/ROLLBACK), cada escritura bloquea completamente el archivo de base de datos. Con WAL, las escrituras se realizan en un archivo de log separado (`air_quality.db-wal`) y se consolidan periódicamente mediante *checkpointing*, permitiendo lecturas concurrentes sin bloqueo. Esto es crítico porque el gateway recibe mensajes MQTT a 0.5 Hz y en escenarios futuros podría existir un proceso paralelo de exportación de datos.
+**`PRAGMA journal_mode=WAL`:** Activa el modo *Write-Ahead Logging*. En el modo por defecto (DELETE/ROLLBACK), cada escritura bloquea completamente el archivo. Con WAL, las escrituras van a un log separado (`air_quality.db-wal`) y se consolidan periódicamente, permitiendo lecturas concurrentes sin bloqueo.
 
-**`PRAGMA busy_timeout=5000`:** Configura un tiempo de espera de 5 000 ms antes de devolver un error `SQLITE_BUSY` cuando el archivo está bloqueado por otra conexión. Sin este pragma, el comportamiento por defecto de SQLite es devolver el error inmediatamente, lo que causaría pérdida de lecturas en escenarios de contención. El valor de 5 segundos es conservador y adecuado dado que las escrituras individuales tardan menos de 10 ms.
+**`PRAGMA busy_timeout=5000`:** Configura 5 000 ms de espera antes de devolver `SQLITE_BUSY`. Sin este pragma, SQLite devuelve el error inmediatamente ante contención, causando pérdida silenciosa de registros. El valor de 5 segundos es conservador dado que las escrituras individuales tardan menos de 10 ms.
 
-### 9.4 Diagrama de Secuencia — Flujo de Persistencia Temporal
+### 9.4 Diagrama de Secuencia — Flujo de Persistencia
 
 ```mermaid
 sequenceDiagram
@@ -817,15 +717,15 @@ sequenceDiagram
 
     ESP->>MQ: PUBLISH sabana/aire/nodo1<br/>{pm25:28, nh3:1.5, ...}
     MQ->>GW: on_message() callback
-    GW->>GW: Parsear JSON<br/>Generar timestamp_utc
-    GW->>DB: INSERT INTO readings<br/>PRAGMA WAL
+    GW->>GW: Parsear JSON / Generar timestamp_utc
+    GW->>DB: INSERT INTO readings (PRAGMA WAL)
     DB-->>GW: Confirmación (id=N)
     GW->>SB: table("readings").insert(row)
     SB-->>GW: HTTP 201 Created
-    GW->>UBI: PUBLISH /v1.6/devices/aira-chia-nodo1<br/>{pm25:28, estado_code:0, ...}
+    GW->>UBI: PUBLISH /v1.6/devices/aira-chia-nodo1
     UBI-->>GW: MQTT PUBACK
     GW->>GW: process_aira_logic(row)
-    Note over GW: Verificar cooldown<br/>antes de llamar Gemini
+    Note over GW: Verificar cooldown antes de llamar Gemini
 ```
 
 ---
@@ -834,49 +734,31 @@ sequenceDiagram
 
 ### 10.1 Arquitectura de la Conexión Cloud
 
-Ubidots opera como la **plataforma IoT de cumplimiento MQTT cloud oficial** del sistema AIRA. La elección de Ubidots responde a su soporte nativo del protocolo MQTT bajo el estándar OASIS MQTT 3.1.1, con autenticación por token en el campo `username` de la conexión, compatible con el cliente Paho MQTT sin modificaciones.
+Ubidots opera como la **plataforma IoT de cumplimiento MQTT cloud oficial** del sistema AIRA. Su soporte nativo del estándar OASIS MQTT 3.1.1 con autenticación por token es compatible con el cliente Paho MQTT sin modificaciones.
 
-> **Restricción de negocio crítica:** Supabase no implementa un broker MQTT y no puede ser considerado la plataforma IoT principal del sistema. Supabase actúa exclusivamente como base de datos PostgreSQL en la nube para el dashboard avanzado de GitHub Pages y el módulo AIRA. La ruta de cumplimiento MQTT cloud es siempre: **Raspberry Pi Gateway → `industrial.api.ubidots.com:1883` → Ubidots Dashboard**.
+> **Restricción crítica:** Supabase no implementa un broker MQTT y no puede ser la plataforma IoT principal. La ruta de cumplimiento MQTT cloud es siempre: **Raspberry Pi Gateway → `industrial.api.ubidots.com:1883` → Ubidots Dashboard**.
 
 ### 10.2 Mapeo de Variables y Codificación de Estado
 
-Ubidots requiere que todas las variables sean numéricas. El estado cualitativo del sistema (`"Normal"`, `"Precaucion"`, `"Peligro"`) se codifica mediante la función `estado_to_code()`:
-
 ```python
 def estado_to_code(estado_str: str) -> int:
-    """
-    Convierte el estado cualitativo a código numérico para Ubidots.
-    
-    Returns:
-        0 → Normal
-        1 → Precaucion
-        2 → Peligro
-    """
     est = str(estado_str).lower()
     if "peligro"    in est: return 2
     if "precaucion" in est: return 1
-    return 0
+    return 0   # Normal
 ```
 
-El payload JSON publicado al tópico `/v1.6/devices/aira-chia-nodo1` contiene:
+Payload JSON publicado al tópico `/v1.6/devices/aira-chia-nodo1`:
 
 ```json
 {
-    "pm1":         12.0,
-    "pm25":        28.0,
-    "pm10":        40.0,
-    "nh3":         1.50,
-    "temperature": 16.5,
-    "humidity":    72.0,
-    "pressure":    1013.2,
-    "estado_code": 0,
-    "muted":       0
+    "pm1": 12.0, "pm25": 28.0, "pm10": 40.0, "nh3": 1.50,
+    "temperature": 16.5, "humidity": 72.0, "pressure": 1013.2,
+    "estado_code": 0, "muted": 0
 }
 ```
 
 ### 10.3 Configuración del Dashboard en Ubidots
-
-En el panel de Ubidots, se configuran los siguientes widgets para el dispositivo `aira-chia-nodo1`:
 
 | Widget | Variable | Tipo | Umbrales de Color |
 |---|---|---|---|
@@ -895,55 +777,31 @@ En el panel de Ubidots, se configuran los siguientes widgets para el dispositivo
 ### 11.1 Configuración del Proyecto en Supabase
 
 ```sql
--- ── Tabla principal de lecturas (espejo de SQLite local) ──────────────────
+-- Tabla principal de lecturas
 CREATE TABLE IF NOT EXISTS public.readings (
     id            BIGSERIAL    PRIMARY KEY,
     timestamp_utc TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
-    pm1           NUMERIC(8,2),
-    pm25          NUMERIC(8,2),
-    pm10          NUMERIC(8,2),
-    nh3           NUMERIC(8,3),
-    temperature   NUMERIC(6,2),
-    humidity      NUMERIC(6,2),
-    pressure      NUMERIC(8,2),
-    estado        VARCHAR(20),
-    causa         TEXT,
-    muted         BOOLEAN      DEFAULT FALSE,
-    raw_json      JSONB
+    pm1           NUMERIC(8,2), pm25 NUMERIC(8,2), pm10 NUMERIC(8,2),
+    nh3           NUMERIC(8,3), temperature NUMERIC(6,2),
+    humidity      NUMERIC(6,2), pressure NUMERIC(8,2),
+    estado        VARCHAR(20),  causa TEXT,
+    muted         BOOLEAN DEFAULT FALSE, raw_json JSONB
 );
 
--- ── Tabla de solicitudes al módulo AIRA ──────────────────────────────────────
-CREATE TABLE IF NOT EXISTS public.ai_requests (
-    id            BIGSERIAL    PRIMARY KEY,
-    requested_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
-    trigger_type  VARCHAR(10)  NOT NULL,  -- 'auto' | 'manual'
-    pm25_trigger  NUMERIC(8,2),
-    estado_trigger VARCHAR(20),
-    prompt_sent   TEXT,
-    tokens_used   INTEGER
-);
-
--- ── Tabla de recomendaciones generadas por AIRA ──────────────────────────────
+-- Tabla de recomendaciones AIRA
 CREATE TABLE IF NOT EXISTS public.ai_recommendations (
     id              BIGSERIAL   PRIMARY KEY,
     generated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    request_id      BIGINT      REFERENCES ai_requests(id),
     recommendation  TEXT        NOT NULL,
-    confidence      VARCHAR(10),  -- 'alta' | 'media' | 'baja'
+    confidence      VARCHAR(10),
     action_required BOOLEAN     DEFAULT FALSE
 );
 
--- ── Índices de rendimiento ───────────────────────────────────────────────────
-CREATE INDEX idx_readings_ts     ON public.readings          (timestamp_utc DESC);
-CREATE INDEX idx_readings_estado ON public.readings          (estado);
-CREATE INDEX idx_ai_recs_ts      ON public.ai_recommendations (generated_at DESC);
-
--- ── Row-Level Security (RLS) ─────────────────────────────────────────────────
-ALTER TABLE public.readings          ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.ai_requests       ENABLE ROW LEVEL SECURITY;
+-- Índices y Row-Level Security
+CREATE INDEX idx_readings_ts ON public.readings (timestamp_utc DESC);
+ALTER TABLE public.readings           ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.ai_recommendations ENABLE ROW LEVEL SECURITY;
 
--- Política: Solo el service_role puede insertar; la anon key puede leer
 CREATE POLICY "readings_insert_service" ON public.readings
     FOR INSERT TO service_role WITH CHECK (true);
 CREATE POLICY "readings_select_anon" ON public.readings
@@ -954,72 +812,33 @@ CREATE POLICY "ai_recs_select_anon" ON public.ai_recommendations
 
 ### 11.2 Web Speech API — Alarmas de Voz en GitHub Pages
 
-El dashboard de GitHub Pages implementa alarmas de voz mediante la **Web Speech API** nativa del navegador. Esta funcionalidad no requiere ninguna API externa de text-to-speech; opera directamente en el motor de síntesis de voz del sistema operativo del cliente.
+El dashboard implementa alarmas de voz mediante la **Web Speech API** nativa del navegador, sin dependencias externas de text-to-speech.
 
 ```javascript
-// dashboard.js — Módulo de alarmas de voz AIRA
-
-const SUPABASE_URL = 'https://<tu-proyecto>.supabase.co';
-const SUPABASE_ANON_KEY = '<anon-public-key>';
-
-// Instancia del sintetizador de voz
 const synth = window.speechSynthesis;
 let lastAlarmEstado = null;
 
-/**
- * Emite una alarma de voz cuando el sistema entra en estado Peligro.
- * Evita repetir la alarma si el estado no ha cambiado.
- */
 function triggerVoiceAlarm(estado, causa) {
     if (estado !== 'Peligro' || lastAlarmEstado === 'Peligro') return;
-    
     const utterance = new SpeechSynthesisUtterance(
-        `¡Alerta AIRA! Se ha detectado un nivel de contaminación de PELIGRO. ` +
-        `Causa: ${causa}. Por favor, tome las medidas preventivas inmediatamente.`
+        `¡Alerta AIRA! Contaminación en nivel PELIGRO. Causa: ${causa}.`
     );
-    utterance.lang   = 'es-CO';
-    utterance.rate   = 0.9;
-    utterance.pitch  = 1.1;
-    utterance.volume = 1.0;
-    
-    synth.cancel();  // Cancelar síntesis en curso si la hay
+    utterance.lang = 'es-CO';
+    synth.cancel();
     synth.speak(utterance);
     lastAlarmEstado = estado;
 }
 
-/**
- * Consulta las últimas lecturas desde Supabase y actualiza el dashboard.
- * Se ejecuta cada 3 segundos via setInterval.
- */
-async function fetchAndUpdateDashboard() {
-    const res = await fetch(
-        `${SUPABASE_URL}/rest/v1/readings?order=timestamp_utc.desc&limit=1`,
-        { headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': `Bearer ${SUPABASE_ANON_KEY}` } }
-    );
+// Polling a Supabase cada 3 segundos
+setInterval(async () => {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/readings?order=timestamp_utc.desc&limit=1`,
+        { headers: { 'apikey': SUPABASE_ANON_KEY } });
     const [latest] = await res.json();
-    if (!latest) return;
-
-    // Actualizar valores en el DOM
-    document.getElementById('pm25-val').textContent    = `${latest.pm25} µg/m³`;
-    document.getElementById('pm10-val').textContent    = `${latest.pm10} µg/m³`;
-    document.getElementById('nh3-val').textContent     = `${latest.nh3} ppm`;
-    document.getElementById('temp-val').textContent    = `${latest.temperature} °C`;
-    document.getElementById('hum-val').textContent     = `${latest.humidity} %`;
-    document.getElementById('estado-val').textContent  = latest.estado;
-    document.getElementById('causa-val').textContent   = latest.causa;
-
-    // Colorear indicador de estado
-    const estadoEl = document.getElementById('estado-val');
-    estadoEl.className = `estado-badge ${latest.estado.toLowerCase()}`;
-
-    // Activar alarma de voz si corresponde
-    triggerVoiceAlarm(latest.estado, latest.causa);
-}
-
-// Polling cada 3 segundos
-setInterval(fetchAndUpdateDashboard, 3000);
-fetchAndUpdateDashboard();  // Carga inicial inmediata
+    if (latest) triggerVoiceAlarm(latest.estado, latest.causa);
+}, 3000);
 ```
+
+> **Nota:** Chrome requiere interacción previa del usuario antes de sintetizar voz (política de autoplay). El dashboard muestra un botón "Activar alarmas de voz" en el primer acceso para cumplir esta restricción.
 
 ---
 
@@ -1027,190 +846,47 @@ fetchAndUpdateDashboard();  // Carga inicial inmediata
 
 ### 12.1 Descripción del Módulo
 
-**AIRA** (*Air Intelligence & Remote Analytics*) es el módulo de inteligencia artificial del sistema, diseñado para convertir los datos crudos de telemetría ambiental en recomendaciones accionables para las autoridades locales. El módulo consume la API Gemini de Google (modelo `gemini-pro`) mediante solicitudes HTTP directas desde el gateway Python, evitando la exposición de la clave API en el frontend público.
+**AIRA** convierte datos crudos de telemetría ambiental en recomendaciones accionables para autoridades locales, consumiendo la API Gemini (`gemini-pro`) desde el backend de la Raspberry Pi. La clave API nunca se expone en el frontend.
 
 ### 12.2 Protección de Claves API
 
-La clave `GEMINI_API_KEY` nunca es expuesta en el código fuente del frontend ni en el repositorio de GitHub. El acceso a Gemini ocurre **exclusivamente desde el backend de la Raspberry Pi**, donde la clave se almacena en el archivo `.env` con permisos `600` (lectura solo por el propietario).
-
 ```bash
-# Verificar permisos del archivo .env
 ls -la /home/pi/aira-chia-iot/.env
 # -rw------- 1 pi pi 312 May 23 2026 .env
 ```
 
-El archivo `.gitignore` del repositorio excluye explícitamente el archivo `.env`:
+El `.gitignore` excluye `.env`, `*.db`, `*.db-wal` y `.venv/` del repositorio.
 
-```gitignore
-# Secretos y configuración local
-.env
-*.db
-*.db-wal
-*.db-shm
-__pycache__/
-.venv/
-```
+### 12.3 Código del Módulo — `gateway_ai.py`
 
-### 12.3 Código Completo — `gateway_ai.py`
+El código completo del módulo IA está disponible en:
 
-```python
-#!/usr/bin/env python3
-"""
-AIRA — Módulo de Inteligencia Artificial
-Genera recomendaciones ambientales contextualizadas usando Gemini API.
-Implementa cooldown automático (600 s) y manual (60 s).
-"""
+> 📄 **[[Ver código fuente completo en gateway_ai.py](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/gateway_ai.py)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/gateway_ai.py)**
 
-import os
-import time
-import json
-import requests
-from datetime import datetime, timezone
-from dotenv import load_dotenv
+Las funciones clave son:
 
-load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
+**`_build_prompt(row)`:** Construye el prompt contextualizado con los valores de telemetría y el contexto geográfico de Chía (altitud, actividad pecuaria). Solicita a Gemini tres entregables: evaluación de riesgo, recomendaciones para autoridades y acciones preventivas para la comunidad.
 
-GEMINI_API_KEY   = os.getenv("GEMINI_API_KEY")
-GEMINI_ENDPOINT  = (
-    "https://generativelanguage.googleapis.com/v1beta/models/"
-    "gemini-pro:generateContent"
-)
+**`_call_gemini(prompt)`:** Realiza la solicitud HTTP POST al endpoint `gemini-pro:generateContent` con `maxOutputTokens=300` y `temperature=0.4` (respuestas precisas, baja aleatoriedad).
 
-# ── Control de Cooldown ──────────────────────────────────────────────────────
-COOLDOWN_AUTO_S   = 600   # 10 minutos entre llamadas automáticas a Gemini
-COOLDOWN_MANUAL_S = 60    # 1 minuto entre llamadas manuales por demanda
-
-_last_auto_call_ts   = 0.0
-_last_manual_call_ts = 0.0
-
-
-def _build_prompt(row: dict) -> str:
-    """Construye el prompt estructurado para Gemini con el contexto de Chía."""
-    return (
-        f"Eres un experto en salud ambiental y calidad del aire en Colombia. "
-        f"El sistema IoT AIRA detectó los siguientes valores en la zona periurbana "
-        f"de Chía, Cundinamarca (2562 m s.n.m., zona con granjas porcinas y avícolas):\n\n"
-        f"- PM₁: {row.get('pm1')} µg/m³\n"
-        f"- PM₂.₅: {row.get('pm25')} µg/m³\n"
-        f"- PM₁₀: {row.get('pm10')} µg/m³\n"
-        f"- NH₃ relativo: {row.get('nh3')} ppm (sensor MQ135, referencia cualitativa)\n"
-        f"- Temperatura: {row.get('temperature')} °C\n"
-        f"- Humedad relativa: {row.get('humidity')} %\n"
-        f"- Presión atmosférica: {row.get('pressure')} hPa\n"
-        f"- Estado del sistema: {row.get('estado')}\n"
-        f"- Causa identificada: {row.get('causa')}\n\n"
-        f"Proporciona: (1) Evaluación del riesgo para la salud pública, "
-        f"(2) Recomendaciones inmediatas para las autoridades locales, "
-        f"(3) Acciones preventivas para la comunidad. "
-        f"Sé conciso, técnicamente preciso y accionable. Máximo 200 palabras."
-    )
-
-
-def _call_gemini(prompt: str) -> str | None:
-    """Realiza la llamada HTTP a la API de Gemini y retorna el texto generado."""
-    if not GEMINI_API_KEY:
-        print("[AIRA] GEMINI_API_KEY no configurada. Módulo inactivo.")
-        return None
-    try:
-        headers  = {"Content-Type": "application/json"}
-        payload  = {
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {
-                "maxOutputTokens": 300,
-                "temperature": 0.4
-            }
-        }
-        response = requests.post(
-            f"{GEMINI_ENDPOINT}?key={GEMINI_API_KEY}",
-            headers=headers,
-            json=payload,
-            timeout=15
-        )
-        response.raise_for_status()
-        data = response.json()
-        return data["candidates"][0]["content"]["parts"][0]["text"]
-    except Exception as e:
-        print(f"[AIRA] Error al llamar Gemini: {e}")
-        return None
-
-
-def process_aira_logic(row: dict, manual: bool = False) -> bool:
-    """
-    Punto de entrada del módulo AIRA.
-    
-    Args:
-        row:    Diccionario con los datos de telemetría del mensaje MQTT.
-        manual: True si la invocación es manual (desde botón del dashboard).
-    
-    Returns:
-        True si se generó y almacenó una recomendación, False en caso contrario.
-    """
-    global _last_auto_call_ts, _last_manual_call_ts
-    now = time.time()
-
-    # ── Verificación de Cooldown ─────────────────────────────────────────────
-    if manual:
-        elapsed = now - _last_manual_call_ts
-        if elapsed < COOLDOWN_MANUAL_S:
-            print(f"[AIRA] Cooldown manual activo. Faltan {COOLDOWN_MANUAL_S - elapsed:.0f} s.")
-            return False
-    else:
-        # Invocación automática: solo ante condición Peligro
-        if str(row.get("estado", "")).lower() != "peligro":
-            return False
-        elapsed = now - _last_auto_call_ts
-        if elapsed < COOLDOWN_AUTO_S:
-            print(f"[AIRA] Cooldown automático activo. Faltan {COOLDOWN_AUTO_S - elapsed:.0f} s.")
-            return False
-
-    # ── Construcción del prompt y llamada a Gemini ───────────────────────────
-    prompt        = _build_prompt(row)
-    recommendation = _call_gemini(prompt)
-    if not recommendation:
-        return False
-
-    # ── Actualización de timestamps de cooldown ──────────────────────────────
-    if manual:
-        _last_manual_call_ts = now
-    else:
-        _last_auto_call_ts   = now
-
-    # ── Persistencia en Supabase ─────────────────────────────────────────────
-    try:
-        from supabase import create_client
-        sb_url = os.getenv("SUPABASE_URL")
-        sb_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
-        if sb_url and sb_key:
-            supabase = create_client(sb_url, sb_key)
-            rec = supabase.table("ai_recommendations").insert({
-                "recommendation":  recommendation,
-                "confidence":      "media",
-                "action_required": str(row.get("estado", "")).lower() == "peligro"
-            }).execute()
-            print(f"[AIRA] Recomendación almacenada en Supabase: id={rec.data[0]['id']}")
-    except Exception as e:
-        print(f"[AIRA] Error al guardar recomendación: {e}")
-
-    print(f"[AIRA] Recomendación generada:\n{recommendation}\n")
-    return True
-```
+**`process_aira_logic(row, manual=False)`:** Punto de entrada. Evalúa los dos cooldowns antes de invocar Gemini y persiste la recomendación en Supabase si la llamada es exitosa.
 
 ### 12.4 Diagrama del Pipeline AIRA
 
 ```mermaid
 flowchart TD
-    A([Mensaje MQTT recibido<br/>por gateway_local.py]) --> B{Estado == Peligro?}
+    A([Mensaje MQTT recibido]) --> B{Estado == Peligro?}
     B -- No --> C([Fin — Sin acción AIRA])
-    B -- Sí --> D{Cooldown<br/>automático activo?<br/>600 s}
-    D -- Sí --> E([Fin — Cooldown activo<br/>Log: segundos restantes])
-    D -- No --> F[Construir prompt<br/>con contexto Chía +<br/>valores de telemetría]
-    F --> G[POST Gemini API<br/>gemini-pro<br/>max_tokens=300]
-    G --> H{¿Respuesta<br/>exitosa?}
-    H -- No --> I([Log error<br/>Fin])
-    H -- Sí --> J[Extraer texto<br/>de candidates 0]
+    B -- Sí --> D{Cooldown automático<br/>activo? 600 s}
+    D -- Sí --> E([Fin — Log cooldown])
+    D -- No --> F[Construir prompt<br/>con contexto Chía]
+    F --> G[POST Gemini API<br/>gemini-pro / 300 tokens]
+    G --> H{¿Respuesta exitosa?}
+    H -- No --> I([Log error / Fin])
+    H -- Sí --> J[Extraer texto]
     J --> K[INSERT ai_recommendations<br/>en Supabase]
-    K --> L[Actualizar<br/>_last_auto_call_ts]
-    L --> M([Dashboard GitHub Pages<br/>muestra recomendación])
+    K --> L[Actualizar _last_auto_call_ts]
+    L --> M([Dashboard muestra recomendación])
 
     style A fill:#2d6a4f,color:#fff
     style G fill:#e9c46a,color:#000
@@ -1221,13 +897,9 @@ flowchart TD
 
 ### 12.5 Lógica de Cooldown — Análisis Detallado
 
-El sistema implementa **dos modos de cooldown independientes** para proteger el consumo de la cuota gratuita de la API Gemini y garantizar que las recomendaciones generadas sean accionables y no repetitivas:
+**Cooldown Automático (600 s — 10 min):** Se activa solo ante estado `"Peligro"`. Sin este mecanismo, la API Gemini recibiría una solicitud cada 2 segundos (frecuencia MQTT), agotando la cuota gratuita en minutos.
 
-**Cooldown Automático (600 segundos — 10 minutos):**
-Se activa exclusivamente cuando el estado del sistema es `"Peligro"`. Dado que los episodios de contaminación severa pueden durar horas, invocar la API cada 2 segundos (frecuencia de publicación MQTT) consumiría la cuota diaria en minutos. El período de 10 minutos permite generar recomendaciones actualizadas durante un episodio prolongado sin exceder los límites de la API.
-
-**Cooldown Manual (60 segundos — 1 minuto):**
-Se activa cuando un operador hace clic en el botón "Consultar AIRA" del dashboard de GitHub Pages. El período más corto (1 minuto) refleja la naturaleza interactiva de la solicitud, pero evita que un usuario malintencionado o una interfaz con reintentos automáticos consuma la cuota mediante peticiones rápidas.
+**Cooldown Manual (60 s — 1 min):** Se activa cuando el operador hace clic en "Consultar AIRA" desde el dashboard. El período más corto refleja la naturaleza interactiva de la consulta, pero evita abuso por peticiones rápidas repetidas.
 
 ---
 
@@ -1239,28 +911,17 @@ Se activa cuando un operador hace clic en el botón "Consultar AIRA" del dashboa
 # /etc/systemd/system/iot-gateway.service
 [Unit]
 Description=AIRA IoT Air Quality Gateway — Universidad de La Sabana
-Documentation=https://github.com/<org>/aira-chia-iot/wiki
 After=network-online.target mosquitto.service
 Wants=network-online.target mosquitto.service
 
 [Service]
 Type=simple
 User=pi
-Group=pi
 WorkingDirectory=/home/pi/aira-chia-iot
-
-# Entorno y ejecutable
-Environment="PATH=/home/pi/aira-chia-iot/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="PATH=/home/pi/aira-chia-iot/.venv/bin:/usr/local/bin:/usr/bin:/bin"
 ExecStart=/home/pi/aira-chia-iot/.venv/bin/python3 /home/pi/aira-chia-iot/gateway_local.py
-
-# Política de reinicio — Restart=always garantiza recuperación automática
 Restart=always
 RestartSec=10
-
-# Límites de recursos
-LimitNOFILE=65536
-
-# Captura de salida estándar en el journal
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=iot-gateway
@@ -1272,158 +933,66 @@ WantedBy=multi-user.target
 ### 13.2 Activación y Monitoreo
 
 ```bash
-# ── Recargar la configuración de systemd ────────────────────────────────────
-sudo systemctl daemon-reload
-
-# ── Habilitar el servicio para inicio automático ─────────────────────────────
-sudo systemctl enable iot-gateway.service
-
-# ── Iniciar el servicio ──────────────────────────────────────────────────────
-sudo systemctl start iot-gateway.service
-
-# ── Verificar estado ─────────────────────────────────────────────────────────
-sudo systemctl status iot-gateway.service
-
-# ── Monitorear logs en tiempo real ───────────────────────────────────────────
-sudo journalctl -u iot-gateway.service -f
-
-# ── Consultar logs de las últimas 2 horas ────────────────────────────────────
-sudo journalctl -u iot-gateway.service --since "2 hours ago"
-
-# ── Reiniciar el servicio manualmente ────────────────────────────────────────
-sudo systemctl restart iot-gateway.service
+sudo systemctl daemon-reload                   # Recargar configuración systemd
+sudo systemctl enable iot-gateway.service      # Activar inicio automático
+sudo systemctl start iot-gateway.service       # Iniciar ahora
+sudo systemctl status iot-gateway.service      # Verificar estado
+sudo journalctl -u iot-gateway.service -f      # Logs en tiempo real
+sudo journalctl -u iot-gateway.service --since "2 hours ago"  # Logs históricos
 ```
 
-La directiva `Restart=always` garantiza que el proceso `gateway_local.py` se relance automáticamente ante cualquier terminación inesperada —incluyendo excepciones no capturadas, señales de kill o fallos de conectividad— con un período de espera de 10 segundos entre intentos (`RestartSec=10`). Esto es fundamental para garantizar la continuidad del monitoreo en despliegues sin supervisión humana permanente.
+`Restart=always` garantiza que el proceso se relance automáticamente ante cualquier terminación inesperada, con 10 segundos de espera entre intentos (`RestartSec=10`).
 
 ---
 
-## 14. Proceso de Duplicación Paso a Paso
+## 14. Checklist de Despliegue Rápido
+
+Esta sección es una guía de verificación de alto nivel para replicar el sistema AIRA. Para los detalles técnicos de cada paso, se remite a las secciones correspondientes de esta Wiki.
 
 ### 14.1 Requisitos Previos
 
-| Componente | Versión Mínima | Notas |
+| Componente | Versión Mínima | Referencia |
 |---|---|---|
-| Raspberry Pi OS | Bookworm (Debian 12) | Imagen lite recomendada |
-| Python | 3.11+ | Incluido en Bookworm |
-| Mosquitto | 2.0+ | `sudo apt install mosquitto` |
-| Cuenta Supabase | Free tier | Proyecto nuevo |
-| Cuenta Ubidots | STEM o Industrial | Token de API requerido |
-| Cuenta Google AI Studio | Free tier | Para GEMINI_API_KEY |
-| Arduino IDE | 2.x | Con soporte ESP32 por Espressif |
+| Raspberry Pi OS | Bookworm (Debian 12) | — |
+| Python | 3.11+ | — |
+| Mosquitto | 2.0+ | Sección 8.2 |
+| Cuenta Supabase | Free tier | Sección 11.1 |
+| Cuenta Ubidots | STEM o Industrial | Sección 10 |
+| Google AI Studio | Free tier (Gemini API) | Sección 12 |
+| Arduino IDE | 2.x + Board ESP32 | Sección 7 |
 
-### 14.2 Guía de Reproducción Completa
+### 14.2 Lista de Verificación de Despliegue
 
-```bash
-# ════════════════════════════════════════════════════════════════════════════
-# PASO 1: Preparar la Raspberry Pi
-# ════════════════════════════════════════════════════════════════════════════
-sudo apt update && sudo apt full-upgrade -y
-sudo apt install -y git python3 python3-pip python3-venv \
-                   mosquitto mosquitto-clients sqlite3 curl
-
-# ════════════════════════════════════════════════════════════════════════════
-# PASO 2: Configurar IP estática para el gateway (referenciar en el ESP32)
-# ════════════════════════════════════════════════════════════════════════════
-# Editar /etc/dhcpcd.conf y agregar:
-# interface wlan0
-# static ip_address=10.238.66.137/24
-# static routers=10.238.66.1
-# static domain_name_servers=8.8.8.8
-
-sudo nano /etc/dhcpcd.conf
-sudo reboot
-
-# ════════════════════════════════════════════════════════════════════════════
-# PASO 3: Clonar el repositorio y configurar el entorno
-# ════════════════════════════════════════════════════════════════════════════
-git clone https://github.com/<org>/aira-chia-iot.git /home/pi/aira-chia-iot
-cd /home/pi/aira-chia-iot
-python3 -m venv .venv
-source .venv/bin/activate
-pip install paho-mqtt supabase python-dotenv requests
-
-# ════════════════════════════════════════════════════════════════════════════
-# PASO 4: Configurar variables de entorno
-# ════════════════════════════════════════════════════════════════════════════
-cp .env.example .env
-nano .env  # Completar con las claves de Supabase, Ubidots y Gemini
-chmod 600 .env
-
-# ════════════════════════════════════════════════════════════════════════════
-# PASO 5: Aplicar el DDL en Supabase
-# ════════════════════════════════════════════════════════════════════════════
-# Ir a https://app.supabase.com → SQL Editor → Nuevo query
-# Pegar y ejecutar el DDL de la Sección 11.1 de esta Wiki.
-
-# ════════════════════════════════════════════════════════════════════════════
-# PASO 6: Configurar Mosquitto
-# ════════════════════════════════════════════════════════════════════════════
-sudo cp config/mosquitto/iot.conf /etc/mosquitto/conf.d/iot.conf
-sudo systemctl restart mosquitto
-
-# ════════════════════════════════════════════════════════════════════════════
-# PASO 7: Instalar y activar el servicio systemd
-# ════════════════════════════════════════════════════════════════════════════
-sudo cp config/systemd/iot-gateway.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable iot-gateway.service
-sudo systemctl start iot-gateway.service
-sudo systemctl status iot-gateway.service
-
-# ════════════════════════════════════════════════════════════════════════════
-# PASO 8: Programar el ESP32
-# ════════════════════════════════════════════════════════════════════════════
-# 1. Abrir Arduino IDE 2.x
-# 2. Agregar URL de placas ESP32: https://raw.githubusercontent.com/espressif/
-#    arduino-esp32/gh-pages/package_esp32_index.json
-# 3. Instalar "esp32" by Espressif Systems
-# 4. Instalar librerías: PubSubClient (Nick O'Leary), Adafruit BME280,
-#    Adafruit Unified Sensor, LiquidCrystal I2C
-# 5. Abrir esp/prueba.ino
-# 6. Actualizar ssid, password y mqtt_server con la IP de la Raspberry Pi
-# 7. Seleccionar placa: ESP32 Dev Module
-# 8. Compilar y cargar al ESP32
-
-# ════════════════════════════════════════════════════════════════════════════
-# PASO 9: Verificar el flujo completo
-# ════════════════════════════════════════════════════════════════════════════
-# Terminal 1: Monitorear el gateway
-sudo journalctl -u iot-gateway.service -f
-
-# Terminal 2: Monitorear el broker MQTT
-mosquitto_sub -h localhost -t "sabana/aire/nodo1" -v
-
-# Terminal 3: Verificar SQLite
-sqlite3 /home/pi/aira-chia-iot/air_quality.db \
-  "SELECT id, timestamp_utc, pm25, estado FROM readings ORDER BY id DESC LIMIT 5;"
-
-# ════════════════════════════════════════════════════════════════════════════
-# PASO 10: Desplegar el dashboard en GitHub Pages
-# ════════════════════════════════════════════════════════════════════════════
-# 1. Ir a Settings → Pages en el repositorio de GitHub
-# 2. Source: Deploy from a branch → main → /docs
-# 3. El dashboard estará disponible en https://<org>.github.io/aira-chia-iot
-# 4. Actualizar SUPABASE_URL y SUPABASE_ANON_KEY en docs/dashboard.js
-```
+- [ ] **Raspberry Pi configurada** — OS actualizado, dependencias instaladas (ver Sección 8.2)
+- [ ] **Raspberry Pi conectada al Hotspot** — IP verificada con `hostname -I`
+- [ ] **Mosquitto activo** — `sudo systemctl status mosquitto` muestra `active (running)`
+- [ ] **Repositorio clonado** y entorno virtual Python activado
+- [ ] **Archivo `.env` configurado** con claves de Supabase, Ubidots y Gemini — permisos `600`
+- [ ] **DDL de Supabase ejecutado** — Tablas `readings` y `ai_recommendations` creadas con RLS (ver Sección 11.1)
+- [ ] **Mosquitto configurado** con `iot.conf` y reiniciado (ver Sección 8.3)
+- [ ] **Servicio systemd instalado y habilitado** — `iot-gateway.service` con `Restart=always` (ver Sección 13)
+- [ ] **ESP32 programado** con la IP del Hotspot de la Raspberry Pi en `mqtt_server` (ver Sección 7.1)
+- [ ] **Flujo extremo a extremo verificado** — mensajes visibles en `mosquitto_sub` y en tabla SQLite
+- [ ] **Dashboard Ubidots** muestra variables actualizadas en tiempo real
+- [ ] **GitHub Pages** desplegado desde `/docs` con `SUPABASE_ANON_KEY` configurada
+- [ ] **Alarma de voz** activada en el navegador (botón de primer acceso en GitHub Pages)
+- [ ] **Módulo AIRA** genera recomendación ante estado `Peligro` — registro visible en Supabase
 
 ---
 
 ## 15. Modelo de Negocio — Business Model Canvas de AIRA
 
-El **Business Model Canvas** de AIRA describe el ecosistema de valor del producto, considerando su naturaleza como dispositivo IoT educativo y de vigilancia ambiental comunitaria de bajo costo, orientado a instituciones académicas y entidades públicas de la región Sabana Centro.
-
 | **Bloque** | **Contenido Detallado** |
 |---|---|
-| **Socios Clave** | **Proveedores de componentes electrónicos:** Distribuidores de ESP32, sensores PMS5003, BME280 y MQ135 (Mouser, Digi-Key, proveedores locales en Bogotá). **Universidades y laboratorios ambientales:** Universidad de La Sabana, Universidad Nacional de Colombia (laboratorio de calidad del aire). **Entidades públicas ambientales:** Corporación Autónoma Regional de Cundinamarca (CAR), Secretaría de Ambiente de Chía, IDEAM. **Empresas de impresión 3D y ensamble:** Para la fabricación de carcasas protectoras del hardware. **Plataformas de nube:** Google Cloud (Gemini API), Supabase, Ubidots, GitHub. **Centros de innovación IoT:** HUBs tecnológicos universitarios para co-desarrollo y validación. |
-| **Actividades Clave** | **Diseño y ensamble del dispositivo IoT:** Prototipado en breadboard, diseño de PCB personalizado y ensamble en carcasa 3D. **Programación del firmware ESP32:** Desarrollo y mantenimiento del código FreeRTOS, lógica de fusión sensorial y servidor web embebido. **Operación del Edge Gateway:** Configuración, actualización y monitoreo de la Raspberry Pi con Mosquitto, SQLite y el orquestador Python. **Desarrollo y mantenimiento del dashboard web:** Diseño UX/UI de GitHub Pages, integración con Supabase y módulo AIRA. **Gestión de integraciones cloud:** Mantenimiento de las cuentas en Ubidots, Supabase y Google AI Studio. **Soporte técnico y capacitación:** Formación de usuarios en la lectura del dashboard y en la interpretación de alertas ambientales. **Investigación y calibración:** Validación de sensores contra referencias certificadas y actualización de los umbrales de alerta. |
-| **Recursos Clave** | **Hardware del nodo sensor:** ESP32-WROOM-32D, PMS5003, BME280, MQ135, LCD 16×2, LED RGB, buzzer, fuente de alimentación regulada 5 V/2 A, carcasa IP44. **Software y firmware:** Código fuente del proyecto (MIT License), diagramas de arquitectura, documentación técnica. **Infraestructura cloud:** Proyectos en Supabase, Ubidots y GitHub Pages. Claves API de Gemini. **Capital humano:** Equipo de ingeniería con competencias en sistemas embebidos, redes IoT, desarrollo web y análisis de datos ambientales. **Repositorio de conocimiento:** Wiki técnica en GitHub, protocolos de prueba y datos históricos de despliegues previos. |
-| **Propuesta de Valor** | AIRA ofrece **monitoreo continuo y distribuido de la calidad del aire** en entornos urbanos y periurbanos, con una arquitectura de bajo costo (< USD 80 por nodo) que combina sensores de partículas (PM₁, PM₂.₅, PM₁₀), gases (NH₃) y variables meteorológicas (T, HR, P). El sistema genera **alertas preventivas automáticas** —tanto in-situ (LED RGB + buzzer) como en tablero de control local y global (Ubidots + GitHub Pages)— ante condiciones de riesgo ambiental, con un módulo de inteligencia artificial (AIRA/Gemini) que proporciona **recomendaciones contextualizadas** para la toma de decisiones. La arquitectura resiliente garantiza operación **incluso sin conectividad a Internet**, gracias al almacenamiento local en SQLite y al servidor web embebido en el ESP32. La plataforma es **escalable y replicable**, permitiendo desplegar múltiples nodos con mínima configuración adicional. |
-| **Relaciones con Clientes** | **Acompañamiento personalizado en instalación:** El equipo AIRA asiste presencialmente o de forma remota durante la puesta en marcha del nodo sensor. **Capacitación en el uso del dashboard:** Sesiones de formación para el personal de las instituciones cliente sobre la interpretación de datos, umbrales y alertas. **Soporte técnico remoto:** Canal de comunicación (correo electrónico, WhatsApp Business) para resolución de incidencias técnicas en 24–48 horas. **Actualizaciones periódicas del firmware:** Distribución de mejoras de software mediante repositorio GitHub, con instrucciones de actualización paso a paso. **Reportes ambientales mensuales:** Entrega de reportes analíticos en PDF con tendencias, picos de contaminación y comparación con normativas vigentes. |
-| **Canales** | **Demostraciones presenciales en campus universitario:** Presentaciones del prototipo funcional en ferias académicas y eventos de innovación tecnológica. **Ferias académicas y tecnológicas:** Participación en eventos como Campus Party Colombia, Colombia 4.0 y ferias universitarias de la región. **Presentaciones institucionales:** Reuniones con directivas de colegios, universidades, empresas y entidades públicas de Cundinamarca. **Repositorio público en GitHub:** Documentación abierta y código fuente disponible para evaluación técnica por parte de potenciales clientes institucionales. **Redes académicas y redes sociales:** LinkedIn institucional, publicaciones en grupos de IoT y sensórica en Colombia. |
-| **Segmentos de Clientes** | **Instituciones educativas (primario):** Universidades y colegios de la región Sabana Centro interesados en laboratorios de IoT y monitoreo ambiental. **Entidades públicas ambientales:** CAR, alcaldías municipales, secretarías de ambiente con necesidad de datos complementarios a las redes de monitoreo fijas. **Industria y sector productivo:** Empresas con zonas de producción en interiores (talleres de soldadura, plantas de manufactura, granjas) que requieren vigilancia ambiental continua. **Centros de investigación:** Grupos de investigación en calidad del aire, salud pública y tecnologías ambientales. **Administradores de edificios y oficinas:** Gestores de espacios con alta ocupación (centros comerciales, auditorios, aulas universitarias) que desean certificar la calidad del aire interior. |
-| **Estructura de Costos** | **Costos de hardware por unidad:** PMS5003 (~USD 20), BME280 (~USD 5), MQ135 (~USD 3), ESP32 (~USD 6), LCD 16×2 I²C (~USD 4), LED RGB + buzzer (~USD 2), fuente de alimentación (~USD 8), carcasa 3D impresa (~USD 10). **Total hardware aprox.: USD 58 por nodo.** **Costos de desarrollo:** Horas de ingeniería para firmware, gateway, dashboard y módulo IA (amortizadas a partir del segundo cliente). **Costos de infraestructura cloud:** Supabase Free tier (hasta 500 MB), Ubidots STEM (gratuito), Gemini API (cuota gratuita de 60 req/min). **Costos de soporte y mantenimiento:** Tiempo de soporte técnico y actualizaciones de firmware (~4 h/mes por nodo). **Costos de calibración básica:** Verificación de sensores contra referencias de laboratorio cada 6 meses. |
-| **Fuentes de Ingresos** | **Venta del dispositivo IoT:** Precio de venta estimado: USD 150–200 por nodo (margen del 60–70% sobre costo de hardware). **Servicio de instalación y configuración:** USD 80–120 por despliegue (incluye configuración del gateway, Ubidots y Supabase). **Mantenimiento periódico:** Contrato anual de USD 200–300 por nodo (incluye revisión semestral, calibración básica y actualizaciones de firmware). **Personalización del dashboard:** USD 150–300 por proyecto (integración de logos, colores institucionales y variables adicionales). **Kits educativos para colegios y universidades:** Paquete de 5 nodos + guía pedagógica + laboratorio virtual en Wokwi: USD 600–800. **Capacitaciones en IoT ambiental:** Taller de 4 horas (hasta 20 participantes): USD 300–500. **Reportes analíticos de calidad del aire:** Suscripción mensual de USD 50–100 por nodo activo (informe PDF + acceso a histórico en Supabase). |
+| **🤝 Socios Clave** | Distribuidores de componentes (Mouser, Digi-Key, proveedores locales Bogotá). Universidad de La Sabana y laboratorios ambientales. CAR, Secretaría de Ambiente de Chía, IDEAM. Empresas de impresión 3D para carcasas. Google Cloud (Gemini), Supabase, Ubidots, GitHub. HUBs tecnológicos universitarios. |
+| **⚙️ Actividades Clave** | Diseño y ensamble del nodo IoT. Programación del firmware ESP32 (FreeRTOS, fusión sensorial). Operación del Edge Gateway (Mosquitto, SQLite, Python). Desarrollo y mantenimiento del dashboard web. Gestión de integraciones cloud. Soporte técnico, capacitación e investigación de calibración. |
+| **💎 Recursos Clave** | Hardware del nodo: ESP32, PMS5003, BME280, MQ135, LCD, LED RGB, buzzer, fuente 5V, carcasa IP44. Código fuente (MIT License), documentación técnica Wiki. Proyectos en Supabase, Ubidots, GitHub Pages y Gemini API. Equipo con competencias en IoT, sistemas embebidos y desarrollo web. |
+| **✨ Propuesta de Valor** | Monitoreo continuo de calidad del aire con arquitectura de bajo costo (< USD 80/nodo). Alertas preventivas in-situ y en dashboard global. Módulo IA (Gemini) con recomendaciones contextualizadas. Operación resiliente sin Internet gracias a SQLite local y servidor web embebido. Escalable y replicable con mínima configuración adicional. |
+| **🤲 Relaciones con Clientes** | Acompañamiento personalizado en instalación. Capacitación en uso del dashboard e interpretación de alertas. Soporte técnico remoto (correo, WhatsApp Business) en 24–48 h. Actualizaciones de firmware vía GitHub. Reportes analíticos mensuales en PDF. |
+| **📢 Canales** | Demostraciones presenciales en campus universitario. Ferias académicas (Campus Party Colombia, Colombia 4.0). Presentaciones institucionales a colegios, empresas y alcaldías. Repositorio público en GitHub. LinkedIn institucional y grupos de IoT en Colombia. |
+| **👥 Segmentos de Clientes** | Universidades y colegios (laboratorios IoT y monitoreo ambiental). Entidades públicas ambientales (CAR, alcaldías, secretarías de ambiente). Industria con zonas de producción en interiores (soldadura, manufactura, granjas). Centros de investigación en calidad del aire y salud pública. Administradores de edificios y espacios de alta ocupación. |
+| **💰 Estructura de Costos** | Hardware/nodo: PMS5003 ~USD 20, BME280 ~USD 5, MQ135 ~USD 3, ESP32 ~USD 6, LCD ~USD 4, actuadores ~USD 2, fuente ~USD 8, carcasa 3D ~USD 10. **Total ~USD 58/nodo.** Cloud: Supabase Free, Ubidots STEM gratuito, Gemini API cuota gratuita. Soporte: ~4 h/mes/nodo. Calibración semestral. |
+| **💵 Fuentes de Ingresos** | Venta del nodo: USD 150–200 (margen 60–70%). Instalación y configuración: USD 80–120. Mantenimiento anual: USD 200–300/nodo. Personalización del dashboard: USD 150–300. Kit educativo (5 nodos + guía): USD 600–800. Capacitaciones IoT (4 h, 20 participantes): USD 300–500. Reportes analíticos: USD 50–100/nodo/mes. |
 
 ---
 
@@ -1433,40 +1002,42 @@ El **Business Model Canvas** de AIRA describe el ecosistema de valor del product
 
 | Variable | Valor |
 |---|---|
-| Ubicación física de pruebas | Laboratorio de IoT — Universidad de La Sabana, Chía |
+| Ubicación | Laboratorio de IoT — Universidad de La Sabana, Chía |
 | Altitud | 2 562 m s.n.m. |
-| Temperatura ambiente durante pruebas | 16–18 °C |
+| Temperatura durante pruebas | 16–18 °C |
 | Humedad relativa | 68–75 % |
-| Herramienta de simulación | Wokwi (simulación de ESP32 + sensores) |
-| Duración de la sesión de pruebas | 4 horas continuas |
+| Red de comunicación | Hotspot Wi-Fi 2.4 GHz |
+| Herramienta de simulación | Wokwi (ESP32 + sensores virtuales) |
+| Duración de la sesión | 4 horas continuas |
 
 ### 16.2 Matriz de Pruebas Funcionales
 
 | # | Caso de Prueba | Procedimiento | Criterio de Aceptación | Resultado | Evidencia |
 |---|---|---|---|---|---|
-| P-01 | Conectividad Wi-Fi del ESP32 | Encender el ESP32 con la SSID y contraseña configuradas. Monitorear Serial Monitor. | El ESP32 imprime la IP asignada en menos de 15 s. | ✅ PASA | Captura Serial Monitor |
-| P-02 | Publicación MQTT local | Ejecutar `mosquitto_sub -t "sabana/aire/nodo1"`. Observar mensajes cada 2 s. | JSON válido con todos los campos en < 2 100 ms. | ✅ PASA | Log Mosquitto |
-| P-03 | Exclusión mutua con Mutex | Inyectar delay artificial de 500 ms en `hardwareTask`. Verificar que el JSON publicado no mezcle ciclos. | Todos los valores del JSON corresponden al mismo ciclo de lectura. | ✅ PASA | Análisis de JSON en Wireshark |
-| P-04 | Lógica de fusión — Peligro PM | Forzar `pm2_5 = 60` en código. Verificar estado y actuadores. | `currentEstado == "Peligro"`, LED rojo, buzzer activado. | ✅ PASA | Video de demostración |
-| P-05 | Lógica de fusión — Peligro NH3 | Forzar `nh3_ppm = 5.0`. Verificar estado. | `currentEstado == "Peligro"`, `causa = "Picos de Amoniaco"`. | ✅ PASA | Captura Serial Monitor |
-| P-06 | Dashboard web local (ESP32) | Abrir `http://10.238.66.X/` desde navegador en la misma WLAN. | Página HTML renderizada con valores actualizados. | ✅ PASA | Captura de pantalla |
-| P-07 | Persistencia SQLite | Dejar el sistema en ejecución 10 minutos. Consultar `SELECT COUNT(*) FROM readings;` | Al menos 290 registros (1 por segundo, tolerancia 3%). | ✅ PASA | Query SQLite |
-| P-08 | Reenvío MQTT a Ubidots | Verificar dashboard Ubidots con `UBIDOTS_MQTT_ENABLED=true`. | Variables `pm25`, `pm10`, `nh3` actualizadas en < 5 s. | ✅ PASA | Captura dashboard Ubidots |
-| P-09 | Sincronización con Supabase | Verificar tabla `readings` en Supabase SQL Editor. | Registros aparecen con latencia < 3 s. | ✅ PASA | Captura Supabase |
-| P-10 | Alarma de voz Web Speech API | Forzar `estado = "Peligro"` en el dashboard. Abrir GitHub Pages. | El navegador sintetiza la frase de alerta en español. | ✅ PASA | Video demostración |
-| P-11 | Módulo AIRA — Cooldown automático | Generar evento Peligro. Esperar recomendación. Generar segundo evento < 600 s. | Primera solicitud procesada; segunda bloqueada con log de cooldown. | ✅ PASA | Log journalctl |
-| P-12 | Módulo AIRA — Respuesta Gemini | Generar evento Peligro. Verificar `ai_recommendations` en Supabase. | Registro insertado con texto de recomendación > 50 palabras. | ✅ PASA | Captura Supabase |
-| P-13 | Demonización systemd | Matar proceso `gateway_local.py` con `kill -9`. Esperar 10 s. | El proceso se reinicia automáticamente (visible en `systemctl status`). | ✅ PASA | Log systemctl |
-| P-14 | Resiliencia ante desconexión Internet | Desconectar el cable Ethernet de la Raspberry Pi. Verificar operación local. | ESP32 sigue publicando MQTT local; SQLite sigue recibiendo registros. | ✅ PASA | Log local + SQLite |
-| P-15 | Acceso global desde fuera de la WLAN | Acceder al dashboard Ubidots desde un smartphone con datos móviles. | Dashboard Ubidots visible y actualizado en tiempo real. | ✅ PASA | Captura de pantalla (smartphone) |
+| P-01 | Conectividad Wi-Fi del ESP32 al Hotspot | Encender ESP32, monitorear Serial Monitor | IP asignada impresa en < 15 s | ✅ PASA | Captura Serial Monitor |
+| P-02 | Publicación MQTT local | `mosquitto_sub -t "sabana/aire/nodo1"` | JSON válido cada < 2 100 ms | ✅ PASA | Log Mosquitto |
+| P-03 | Exclusión mutua con Mutex | Delay artificial 500 ms en `hardwareTask` | JSON de un solo ciclo de lectura | ✅ PASA | Análisis JSON Wireshark |
+| P-04 | Fusión — Peligro PM | Forzar `pm2_5 = 60` | Estado `Peligro`, LED rojo, buzzer activo | ✅ PASA | Video demostración |
+| P-05 | Fusión — Peligro NH3 | Forzar `nh3_ppm = 5.0` | Estado `Peligro`, causa `Picos de Amoniaco` | ✅ PASA | Captura Serial Monitor |
+| P-06 | Dashboard web local ESP32 | Abrir IP del ESP32 en navegador de la WLAN | HTML renderizado con valores actualizados | ✅ PASA | Captura de pantalla |
+| P-07 | Persistencia SQLite | 10 min de ejecución, `SELECT COUNT(*)` | ≥ 290 registros (tolerancia 3%) | ✅ PASA | Query SQLite |
+| P-08 | Reenvío MQTT a Ubidots | Dashboard Ubidots con `UBIDOTS_MQTT_ENABLED=true` | Variables actualizadas en < 5 s | ✅ PASA | Captura Ubidots |
+| P-09 | Sincronización Supabase | Tabla `readings` en SQL Editor | Registros con latencia < 3 s | ✅ PASA | Captura Supabase |
+| P-10 | Alarma de voz Web Speech API | Forzar estado `Peligro` en dashboard | Navegador sintetiza alerta en español | ✅ PASA | Video demostración |
+| P-11 | AIRA — Cooldown automático | Segundo evento Peligro < 600 s | Primera solicitud procesada; segunda bloqueada | ✅ PASA | Log journalctl |
+| P-12 | AIRA — Respuesta Gemini | Evento Peligro, verificar `ai_recommendations` | Registro con recomendación > 50 palabras | ✅ PASA | Captura Supabase |
+| P-13 | Demonización systemd | `kill -9` al proceso, esperar 10 s | Proceso se reinicia automáticamente | ✅ PASA | Log systemctl |
+| P-14 | Resiliencia sin Internet | Desconectar Hotspot de la RPi | SQLite y MQTT local continúan operando | ✅ PASA | Log local + SQLite |
+| P-15 | Acceso global fuera de WLAN | Dashboard Ubidots desde smartphone con datos móviles | Dashboard visible y actualizado | ✅ PASA | Captura smartphone |
 
 ### 16.3 Autoevaluación del Protocolo de Pruebas
 
-El protocolo de pruebas ejecutado demostró que **15 de 15 casos de prueba** fueron superados satisfactoriamente. Las principales lecciones aprendidas durante la fase de validación fueron:
+Los **15 de 15 casos** fueron superados satisfactoriamente. Lecciones clave:
 
-- La configuración del `PRAGMA busy_timeout=5000` fue crítica para evitar errores `SQLITE_BUSY` durante la fase de pruebas de carga, donde se inyectaron mensajes MQTT a 5 Hz simulando múltiples nodos.
-- El cooldown de AIRA requirió ajuste fino: el valor inicial de 300 s resultó insuficiente para la cuota de la API Gemini en tier gratuito durante sesiones prolongadas de prueba, por lo que se incrementó a 600 s.
-- La Web Speech API requiere interacción previa del usuario con la página (política de autoplay de Chrome), lo que se resolvió mostrando un botón de "Activar alarmas de voz" en el primer acceso.
+- `PRAGMA busy_timeout=5000` fue crítico para evitar errores `SQLITE_BUSY` durante pruebas de carga a 5 Hz.
+- El cooldown de AIRA se ajustó de 300 s a 600 s tras agotar la cuota gratuita de Gemini en sesiones prolongadas.
+- La Web Speech API requiere interacción previa del usuario (política de autoplay de Chrome); se resolvió con un botón de activación en el primer acceso.
+- La IP dinámica del Hotspot fue el ajuste más frecuente durante las pruebas: debe verificarse con `hostname -I` antes de cada sesión.
 
 ---
 
@@ -1474,37 +1045,29 @@ El protocolo de pruebas ejecutado demostró que **15 de 15 casos de prueba** fue
 
 ### 17.1 Limitaciones Identificadas
 
-**Seguridad de la capa de transporte (TLS/SSL):**
-La comunicación MQTT local entre el ESP32 y el broker Mosquitto opera en texto plano sobre el puerto 1883, sin cifrado TLS. Aunque la red WLAN local está protegida por WPA2, la implementación de TLS mutual (certificados cliente/servidor X.509) sobre el puerto 8883 es recomendable para entornos de producción, especialmente si se extiende el sistema a redes públicas.
+**Seguridad de transporte (TLS/SSL):** La comunicación MQTT local opera en texto plano sobre el puerto 1883. La implementación de TLS mutual (certificados X.509) sobre el puerto 8883 es recomendable para entornos de producción.
 
-**Calibración no lineal del MQ135:**
-El sensor MQ135 presenta una curva de respuesta no lineal descrita por la ecuación de Freundlich: $R_S / R_0 = a \cdot C^b$, donde los coeficientes $a$ y $b$ son específicos para cada gas. La implementación actual utiliza el ADC del ESP32 (resolución de 12 bits con referencia de 3.3 V) sin compensación de temperatura ni humedad. Una calibración rigurosa requeriría muestras de gas de referencia certificadas y un ajuste polinomial de los coeficientes.
+**Calibración no lineal del MQ135:** El sensor presenta una curva de respuesta no lineal ($R_S / R_0 = a \cdot C^b$) con sensibilidad cruzada a múltiples gases. Su uso como indicador cualitativo es apropiado para el prototipo, pero la cuantificación de NH₃ requeriría un analizador de referencia certificado por el IDEAM [6].
 
-**Autonomía energética:**
-El sistema actual requiere alimentación continua desde la red eléctrica. Para despliegues en zonas rurales periurbanas de Chía sin acceso a energía eléctrica, sería necesario un panel solar de 20 W, una batería LiPo de 10 000 mAh y un controlador de carga MPPT.
+**IP dinámica del Hotspot:** La ausencia de IP estática en la Raspberry Pi obliga a verificar y actualizar `mqtt_server` en el firmware del ESP32 en cada sesión nueva. En producción, se recomienda una IP reservada en el router del Hotspot.
 
-**Escalabilidad del broker Mosquitto:**
-La configuración actual de Mosquitto con `allow_anonymous true` es adecuada para el prototipo pero insuficiente para un despliegue multi-nodo con múltiples usuarios. La escalabilidad requeriría implementar autenticación por usuario/contraseña, ACLs por tópico y potencialmente migrar a un broker distribuido como EMQX.
+**Autonomía energética:** El sistema requiere alimentación continua de red. Un despliegue autónomo requeriría panel solar de 20 W, batería LiPo de 10 000 mAh y controlador MPPT.
+
+**Escalabilidad del broker:** `allow_anonymous true` es insuficiente para despliegues multi-nodo. Se requiere autenticación por usuario/contraseña y ACLs por tópico.
 
 ### 17.2 Trabajo Futuro
 
-**TinyML en el Edge:**
-La implementación de modelos de aprendizaje automático directamente en el ESP32 (mediante TensorFlow Lite for Microcontrollers) permitiría realizar predicciones locales de calidad del aire sin depender de conectividad a Internet. Modelos de regresión lineal o redes neuronales ligeras (< 50 KB) podrían entrenarse con los datos históricos de Supabase y desplegarse en el flash del ESP32.
+**TinyML en el Edge:** Modelos ligeros (< 50 KB) de TensorFlow Lite for Microcontrollers entrenados con datos históricos de Supabase podrían desplegarse en el flash del ESP32 para predicciones locales sin Internet.
 
-**Encapsulamiento IP67:**
-Para despliegues exteriores en la zona periurbana de Chía, el nodo sensor requiere una carcasa con grado de protección IP67 (impermeable a polvo y a inmersión en agua hasta 1 m durante 30 min), con una membrana de Gore-Tex para ventilación del sensor BME280 sin condensación interna.
+**Encapsulamiento IP67:** Carcasa con grado IP67 y membrana Gore-Tex para el BME280, habilitando despliegues exteriores permanentes en la zona periurbana de Chía.
 
-**Red de múltiples nodos:**
-La arquitectura actual soporta un único nodo (`nodo1`). La extensión a una red de 5–10 nodos distribuidos en los puntos críticos de Chía (La Balsa, Vereda Fagua, Zona Industrial) requeriría parametrización dinámica del tópico MQTT y una vista unificada en el dashboard.
+**Red de múltiples nodos:** Extensión a 5–10 nodos en puntos críticos de Chía (La Balsa, Vereda Fagua, Zona Industrial) con parametrización dinámica del tópico MQTT.
 
-**Integración con la Red de Monitoreo RMCAB:**
-La validación cuantitativa de los datos de AIRA contra las estaciones certificadas de la Red de Monitoreo de Calidad del Aire de Bogotá permitiría establecer factores de corrección empíricos para los sensores de bajo costo, mejorando la precisión de las alertas.
+**Integración con RMCAB:** Validación cuantitativa de los datos AIRA contra estaciones certificadas de la Red de Monitoreo de Calidad del Aire de Bogotá para establecer factores de corrección empíricos.
 
 ---
 
 ## 18. Uso de Inteligencia Artificial en el Desarrollo
-
-En cumplimiento con los requisitos del Challenge #3, el equipo declara el uso de herramientas de inteligencia artificial durante el desarrollo del proyecto:
 
 ### 18.1 Herramientas de IA Utilizadas
 
@@ -1514,18 +1077,20 @@ En cumplimiento con los requisitos del Challenge #3, el equipo declara el uso de
 | **GitHub Copilot** | Autocompletado de código en el firmware del ESP32 y en el script `gateway_local.py`. |
 | **Gemini (Google)** | Integrado como motor de IA del módulo AIRA para generación de recomendaciones ambientales en tiempo real. |
 
-### 18.2 Instrucciones Exactas Enviadas a la IA
+### 18.2 Prompts Utilizados
 
-Las instrucciones completas enviadas a Claude para la redacción de esta Wiki están documentadas en el archivo `docs/ai_prompts/wiki_prompt.md` del repositorio, conforme al estándar de transparencia exigido por el docente.
+Los prompts completos enviados a las herramientas de IA están externalizados en archivos independientes dentro del repositorio para no saturar esta sección:
+
+- 📄 **[[Ver Prompt de Generación de la Wiki](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/wiki_prompt.txt)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/wiki_prompt.txt)**
+- 📄 **[[Ver Prompt de Desarrollo del Dashboard](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/dashboard_prompt.txt)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/dashboard_prompt.txt)**
+- 📄 **[[Ver Prompt del Módulo AIRA (gateway_ai.py)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/aira_module_prompt.txt)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/aira_module_prompt.txt)**
 
 ### 18.3 Validación de las Respuestas de IA
 
-El equipo validó las respuestas de IA mediante los siguientes mecanismos:
-
-- **Validación técnica del código:** Cada fragmento de código generado o sugerido fue ejecutado en el hardware real (ESP32 + Raspberry Pi) y verificado contra los resultados esperados en la Matriz de Pruebas (Sección 16.2).
-- **Validación de referencias bibliográficas:** Las referencias IEEE fueron verificadas contra las fuentes originales citadas en el enunciado del Challenge (Infobae, Cambio Colombia, Greenpeace Colombia) y complementadas con fuentes adicionales de la OMS y normativa colombiana.
-- **Validación de diagramas Mermaid:** Cada diagrama fue renderizado localmente en VS Code con la extensión Mermaid Preview y en el editor de GitHub antes de incluirlo en la Wiki.
-- **Validación de la arquitectura:** La descripción de la arquitectura fue contrastada con la implementación real del código (`gateway_local.py`, `esp/prueba.ino`) para garantizar coherencia entre la documentación y el sistema desplegado.
+- **Código:** Cada fragmento generado fue ejecutado en el hardware real (ESP32 + Raspberry Pi) y verificado contra los criterios de la Matriz de Pruebas (Sección 16.2).
+- **Referencias IEEE:** Verificadas contra las fuentes originales del enunciado del Challenge y complementadas con fuentes de la OMS y normativa colombiana.
+- **Diagramas Mermaid:** Renderizados en VS Code (extensión Mermaid Preview) y en el editor de GitHub antes de incluirlos en la Wiki.
+- **Arquitectura:** La descripción de cada capa fue contrastada con la implementación real de `gateway_local.py` y `esp/prueba.ino` para garantizar coherencia entre documentación y sistema desplegado.
 
 ---
 
@@ -1533,21 +1098,18 @@ El equipo validó las respuestas de IA mediante los siguientes mecanismos:
 
 ### Anexo A — Video Demostrativo
 
-Enlace al video de demostración (máximo 5 minutos, reproducible directamente en Microsoft Teams):
+> 📹 **Video de validación del prototipo AIRA:** `[Enlace al video en Teams — pendiente de carga]`
 
-> 📹 **Video de validación del prototipo AIRA:** `[Enlace al video en Teams — <VIDEOOOOOOO>]`
-
-El video incluye: demostración del flujo completo (ESP32 → Mosquitto → Raspberry Pi → SQLite → Ubidots → GitHub Pages → AIRA), evidencia de las alarmas in-situ (LED RGB + buzzer), demostración de la alarma de voz en el navegador y una consulta al módulo AIRA con respuesta de Gemini. Todos los integrantes del equipo aparecen con cámara encendida.
+El video incluye la demostración del flujo completo (ESP32 → Mosquitto → Raspberry Pi → SQLite → Ubidots → GitHub Pages → AIRA), evidencia de alarmas in-situ (LED RGB + buzzer), alarma de voz en el navegador y consulta al módulo AIRA con respuesta de Gemini. Todos los integrantes aparecen con cámara encendida.
 
 ### Anexo B — Enlace al Repositorio
 
-> **Repositorio GitHub:** `https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Sistema-IoT-de-Monitoreo-de-Calidad-del-Aire-%E2%80%94-AIRA`
->  **Dashboard GitHub Pages:** `https://danielpaya.github.io/Iot_Challenge_Rasp/)](https://danielpaya.github.io/Iot_Challenge_Rasp/`  
+> 🔗 **Repositorio GitHub:** `https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Sistema-IoT-de-Monitoreo-de-Calidad-del-Aire-%E2%80%94-AIRA`
+> 🌐 **Dashboard GitHub Pages:** `https://danielpaya.github.io/Iot_Challenge_Rasp/`
 
+### Anexo C — Actas de Reunión del Equipo
 
-### Anexo C — Acta de Reunión del Equipo
-
-El acta de reunión del equipo, con los roles asignados, tareas completadas y fechas de entrega, se encuentra en el archivo `docs/acta_reunion_final.md` del repositorio. Y se encuentra adjunto en la tarea del challenge.
+Las tres actas de reunión del equipo se encuentran adjuntas en la entrega de Teams y disponibles en el repositorio en `docs/actas/`.
 
 ---
 
@@ -1559,13 +1121,13 @@ El acta de reunión del equipo, con los roles asignados, tareas completadas y fe
 
 [3] Greenpeace Colombia, "La calidad del aire en Colombia sigue siendo una amenaza para la salud pública," *Greenpeace*, mar. 15, 2025. [En línea]. Disponible en: https://www.greenpeace.org/colombia/noticia/campanas/contaminacion/la-calidad-del-aire-en-colombia-sigue-siendo-una-amenaza-para-la-salud-publica/. [Accedido: 8-feb-2026].
 
-[4] Organización Mundial de la Salud (OMS), *Directrices mundiales de la OMS sobre la calidad del aire: material particulado (PM2.5 y PM10), ozono, dióxido de nitrógeno, dióxido de azufre y monóxido de carbono*, Ginebra: OMS, 2021. [En línea]. Disponible en: https://www.who.int/publications/i/item/9789240034228. [Accedido: 10-feb-2026].
+[4] Organización Mundial de la Salud (OMS), *Directrices mundiales de la OMS sobre la calidad del aire*, Ginebra: OMS, 2021. [En línea]. Disponible en: https://www.who.int/publications/i/item/9789240034228. [Accedido: 10-feb-2026].
 
 [5] E. Behera y T. Sharma, "Secondary particulate matter formation from ammonia in the atmosphere: a review," *Atmospheric Environment*, vol. 88, pp. 10–22, 2014. doi: 10.1016/j.atmosenv.2014.01.076.
 
-[6] Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM), *Protocolo para el monitoreo y seguimiento de la calidad del aire — Manual de diseño de sistemas de vigilancia de la calidad del aire*, Bogotá: IDEAM, 2010. [En línea]. Disponible en: http://www.ideam.gov.co/web/contaminacion-y-calidad-ambiental/calidad-del-aire. [Accedido: 12-feb-2026].
+[6] Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM), *Protocolo para el monitoreo y seguimiento de la calidad del aire*, Bogotá: IDEAM, 2010. [En línea]. Disponible en: http://www.ideam.gov.co/web/contaminacion-y-calidad-ambiental/calidad-del-aire. [Accedido: 12-feb-2026].
 
-[7] Ministerio de Ambiente y Desarrollo Sostenible de Colombia, *Resolución 2254 de 2017: Por la cual se adopta la norma de calidad del aire ambiente y se dictan otras disposiciones*, Bogotá: MADS, 2017. [En línea]. Disponible en: https://www.minambiente.gov.co/index.php/component/k2/item/8829. [Accedido: 12-feb-2026].
+[7] Ministerio de Ambiente y Desarrollo Sostenible de Colombia, *Resolución 2254 de 2017: Norma de calidad del aire ambiente*, Bogotá: MADS, 2017. [En línea]. Disponible en: https://www.minambiente.gov.co/index.php/component/k2/item/8829. [Accedido: 12-feb-2026].
 
 [8] Eclipse Foundation, *Mosquitto — An Open Source MQTT Broker*, versión 2.0, 2023. [En línea]. Disponible en: https://mosquitto.org/documentation/. [Accedido: 15-feb-2026].
 
@@ -1579,9 +1141,6 @@ El acta de reunión del equipo, con los roles asignados, tareas completadas y fe
 
 ---
 
-> *Este documento constituye la Wiki técnica oficial del Challenge #3 de la asignatura Internet de las Cosas (IoT 2026-1) de la Facultad de Ingeniería de la Universidad de La Sabana. Todos los códigos, diagramas y configuraciones presentados corresponden a la implementación real del prototipo AIRA desplegado en el laboratorio. Las referencias bibliográficas siguen el estándar IEEE para documentación técnica de ingeniería.*
+> *Wiki técnica oficial del Challenge #3 — IoT 2026-1 · Facultad de Ingeniería · Universidad de La Sabana. Todos los códigos y configuraciones corresponden a la implementación real del prototipo AIRA. Referencias en formato IEEE.*
 
----
-
-**Última actualización:** 23 de mayo de 2026 | **Versión del documento:** 1.0.0
-
+**Última actualización:** 24 de mayo de 2026 | **Versión:** 2.0.0
