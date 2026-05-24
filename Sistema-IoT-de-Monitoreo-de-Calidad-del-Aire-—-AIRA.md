@@ -6,29 +6,7 @@
 <strong>Challenge #3 — Fecha límite: 25 de mayo de 2026</strong></p>
 </blockquote>
 <hr>
-<h2>Tabla de Contenidos</h2>
-<ol>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#1-portada-e-informaci%C3%B3n-general">Portada e Información General</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#2-resumen-ejecutivo-biling%C3%BCe">Resumen Ejecutivo (Bilingüe)</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#3-contextualizaci%C3%B3n-del-problema">Contextualización del Problema</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#4-matriz-de-trazabilidad-de-requerimientos">Matriz de Trazabilidad de Requerimientos</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#5-arquitectura-general">Arquitectura General</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#6-dise%C3%B1o-de-hardware">Diseño de Hardware</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#7-dise%C3%B1o-de-software-embebido">Diseño de Software Embebido</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#8-edge-gateway--raspberry-pi">Edge Gateway — Raspberry Pi</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#9-persistencia-local-con-sqlite">Persistencia Local con SQLite</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#10-protocolo-mqtt-hacia-ubidots">Protocolo MQTT hacia Ubidots</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#11-persistencia-en-supabase-y-alarmas-de-voz">Persistencia en Supabase y Alarmas de Voz</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#12-m%C3%B3dulo-de-inteligencia-artificial--aira">Módulo de Inteligencia Artificial — AIRA</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#13-demonizaci%C3%B3n-con-systemd">Demonización con systemd</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#14-checklist-de-despliegue-r%C3%A1pido">Checklist de Despliegue Rápido</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#15-modelo-de-negocio--business-model-canvas-de-aira">Modelo de Negocio — Business Model Canvas de AIRA</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#16-configuraci%C3%B3n-experimental-y-protocolo-de-pruebas">Configuración Experimental y Protocolo de Pruebas</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#17-limitaciones-y-trabajo-futuro">Limitaciones y Trabajo Futuro</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#18-uso-de-inteligencia-artificial-en-el-desarrollo">Uso de Inteligencia Artificial en el Desarrollo</a></li>
-<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#19-anexos-y-referencias-bibliogr%C3%A1ficas-ieee">Anexos y Referencias Bibliográficas (IEEE)</a></li>
-</ol>
-<hr>
+
 <h2>1. Portada e Información General</h2>
 
 Campo | Detalle
@@ -987,12 +965,12 @@ Esta sección es una guía de verificación de alto nivel para replicar el siste
 | **🤝 Socios Clave** | Distribuidores de componentes (Mouser, Digi-Key, proveedores locales Bogotá). Universidad de La Sabana y laboratorios ambientales. CAR, Secretaría de Ambiente de Chía, IDEAM. Empresas de impresión 3D para carcasas. Google Cloud (Gemini), Supabase, Ubidots, GitHub. HUBs tecnológicos universitarios. |
 | **⚙️ Actividades Clave** | Diseño y ensamble del nodo IoT. Programación del firmware ESP32 (FreeRTOS, fusión sensorial). Operación del Edge Gateway (Mosquitto, SQLite, Python). Desarrollo y mantenimiento del dashboard web. Gestión de integraciones cloud. Soporte técnico, capacitación e investigación de calibración. |
 | **💎 Recursos Clave** | Hardware del nodo: ESP32, PMS5003, BME280, MQ135, LCD, LED RGB, buzzer, fuente 5V, carcasa IP44. Código fuente (MIT License), documentación técnica Wiki. Proyectos en Supabase, Ubidots, GitHub Pages y Gemini API. Equipo con competencias en IoT, sistemas embebidos y desarrollo web. |
-| **✨ Propuesta de Valor** | Monitoreo continuo de calidad del aire con arquitectura de bajo costo (< USD 80/nodo). Alertas preventivas in-situ y en dashboard global. Módulo IA (Gemini) con recomendaciones contextualizadas. Operación resiliente sin Internet gracias a SQLite local y servidor web embebido. Escalable y replicable con mínima configuración adicional. |
-| **🤲 Relaciones con Clientes** | Acompañamiento personalizado en instalación. Capacitación en uso del dashboard e interpretación de alertas. Soporte técnico remoto (correo, WhatsApp Business) en 24–48 h. Actualizaciones de firmware vía GitHub. Reportes analíticos mensuales en PDF. |
-| **📢 Canales** | Demostraciones presenciales en campus universitario. Ferias académicas (Campus Party Colombia, Colombia 4.0). Presentaciones institucionales a colegios, empresas y alcaldías. Repositorio público en GitHub. LinkedIn institucional y grupos de IoT en Colombia. |
-| **👥 Segmentos de Clientes** | Universidades y colegios (laboratorios IoT y monitoreo ambiental). Entidades públicas ambientales (CAR, alcaldías, secretarías de ambiente). Industria con zonas de producción en interiores (soldadura, manufactura, granjas). Centros de investigación en calidad del aire y salud pública. Administradores de edificios y espacios de alta ocupación. |
-| **💰 Estructura de Costos** | Hardware/nodo: PMS5003 ~USD 20, BME280 ~USD 5, MQ135 ~USD 3, ESP32 ~USD 6, LCD ~USD 4, actuadores ~USD 2, fuente ~USD 8, carcasa 3D ~USD 10. **Total ~USD 58/nodo.** Cloud: Supabase Free, Ubidots STEM gratuito, Gemini API cuota gratuita. Soporte: ~4 h/mes/nodo. Calibración semestral. |
-| **💵 Fuentes de Ingresos** | Venta del nodo: USD 150–200 (margen 60–70%). Instalación y configuración: USD 80–120. Mantenimiento anual: USD 200–300/nodo. Personalización del dashboard: USD 150–300. Kit educativo (5 nodos + guía): USD 600–800. Capacitaciones IoT (4 h, 20 participantes): USD 300–500. Reportes analíticos: USD 50–100/nodo/mes. |
+| ** Propuesta de Valor** | Monitoreo continuo de calidad del aire con arquitectura de bajo costo (< USD 80/nodo). Alertas preventivas in-situ y en dashboard global. Módulo IA (Gemini) con recomendaciones contextualizadas. Operación resiliente sin Internet gracias a SQLite local y servidor web embebido. Escalable y replicable con mínima configuración adicional. |
+| **Relaciones con Clientes** | Acompañamiento personalizado en instalación. Capacitación en uso del dashboard e interpretación de alertas. Soporte técnico remoto (correo, WhatsApp Business) en 24–48 h. Actualizaciones de firmware vía GitHub. Reportes analíticos mensuales en PDF. |
+| **Canales** | Demostraciones presenciales en campus universitario. Ferias académicas (Campus Party Colombia, Colombia 4.0). Presentaciones institucionales a colegios, empresas y alcaldías. Repositorio público en GitHub. LinkedIn institucional y grupos de IoT en Colombia. |
+| **Segmentos de Clientes** | Universidades y colegios (laboratorios IoT y monitoreo ambiental). Entidades públicas ambientales (CAR, alcaldías, secretarías de ambiente). Industria con zonas de producción en interiores (soldadura, manufactura, granjas). Centros de investigación en calidad del aire y salud pública. Administradores de edificios y espacios de alta ocupación. |
+| **Estructura de Costos** | Hardware/nodo: PMS5003 ~USD 20, BME280 ~USD 5, MQ135 ~USD 3, ESP32 ~USD 6, LCD ~USD 4, actuadores ~USD 2, fuente ~USD 8, carcasa 3D ~USD 10. **Total ~USD 58/nodo.** Cloud: Supabase Free, Ubidots STEM gratuito, Gemini API cuota gratuita. Soporte: ~4 h/mes/nodo. Calibración semestral. |
+| **Fuentes de Ingresos** | Venta del nodo: USD 150–200 (margen 60–70%). Instalación y configuración: USD 80–120. Mantenimiento anual: USD 200–300/nodo. Personalización del dashboard: USD 150–300. Kit educativo (5 nodos + guía): USD 600–800. Capacitaciones IoT (4 h, 20 participantes): USD 300–500. Reportes analíticos: USD 50–100/nodo/mes. |
 
 ---
 
@@ -1069,22 +1047,29 @@ Los **15 de 15 casos** fueron superados satisfactoriamente. Lecciones clave:
 
 ## 18. Uso de Inteligencia Artificial en el Desarrollo
 
-### 18.1 Herramientas de IA Utilizadas
-
-| Herramienta | Propósito |
-|---|---|
-| **Claude (Anthropic)** | Redacción y estructuración de la Wiki técnica en formato Markdown con normas IEEE. Revisión de la arquitectura del sistema y generación de diagramas Mermaid. |
-| **GitHub Copilot** | Autocompletado de código en el firmware del ESP32 y en el script `gateway_local.py`. |
-| **Gemini (Google)** | Integrado como motor de IA del módulo AIRA para generación de recomendaciones ambientales en tiempo real. |
-
-### 18.2 Prompts Utilizados
-
-Los prompts completos enviados a las herramientas de IA están externalizados en archivos independientes dentro del repositorio para no saturar esta sección:
-
-- 📄 **[[Ver Prompt de Generación de la Wiki](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/wiki_prompt.txt)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/wiki_prompt.txt)**
-- 📄 **[[Ver Prompt de Desarrollo del Dashboard](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/dashboard_prompt.txt)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/dashboard_prompt.txt)**
-- 📄 **[[Ver Prompt del Módulo AIRA (gateway_ai.py)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/aira_module_prompt.txt)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/aira_module_prompt.txt)**
-
+<h2>Tabla de Contenidos</h2>
+<ol>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#1-portada-e-informaci%C3%B3n-general">Portada e Información General</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#2-resumen-ejecutivo-biling%C3%BCe">Resumen Ejecutivo (Bilingüe)</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#3-contextualizaci%C3%B3n-del-problema">Contextualización del Problema</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#4-matriz-de-trazabilidad-de-requerimientos">Matriz de Trazabilidad de Requerimientos</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#5-arquitectura-general">Arquitectura General</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#6-dise%C3%B1o-de-hardware">Diseño de Hardware</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#7-dise%C3%B1o-de-software-embebido">Diseño de Software Embebido</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#8-edge-gateway--raspberry-pi">Edge Gateway — Raspberry Pi</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#9-persistencia-local-con-sqlite">Persistencia Local con SQLite</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#10-protocolo-mqtt-hacia-ubidots">Protocolo MQTT hacia Ubidots</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#11-persistencia-en-supabase-y-alarmas-de-voz">Persistencia en Supabase y Alarmas de Voz</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#12-m%C3%B3dulo-de-inteligencia-artificial--aira">Módulo de Inteligencia Artificial — AIRA</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#13-demonizaci%C3%B3n-con-systemd">Demonización con systemd</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#14-checklist-de-despliegue-r%C3%A1pido">Checklist de Despliegue Rápido</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#15-modelo-de-negocio--business-model-canvas-de-aira">Modelo de Negocio — Business Model Canvas de AIRA</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#16-configuraci%C3%B3n-experimental-y-protocolo-de-pruebas">Configuración Experimental y Protocolo de Pruebas</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#17-limitaciones-y-trabajo-futuro">Limitaciones y Trabajo Futuro</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#18-uso-de-inteligencia-artificial-en-el-desarrollo">Uso de Inteligencia Artificial en el Desarrollo</a></li>
+<li><a href="https://claude.ai/chat/dac5e6ad-983e-44dc-9e56-1d8a21d21d01#19-anexos-y-referencias-bibliogr%C3%A1ficas-ieee">Anexos y Referencias Bibliográficas (IEEE)</a></li>
+</ol>
+<hr>
 ### 18.3 Validación de las Respuestas de IA
 
 - **Código:** Cada fragmento generado fue ejecutado en el hardware real (ESP32 + Raspberry Pi) y verificado contra los criterios de la Matriz de Pruebas (Sección 16.2).
