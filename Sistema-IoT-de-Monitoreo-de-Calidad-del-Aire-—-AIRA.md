@@ -48,8 +48,8 @@ Docente | Juan Manuel Aranda López King
 <p>Los prompts completos enviados a las herramientas de IA están externalizados en archivos independientes dentro del repositorio para no saturar esta sección:</p>
 <ul>
 <li>📄 <strong><a href="https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/prompt_wiki.txt">Ver Prompt de Generación de la Wiki</a></strong></li>
-<li>📄 <strong><a href="https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/Frontend_prompt.txt">Ver Prompt de Desarrollo del Dashboard</a></strong></li>
-<li>📄 <strong><a href="https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/dashboard_prompt.txt">Ver Prompt del Módulo AIRA (gateway_ai.py)</a></strong></li>
+<li>📄 <strong><a href="https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/Dashboard_prompt.txt">Ver Prompt de Desarrollo del Dashboard</a></strong></li>
+<li>📄 <strong><a href="https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/aira_module_prompt_prompt.txt">Ver Prompt del Módulo AIRA (gateway_ai.py)</a></strong></li>
 </ul>
 <h3>18.3 Validación de las Respuestas de IA</h3>
 <ul>
