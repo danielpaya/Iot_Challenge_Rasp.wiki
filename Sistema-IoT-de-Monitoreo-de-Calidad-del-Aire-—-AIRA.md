@@ -104,84 +104,123 @@ Adicionalmente, la topografía llana de la sabana favorece las inversiones térm
 ---
  
 ## 4. Matriz de Trazabilidad de Requerimientos
- 
+
 | ID | Requisito del Challenge | Componente del Sistema | Implementación Técnica | Estado |
 |---|---|---|---|---|
-| R-01 | Emplear microcontrolador y Raspberry Pi como Gateway | ESP32 + RPi 4 Model B | Firmware en Arduino/C++ sobre ESP32; gateway Python en RPi |  Implementado |
-| R-02 | Medición y transmisión desde ISR o hilos distintos al principal | FreeRTOS — `hardwareTask` en Core 0 | `xTaskCreatePinnedToCore()` con Mutex semaphore |  Implementado |
-| R-03 | Almacenamiento local antes de transmisión cloud | SQLite en Raspberry Pi | `air_quality.db` con tabla `readings`, PRAGMA WAL |  Implementado |
-| R-04 | Protocolo MQTT entre ESP32 y Gateway | PubSubClient (ESP32) + Paho MQTT (RPi) | Broker Mosquitto local, tópico `sabana/aire/nodo1` |  Implementado |
-| R-05 | Protocolo MQTT entre Gateway y plataforma cloud | Paho MQTT hacia Ubidots | `industrial.api.ubidots.com:1883`, autenticación por token | Implementado |
-| R-06 | Plataforma IoT cloud recomendada: Ubidots | Ubidots Industrial | Dashboard Ubidots con variables `pm25`, `pm10`, `nh3`, etc. |  Implementado |
-| R-07 | Broker local recomendado: Mosquitto | Eclipse Mosquitto 2.x | Configuración `/etc/mosquitto/conf.d/iot.conf` |  Implementado |
-| R-08 | Notificación in-situ: alarma física | LED RGB + Buzzer | Actuación local en ESP32 según estado `Peligro`/`Precaucion` |  Implementado |
-| R-09 | Visualización tiempo real en dispositivo IoT | Pantalla LCD I²C 16×2 | Librería LiquidCrystal_I2C, actualización cada segundo |  Implementado |
-| R-10 | Tablero de control local (servidor embebido ESP32) | WebServer ESP32 (port 80) | Endpoint `/` con HTML dinámico usando Mutex |  Implementado |
-| R-11 | Tablero de control global con acceso desde Colombia | Ubidots + GitHub Pages | Dashboard Ubidots con autenticación; GitHub Pages con JS |  Implementado |
-| R-12 | Acceso restringido a usuarios autorizados | Ubidots ACL + Supabase RLS | Token UBIDOTS por usuario; Row-Level Security en Supabase | Implementado |
-| R-13 | Módulo de IA para predicción/recomendación | AIRA — Gemini API | `gateway_ai.py`, cooldown 600 s automático + 60 s manual |  Implementado |
-| R-14 | Wiki técnica en GitHub con todos los contenidos requeridos | Este documento | Estructura Markdown con IEEE, diagramas Mermaid, código |  Implementado |
-| R-15 | Video demostrativo máximo 5 minutos | Enlace en Teams | Todos los integrantes con cámara encendida |  En producción |
-| R-16 | Fusión sensorial para alertas válidas | Lógica de fusión en `hardwareTask` | Condición AND/OR sobre $PM_{2.5}$ y $NH_3$ para clasificación |  Implementado |
+| R-01 | Emplear un microcontrolador y una Raspberry Pi como Gateway IoT | ESP32 + Raspberry Pi | La ESP32 actúa como nodo sensor y la Raspberry Pi como Gateway local encargado de recibir, almacenar y reenviar la telemetría | Implementado |
+| R-02 | Medición y transmisión desde una tarea diferente al hilo principal | ESP32 + FreeRTOS | Lectura de sensores y control de actuadores en `hardwareTask`, creada con `xTaskCreatePinnedToCore()` y protegida con `dataMutex` | Implementado |
+| R-03 | Medición de variables ambientales | Sensores conectados a ESP32 | Lectura de PM1, PM2.5, PM10, NH3 estimado, temperatura, humedad y presión; empaquetado posterior en JSON | Implementado |
+| R-04 | Notificación in situ ante condiciones críticas | LED RGB + buzzer + LCD | Activación local de alerta física según estado ambiental `Normal`, `Precaucion` o `Peligro`; visualización en LCD 16x2 | Implementado |
+| R-05 | Tablero de control local en el dispositivo IoT | Servidor web embebido en ESP32 | Dashboard local servido por la ESP32 mediante HTTP en puerto 80, con lectura de variables y control local de alarma | Implementado |
+| R-06 | Comunicación MQTT entre dispositivo IoT y Gateway | ESP32 + Mosquitto en Raspberry Pi | La ESP32 publica telemetría en el tópico `sabana/aire/nodo1` usando `PubSubClient`; Mosquitto recibe en la Raspberry Pi | Implementado |
+| R-07 | Broker MQTT local recomendado | Eclipse Mosquitto | Broker Mosquitto instalado y configurado en Raspberry Pi con listener en puerto `1883` para recibir mensajes desde la ESP32 | Implementado |
+| R-08 | Almacenamiento local antes de enviar a nube | SQLite en Raspberry Pi | Base de datos `air_quality.db`, tabla `readings`, uso de PRAGMA WAL y `busy_timeout` para persistencia local resiliente | Implementado |
+| R-09 | Gateway IoT con procesamiento intermedio | `gateway_local.py` en Raspberry Pi | Script Python que recibe MQTT local, normaliza datos, guarda en SQLite, sincroniza con Supabase y publica a Ubidots | Implementado |
+| R-10 | Comunicación MQTT entre Gateway y plataforma IoT cloud | Raspberry Pi + Ubidots | Publicación MQTT desde la Raspberry hacia `industrial.api.ubidots.com:1883`, tópico `/v1.6/devices/aira-chia-nodo1` | Implementado |
+| R-11 | Plataforma IoT cloud para telemetría | Ubidots | Dashboard Ubidots con variables `pm1`, `pm25`, `pm10`, `nh3`, `temperature`, `humidity`, `pressure`, `estado_code` y `muted` | Implementado |
+| R-12 | Dashboard global accesible desde la web | GitHub Pages + Supabase | Dashboard global publicado en GitHub Pages, alimentado desde Supabase para consulta histórica, filtros, gráficas y estado de alarma | Implementado |
+| R-13 | Persistencia cloud complementaria | Supabase | Tabla `readings` para histórico de lecturas, tabla `ai_recommendations` para recomendaciones AIRA y tabla `alarm_commands` para comandos remotos | Implementado |
+| R-14 | Acceso controlado y protección de credenciales | Supabase RLS + variables de entorno | Uso de RLS en Supabase; el frontend usa publishable/anon key y la Raspberry conserva claves privadas en `.env` con permisos restringidos | Implementado |
+| R-15 | Módulo de inteligencia artificial para recomendaciones | AIRA + Gemini API | AIRA genera recomendaciones ambientales desde la Raspberry usando Gemini API; se activa ante estado `Peligro` o solicitud manual, con cooldown para controlar tokens | Implementado |
+| R-16 | Control de consumo de IA | AIRA en Raspberry Pi | Cooldown automático de 600 s ante peligro y cooldown manual de 60 s para evitar llamadas innecesarias a Gemini API | Implementado |
+| R-17 | Control remoto de alarma física desde dashboard global | GitHub Pages + Supabase + Raspberry + MQTT + ESP32 | Flujo `GitHub Pages → Supabase alarm_commands → Raspberry → MQTT sabana/aire/nodo1/cmd → ESP32`; comando JSON explícito `set_alarm_mute` con `muted=true/false` | Implementado |
+| R-18 | Sincronización del estado de alarma entre dashboard local y global | ESP32 + Supabase + GitHub Pages | La ESP32 confirma el estado físico publicando el campo `muted`; el dashboard global no asume el cambio hasta recibir la lectura confirmada | Implementado |
+| R-19 | Ejecución automática del Gateway al iniciar la Raspberry | systemd | Servicio `iot-gateway.service` ejecuta `gateway_local.py` automáticamente con reinicio ante fallos mediante `Restart=always` | Implementado |
+| R-20 | Validación funcional del sistema extremo a extremo | Pruebas MQTT, SQLite, Supabase, Ubidots, AIRA y alarma | Pruebas de publicación MQTT local, persistencia SQLite, telemetría Ubidots, dashboard GitHub Pages, AIRA y control remoto de alarma | Implementado |
+| R-21 | Wiki técnica y documentación del proyecto | GitHub Wiki / Markdown | Documentación técnica con arquitectura, comandos, configuración, código relevante, pruebas, evidencias, limitaciones, uso de IA y referencias | Implementado |
+| R-22 | Video demostrativo máximo 5 minutos | Video de entrega | Demostración del flujo completo: ESP32 → Raspberry → SQLite → Ubidots → Supabase/GitHub Pages → AIRA → control remoto de alarma | En producción |
  
 ---
  
 ## 5. Arquitectura General
  
+## 5. Arquitectura General
+
 ### 5.1 Descripción de Capas
- 
-La arquitectura de AIRA sigue el patrón de referencia **ISA-95** adaptado a ecosistemas IoT de baja escala, organizado en cuatro capas lógicas con flujos de datos ascendentes (sensores → nube) y descendentes (recomendaciones IA → actuadores):
- 
-**Capa 0 — Percepción y Actuación (ESP32):** Es la capa más cercana al proceso físico. El ESP32 ejecuta la lectura de sensores en una tarea FreeRTOS independiente (Core 0), protegida por un Mutex binario. El resultado de la fusión sensorial determina el estado del sistema (`Normal`, `Precaucion`, `Peligro`), que activa los actuadores locales (LED RGB, Buzzer) y alimenta el servidor web embebido. Cada 2 segundos, la tarea principal del Loop (Core 1) publica el JSON de telemetría al broker Mosquitto local vía MQTT.
- 
-**Capa 1 — Edge Computing (Raspberry Pi Gateway):** El script `gateway_local.py` suscribe al tópico `sabana/aire/nodo1` y al recibir un mensaje ejecuta secuencialmente: (a) persistencia en SQLite local con integridad WAL, (b) sincronización asíncrona con Supabase para el dashboard avanzado, (c) reenvío MQTT al broker cloud de Ubidots y (d) invocación del módulo AIRA para análisis de inteligencia artificial.
- 
-**Capa 2 — Visualización y Cloud (Ubidots + Supabase):** Ubidots actúa como la plataforma IoT principal de cumplimiento, proporcionando dashboards con autenticación, alertas y almacenamiento histórico en la nube. Supabase funciona como base de datos PostgreSQL en la nube que alimenta el dashboard avanzado de GitHub Pages, incluyendo la Web Speech API para alarmas de voz y la interfaz de usuario de AIRA.
- 
-**Capa 3 — Inteligencia Artificial (AIRA):** El módulo `gateway_ai.py` consume la API Gemini con un prompt estructurado que incluye los valores actuales de todos los sensores, el estado de alerta y el contexto geográfico periurbano de Chía. Las recomendaciones generadas se almacenan en la tabla `ai_recommendations` de Supabase y se presentan en el dashboard de GitHub Pages.
- 
+
+La arquitectura de AIRA se organiza en cuatro capas lógicas: percepción, gateway, nube y aplicación inteligente. El sistema maneja dos tipos de flujo:
+
+- **Flujo ascendente de telemetría:** sensores → ESP32 → Raspberry Pi → SQLite / Ubidots / Supabase.
+- **Flujo descendente de control remoto:** GitHub Pages → Supabase → Raspberry Pi → MQTT local → ESP32.
+
+Esta separación permite que la telemetría crítica se transmita por MQTT hacia Ubidots, mientras que Supabase se usa como motor complementario para dashboard avanzado, histórico, recomendaciones de AIRA y comandos remotos.
+
+**Capa 0 — Percepción y Actuación Local, ESP32:**  
+La ESP32 es el nodo físico del sistema. Lee las variables ambientales mediante los sensores conectados: material particulado `PM1`, `PM2.5`, `PM10`, gas estimado `NH3`, temperatura, humedad y presión. Además, ejecuta la lógica local de alerta mediante LED RGB, buzzer y LCD. El firmware mantiene el estado ambiental como `Normal`, `Precaucion` o `Peligro`, y publica cada lectura en formato JSON hacia el broker MQTT local. También recibe comandos descendentes para silenciar o reactivar la alarma física mediante el campo `muted`.
+
+**Capa 1 — Gateway IoT en Raspberry Pi:**  
+La Raspberry Pi funciona como gateway local. En esta capa se ejecutan Mosquitto, SQLite y el script `gateway_local.py`. Mosquitto recibe los mensajes MQTT publicados por la ESP32 en el tópico `sabana/aire/nodo1`. Luego, `gateway_local.py` procesa cada lectura, la normaliza, la guarda en SQLite, la sincroniza con Supabase, la publica hacia Ubidots por MQTT cloud y ejecuta la lógica de AIRA cuando corresponde. Esta capa también procesa comandos remotos almacenados en Supabase y los reenvía a la ESP32 por el tópico `sabana/aire/nodo1/cmd`.
+
+**Capa 2 — Nube IoT y Persistencia Complementaria:**  
+Ubidots es la plataforma IoT cloud principal del proyecto porque recibe telemetría desde la Raspberry mediante MQTT. Allí se visualizan variables como `pm1`, `pm25`, `pm10`, `nh3`, `temperature`, `humidity`, `pressure`, `estado_code` y `muted`.
+
+Supabase cumple un rol complementario. No reemplaza a Ubidots ni actúa como broker MQTT. Su función es almacenar el histórico de lecturas para el dashboard global, guardar recomendaciones de AIRA y recibir comandos remotos desde GitHub Pages mediante tablas como `readings`, `ai_recommendations` y `alarm_commands`.
+
+**Capa 3 — Aplicación Global e Inteligencia Artificial:**  
+El dashboard global se publica en GitHub Pages y consulta Supabase para mostrar lecturas recientes, históricos, filtros, gráficas, estado ambiental, alarmas de voz y recomendaciones de AIRA.  
+AIRA se ejecuta desde la Raspberry Pi usando Gemini API. No se llama directamente desde el navegador, para proteger la API key. Su función es generar recomendaciones ambientales cuando el sistema entra en estado `Peligro` o cuando el usuario solicita una recomendación manual. AIRA recomienda acciones, pero no controla directamente los actuadores físicos. El control de la alarma física se realiza mediante comandos explícitos enviados desde el dashboard global hacia la ESP32.
+
+---
+
 ### 5.2 Diagrama de Topología de Red Híbrida
- 
+
 ```mermaid
 graph TD
-    subgraph "Nodo IoT — ESP32"
-        S1[PMS5003<br/>PM1/PM2.5/PM10] -->|UART| ESP32
-        S2[BME280<br/>Temp/Hum/Pres] -->|I²C| ESP32
-        S3[MQ135<br/>NH3/Gas] -->|ADC GPIO34| ESP32
-        ESP32 -->|GPIO| LED_RGB[LED RGB]
-        ESP32 -->|GPIO| BUZZ[Buzzer]
-        ESP32 -->|I²C| LCD[LCD 16x2]
-        ESP32 -->|HTTP:80| WEB_LOCAL[Web Dashboard Local]
+    subgraph L0["Capa 0 — Nodo IoT ESP32"]
+        S1["Sensor PMS5003<br/>PM1 / PM2.5 / PM10"] -->|"UART"| ESP32["ESP32<br/>Firmware Arduino + FreeRTOS"]
+        S2["Sensor BME280<br/>Temperatura / Humedad / Presión"] -->|"I2C"| ESP32
+        S3["Sensor MQ135<br/>NH3 estimado / carga gaseosa"] -->|"ADC GPIO34"| ESP32
+
+        ESP32 -->|"GPIO"| LED["LED RGB<br/>Estado visual"]
+        ESP32 -->|"GPIO"| BUZZ["Buzzer<br/>Alarma física"]
+        ESP32 -->|"I2C"| LCD["LCD 16x2<br/>Visualización local"]
+        ESP32 -->|"HTTP puerto 80"| WEB_LOCAL["Dashboard local ESP32"]
     end
- 
-    subgraph "Red WLAN — Hotspot 2.4 GHz"
-        ESP32 -->|MQTT:1883<br/>sabana/aire/nodo1| MOSQ[Broker Mosquitto<br/>Raspberry Pi]
+
+    subgraph WLAN["Red WLAN / Hotspot 2.4 GHz"]
+        ESP32 -->|"MQTT publish<br/>sabana/aire/nodo1"| MOSQ["Broker Mosquitto<br/>Raspberry Pi"]
+        MOSQ -->|"MQTT command<br/>sabana/aire/nodo1/cmd"| ESP32
     end
- 
-    subgraph "Edge Gateway — Raspberry Pi 4"
-        MOSQ --> GW[gateway_local.py]
-        GW -->|SQLite WAL| DB[(air_quality.db)]
-        GW -->|Python API| SUPA[Supabase Client]
-        GW -->|MQTT:1883| UBI[Ubidots Cloud]
-        GW -->|HTTP| AIRA_MOD[gateway_ai.py<br/>AIRA — Gemini]
+
+    subgraph L1["Capa 1 — Edge Gateway Raspberry Pi"]
+        MOSQ --> GW["gateway_local.py<br/>Orquestador del Gateway"]
+
+        GW -->|"INSERT local"| SQLITE["SQLite<br/>air_quality.db"]
+        GW -->|"MQTT cloud<br/>/v1.6/devices/aira-chia-nodo1"| UBIDOTS["Ubidots Cloud<br/>Plataforma IoT MQTT"]
+        GW -->|"REST / Python Client"| SUPABASE["Supabase<br/>PostgreSQL + API REST"]
+        GW -->|"Gemini API<br/>solo si hay Peligro o solicitud manual"| AIRA["AIRA<br/>Recomendaciones con Gemini"]
     end
- 
-    subgraph "Cloud — Visualización Global"
-        UBI -->|Dashboard MQTT| UBI_DASH[Ubidots Dashboard<br/>Acceso Autorizado]
-        SUPA -->|PostgreSQL REST| GH_PAGES[GitHub Pages<br/>Dashboard Avanzado]
-        AIRA_MOD -->|Recomendaciones| GH_PAGES
-        GH_PAGES -->|Web Speech API| VOZ[Alarma de Voz<br/>Navegador]
+
+    subgraph L2["Capa 2 — Cloud y Aplicación Global"]
+        UBIDOTS -->|"Widgets IoT<br/>telemetría e históricos"| UBI_DASH["Dashboard Ubidots"]
+
+        SUPABASE -->|"readings"| GH["GitHub Pages<br/>Dashboard Global"]
+        SUPABASE -->|"ai_recommendations"| GH
+        GH -->|"INSERT command"| SUPABASE_CMD["Tabla alarm_commands"]
+        SUPABASE_CMD -->|"Comando pendiente"| GW
+
+        AIRA -->|"Guarda recomendación"| SUPABASE
+        GH -->|"Web Speech API"| VOZ["Alarma de voz<br/>Navegador"]
     end
- 
+
+    subgraph CMD["Flujo descendente de control remoto"]
+        GH -. "Usuario presiona silenciar/reactivar" .-> SUPABASE_CMD
+        SUPABASE_CMD -. "Raspberry lee comando pendiente" .-> GW
+        GW -. "Publica JSON MQTT" .-> MOSQ
+        MOSQ -. "Entrega comando a ESP32" .-> ESP32
+        ESP32 -. "Confirma estado publicando muted" .-> MOSQ
+    end
+
     style ESP32 fill:#2d6a4f,color:#fff
     style MOSQ fill:#1d3557,color:#fff
     style GW fill:#457b9d,color:#fff
-    style UBI fill:#e63946,color:#fff
-    style SUPA fill:#2a9d8f,color:#fff
-    style GH_PAGES fill:#264653,color:#fff
-    style AIRA_MOD fill:#e9c46a,color:#000
-```
- 
+    style SQLITE fill:#6c757d,color:#fff
+    style UBIDOTS fill:#e63946,color:#fff
+    style SUPABASE fill:#2a9d8f,color:#fff
+    style GH fill:#264653,color:#fff
+    style AIRA fill:#e9c46a,color:#000
+    style SUPABASE_CMD fill:#f4a261,color:#000
+    style VOZ fill:#8338ec,color:#fff
 ---
  
 ## 6. Diseño de Hardware
@@ -352,47 +391,146 @@ void loop() {
 ```
  
 ### 7.5 Control Remoto de Alarma Física desde el Dashboard Global
- 
-El ESP32 suscribe al tópico de comando descendente `sabana/aire/nodo1/cmd` para recibir instrucciones de silenciado desde el dashboard de GitHub Pages. El flujo completo es:
- 
-**GitHub Pages → Supabase → Raspberry Pi → MQTT local → ESP32 → Buzzer/LED**
- 
+
+La ESP32 no solo publica telemetría hacia la Raspberry Pi, sino que también escucha comandos descendentes enviados desde el dashboard global. Para esto se utiliza un segundo tópico MQTT local:
+
+```text
+sabana/aire/nodo1/cmd
+```
+
+El flujo completo de control remoto es:
+
+```text
+GitHub Pages → Supabase alarm_commands → Raspberry Pi → MQTT local → ESP32 → buzzerMuted
+```
+
+El dashboard global no se comunica directamente con la ESP32. En su lugar, inserta una solicitud en la tabla `alarm_commands` de Supabase. Luego, la Raspberry Pi detecta el comando pendiente y lo publica por MQTT local hacia la ESP32.
+
+A diferencia de un comando tipo `toggle`, el sistema utiliza un comando explícito con estado booleano. Esto evita desincronización entre la interfaz web y el estado real del hardware.
+
+Comandos válidos:
+
+```json
+{"command":"set_alarm_mute","muted":true}
+```
+
+```json
+{"command":"set_alarm_mute","muted":false}
+```
+
+En el firmware de la ESP32, el callback MQTT procesa el mensaje recibido y actualiza la variable global `buzzerMuted` bajo protección del Mutex `dataMutex`.
+
 ```cpp
-// Tópico de comandos descendentes
+// Tópico de comandos descendentes desde la Raspberry hacia la ESP32
 const char* mqtt_cmd_topic = "sabana/aire/nodo1/cmd";
- 
-// Constantes de comando
-const String CMD_MUTE   = "MUTE";
-const String CMD_UNMUTE = "UNMUTE";
- 
+
 // Callback de recepción de comandos MQTT
 void onMqttMessage(char* topic, byte* payload, unsigned int length) {
-  String msg = "";
+  String message = "";
+
   for (unsigned int i = 0; i < length; i++) {
-    msg += (char)payload[i];
+    message += (char)payload[i];
   }
-  msg.trim();
- 
+
+  Serial.print("Comando MQTT recibido en ");
+  Serial.print(topic);
+  Serial.print(": ");
+  Serial.println(message);
+
+  // Normalizar el JSON recibido para evitar fallos por espacios o saltos de línea
+  message.replace(" ", "");
+  message.replace("\n", "");
+  message.replace("\r", "");
+  message.replace("\t", "");
+
   if (String(topic) == mqtt_cmd_topic) {
-    if (msg == CMD_MUTE) {
+    if (message.indexOf("\"command\":\"set_alarm_mute\"") != -1) {
+      bool newMutedState = message.indexOf("\"muted\":true") != -1;
+
       xSemaphoreTake(dataMutex, portMAX_DELAY);
-      buzzerMuted = true;
+      buzzerMuted = newMutedState;
       xSemaphoreGive(dataMutex);
-      noTone(BUZZER_PIN);   // Detiene el buzzer inmediatamente
-    } else if (msg == CMD_UNMUTE) {
-      xSemaphoreTake(dataMutex, portMAX_DELAY);
-      buzzerMuted = false;
-      xSemaphoreGive(dataMutex);
+
+      Serial.print("Estado de alarma actualizado por MQTT. muted=");
+      Serial.println(newMutedState ? "true" : "false");
     }
   }
 }
- 
-// Función auxiliar invocada desde gateway_local.py
-// publish_alarm_command_to_esp(cmd): publica CMD_MUTE o CMD_UNMUTE
-// al broker Mosquitto local, que lo reenvía al ESP32 suscrito.
 ```
- 
-La función `publish_alarm_command_to_esp()` del gateway publica el comando al broker Mosquitto local (`sabana/aire/nodo1/cmd`). El ESP32, suscrito a ese tópico, recibe el mensaje en `onMqttMessage()` y actualiza `buzzerMuted` bajo protección del Mutex antes de actuar sobre el hardware.
+
+Para que el callback anterior funcione, en `setup()` se registra la función de recepción MQTT:
+
+```cpp
+mqttClient.setServer(mqtt_server, mqtt_port);
+mqttClient.setCallback(onMqttMessage);
+```
+
+Además, cada vez que la ESP32 se conecta o reconecta al broker Mosquitto, se suscribe al tópico de comandos:
+
+```cpp
+void reconnectMQTT() {
+  while (!mqttClient.connected()) {
+    Serial.print("Conectando a MQTT... ");
+
+    String clientId = "ESP32_Aire_";
+    clientId += String((uint32_t)ESP.getEfuseMac(), HEX);
+
+    if (mqttClient.connect(clientId.c_str())) {
+      Serial.println("conectado");
+
+      mqttClient.subscribe(mqtt_cmd_topic);
+      Serial.print("Suscrito a comandos: ");
+      Serial.println(mqtt_cmd_topic);
+
+    } else {
+      Serial.print("fallo, rc=");
+      Serial.print(mqttClient.state());
+      Serial.println(" reintentando en 3 segundos");
+      delay(3000);
+    }
+  }
+}
+```
+
+La Raspberry Pi publica el comando hacia la ESP32 mediante la función `publish_alarm_command_to_esp()` dentro de `gateway_local.py`. El payload se serializa como JSON compacto para que la ESP32 pueda interpretarlo correctamente:
+
+```python
+def publish_alarm_command_to_esp(client, command):
+    try:
+        payload = {
+            "command": "set_alarm_mute",
+            "muted": bool(command.get("muted"))
+        }
+
+        payload_json = json.dumps(payload, separators=(",", ":"))
+
+        result = client.publish(MQTT_CMD_TOPIC, payload_json, qos=0)
+
+        if result.rc == mqtt.MQTT_ERR_SUCCESS:
+            print(f"Comando enviado a ESP32 | {payload_json}")
+            return True
+
+        print(f"Error publicando comando a ESP32. rc={result.rc}")
+        return False
+
+    except Exception as e:
+        print(f"Error enviando comando de alarma a ESP32: {e}")
+        return False
+```
+
+Una vez la ESP32 aplica el comando, no se asume automáticamente que el dashboard global ya está sincronizado. La confirmación real ocurre cuando la ESP32 publica nuevamente su telemetría en `sabana/aire/nodo1`, incluyendo el campo:
+
+```json
+"muted": true
+```
+
+o:
+
+```json
+"muted": false
+```
+
+De esta forma, el dashboard local de la ESP32 y el dashboard global de GitHub Pages se mantienen sincronizados con el estado físico real de la alarma.
  
 ### 7.6 Diagrama de Concurrencia FreeRTOS
  
@@ -808,278 +946,489 @@ setInterval(async () => {
 ---
  
 ## 12. Módulo de Inteligencia Artificial — AIRA
- 
+
 ### 12.1 Descripción del Módulo
- 
-**AIRA** convierte datos crudos de telemetría ambiental en recomendaciones accionables para autoridades locales, consumiendo la API Gemini (`gemini-2.5-flash-preview-09-2025`) desde el backend de la Raspberry Pi a través de la librería oficial `google-genai`. La clave API nunca se expone en el frontend.
- 
-> **Nota de implementación:** El módulo `gateway_ai.py` utiliza la librería `google-genai` (SDK oficial de Google) para las llamadas a la API Gemini, no `requests` directamente. El fragmento de código de la sección 12.3 muestra la interfaz HTTP equivalente para mayor claridad pedagógica; en producción se emplea `genai.Client` con `client.models.generate_content()`.
- 
-### 12.2 Protección de Claves API
- 
-```bash
-ls -la /home/pi/aira-chia-iot/.env
-# -rw------- 1 pi pi 312 May 23 2026 .env
+
+**AIRA** significa **Asistente Inteligente de Recomendación Ambiental**. Es el módulo de inteligencia artificial del sistema y su función es convertir las lecturas ambientales del nodo IoT en recomendaciones accionables para autoridades locales o responsables de monitoreo.
+
+AIRA no se ejecuta en el navegador ni en GitHub Pages. Se ejecuta exclusivamente en la **Raspberry Pi**, dentro del backend del Gateway, para proteger la clave privada de Gemini API y evitar exponer credenciales sensibles en el frontend.
+
+El módulo utiliza **Gemini API** mediante la librería oficial `google-genai`. Las recomendaciones se generan con base en:
+
+- Material particulado: `PM1`, `PM2.5`, `PM10`.
+- Gas estimado: `NH3`.
+- Variables meteorológicas: temperatura, humedad y presión.
+- Estado ambiental: `Normal`, `Precaucion` o `Peligro`.
+- Causa identificada por el sistema.
+- Contexto geográfico: zona periurbana de Chía, Cundinamarca.
+
+AIRA no se invoca en cada lectura MQTT, ya que la ESP32 publica datos aproximadamente cada 2 segundos. Para controlar el consumo de tokens y evitar llamadas innecesarias, el sistema usa dos mecanismos de activación:
+
+1. **Activación automática:** solo cuando el estado ambiental es `Peligro`.
+2. **Activación manual:** cuando el usuario solicita una recomendación desde el dashboard global.
+
+---
+
+### 12.2 Ubicación del Módulo en la Arquitectura
+
+AIRA se ejecuta como parte del proceso del Gateway en la Raspberry Pi. El flujo general es:
+
+```text
+ESP32 → MQTT local → Raspberry Pi → gateway_local.py → Gemini API → Supabase → GitHub Pages
 ```
- 
-El `.gitignore` excluye `.env`, `*.db`, `*.db-wal` y `.venv/` del repositorio.
- 
-### 12.3 Código del Módulo — `gateway_ai.py`
- 
-El módulo implementa las siguientes funciones y mecanismos de control de costos:
- 
-**Constantes de Cooldown y Backoff:**
- 
+
+Cuando se genera una recomendación, esta se almacena en Supabase, en la tabla `ai_recommendations`. Posteriormente, el dashboard global de GitHub Pages consulta esa tabla y muestra la última recomendación disponible.
+
+La clave de Gemini se almacena en el archivo `.env` de la Raspberry Pi:
+
+```bash
+/home/admin/iot-gateway/.env
+```
+
+Ejemplo de variable:
+
+```env
+GEMINI_API_KEY=tu_api_key_de_gemini
+```
+
+Este archivo no debe subirse al repositorio. Debe estar excluido mediante `.gitignore`.
+
+---
+
+### 12.3 Protección de Claves API
+
+Las claves privadas del sistema se almacenan únicamente en la Raspberry Pi. El frontend de GitHub Pages solo usa claves públicas o de tipo `anon/publishable`, pero nunca debe contener claves secretas.
+
+Comando recomendado para proteger el archivo `.env`:
+
+```bash
+chmod 600 /home/admin/iot-gateway/.env
+```
+
+Verificación:
+
+```bash
+ls -la /home/admin/iot-gateway/.env
+```
+
+Salida esperada:
+
+```text
+-rw------- 1 admin admin ... .env
+```
+
+El archivo `.gitignore` debe excluir:
+
+```gitignore
+.env
+*.db
+*.db-wal
+*.db-shm
+venv/
+__pycache__/
+```
+
+---
+
+### 12.4 Configuración de Gemini en `gateway_local.py`
+
+El Gateway carga la API key desde `.env` e inicializa el cliente de Gemini usando la librería oficial `google-genai`.
+
 ```python
-#!/usr/bin/env python3
+from google import genai
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_MODEL = "gemini-2.5-flash"
+
+gemini_client = None
+
+if GEMINI_API_KEY:
+    try:
+        gemini_client = genai.Client(api_key=GEMINI_API_KEY)
+        print("AIRA configurada: SI")
+    except Exception as e:
+        gemini_client = None
+        print(f"Error configurando AIRA: {e}")
+else:
+    print("AIRA configurada: NO")
+```
+
+**Importancia:**  
+La API key nunca se envía al navegador. Toda comunicación con Gemini ocurre desde la Raspberry Pi, que actúa como backend seguro del sistema.
+
+---
+
+### 12.5 Control de Costos y Frecuencia de Uso
+
+AIRA incorpora límites de frecuencia para evitar consumo excesivo de tokens. Esto es importante porque el Gateway recibe lecturas de la ESP32 de forma continua.
+
+```python
+AI_DANGER_COOLDOWN_SECONDS = 600
+AI_MANUAL_COOLDOWN_SECONDS = 60
+
+last_danger_ai_time = 0
+last_manual_ai_time = 0
+```
+
+- `AI_DANGER_COOLDOWN_SECONDS = 600`: limita las recomendaciones automáticas ante peligro a una vez cada 10 minutos.
+- `AI_MANUAL_COOLDOWN_SECONDS = 60`: limita las solicitudes manuales desde el dashboard a una vez por minuto.
+
+De esta forma, AIRA no se activa permanentemente, sino únicamente cuando aporta valor operativo.
+
+---
+
+### 12.6 Prompt Contextual de AIRA
+
+El prompt enviado a Gemini contextualiza el escenario ambiental. AIRA debe responder como asistente ambiental para una zona periurbana de Chía, Cundinamarca, evitando inventar fuentes no observadas y generando recomendaciones concretas para autoridades locales.
+
+```python
+def build_ai_prompt(row, trigger_source):
+    return f"""
+Eres AIRA, el Asistente Inteligente de Recomendación Ambiental.
+
+Contexto:
+El sistema monitorea una zona periurbana de Chía, Cundinamarca, donde pueden coexistir
+tránsito vehicular, polvo suspendido, actividad residencial y actividad agropecuaria cercana.
+
+Tu tarea:
+Genera una recomendación breve, clara y accionable para autoridades locales o responsables
+de monitoreo ambiental.
+
+No inventes fuentes contaminantes no observadas.
+No afirmes que existe una emergencia sanitaria.
+No uses lenguaje alarmista.
+Prioriza acciones preventivas y verificables.
+
+Datos actuales:
+- PM1: {row.get("pm1")}
+- PM2.5: {row.get("pm25")}
+- PM10: {row.get("pm10")}
+- NH3 estimado: {row.get("nh3")}
+- Temperatura: {row.get("temperature")}
+- Humedad: {row.get("humidity")}
+- Presión: {row.get("pressure")}
+- Estado ambiental: {row.get("estado")}
+- Causa detectada: {row.get("causa")}
+- Fuente de activación: {trigger_source}
+
+Entrega:
+Una recomendación en español, máximo 90 palabras, con enfoque operativo.
 """
-gateway_ai.py — Módulo de Inteligencia Artificial AIRA
-Universidad de La Sabana · IoT Challenge #3 · 2026-1
-Modelo: gemini-2.5-flash-preview-09-2025
-"""
- 
-import os
-import time
-import json
-import requests
-from datetime import datetime, timezone
-from dotenv import load_dotenv
- 
-load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
- 
-# ── Configuración del modelo ────────────────────────────────────────────────
-GEMINI_API_KEY   = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL     = "gemini-2.5-flash-preview-09-2025"
-GEMINI_ENDPOINT  = (
-    f"https://generativelanguage.googleapis.com/v1beta/models/"
-    f"{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
-)
- 
-# ── Parámetros de control de costos ────────────────────────────────────────
-AI_DANGER_COOLDOWN_SECONDS = 600   # 10 min — cooldown automático ante estado Peligro
-AI_MANUAL_COOLDOWN_SECONDS = 60    # 1 min  — cooldown para consultas manuales del dashboard
-AI_MAX_RETRIES             = 5     # Reintentos máximos con backoff exponencial
-AI_BASE_DELAY_SECONDS      = 1     # Delay base para backoff: 1 s, 2 s, 4 s, 8 s, 16 s
- 
-# ── Estado interno de cooldowns ─────────────────────────────────────────────
-_last_auto_call_ts:   float = 0.0
-_last_manual_call_ts: float = 0.0
- 
-# ── Supabase (importación condicional) ──────────────────────────────────────
-try:
-    from supabase import create_client, Client as SupabaseClient
-    _sb_url = os.getenv("SUPABASE_URL", "")
-    _sb_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
-    supabase: SupabaseClient | None = (
-        create_client(_sb_url, _sb_key) if _sb_url and _sb_key else None
-    )
-except Exception:
-    supabase = None
- 
- 
-# ── System Prompt — Ingeniería de Prompt ────────────────────────────────────
-_SYSTEM_PROMPT = (
-    "Eres AIRA, asistente de gestión ambiental periurbana para Chía, Cundinamarca "
-    "(2562 m s.n.m.). Analiza datos de PM2.5, PM10, NH3, temperatura y humedad. "
-    "Emite SOLO una recomendación concisa (máximo 90 palabras) para autoridades locales "
-    "sobre mitigación urgente: restricción de quemas, alerta a granjas avícolas/porcinas, "
-    "reducción de tráfico pesado o evacuación preventiva. Sin saludos, sin repetir datos."
-)
- 
- 
-def _build_prompt(row: dict) -> str:
-    """Construye el prompt de usuario con contexto de telemetría y geográfico."""
-    return (
-        f"Datos actuales del nodo AIRA — Chía periurbano:\n"
-        f"  PM1={row.get('pm1', 'N/D')} µg/m³  |  PM2.5={row.get('pm25', 'N/D')} µg/m³  "
-        f"|  PM10={row.get('pm10', 'N/D')} µg/m³\n"
-        f"  NH3={row.get('nh3', 'N/D')} ppm  |  Temp={row.get('temperature', 'N/D')} °C  "
-        f"|  HR={row.get('humidity', 'N/D')} %  |  Presión={row.get('pressure', 'N/D')} hPa\n"
-        f"  Estado de alerta: {row.get('estado', 'Desconocido')} — Causa: {row.get('causa', 'N/D')}\n"
-        f"  Timestamp UTC: {row.get('timestamp_utc', 'N/D')}\n\n"
-        f"Genera la recomendación de mitigación."
-    )
- 
- 
-def _call_gemini_with_backoff(prompt: str) -> str | None:
-    """
-    Llama a la API Gemini con algoritmo de backoff exponencial.
-    Reintentos: hasta AI_MAX_RETRIES (5) intentos.
-    Delays: 1 s → 2 s → 4 s → 8 s → 16 s (2^intento segundos).
-    Retorna el texto de la recomendación o None si todos los intentos fallan.
-    """
-    headers  = {"Content-Type": "application/json"}
-    payload  = {
-        "system_instruction": {"parts": [{"text": _SYSTEM_PROMPT}]},
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "maxOutputTokens": 300,
-            "temperature":     0.4,
-            "topP":            0.9,
-        },
-    }
- 
-    for attempt in range(AI_MAX_RETRIES):
-        try:
-            response = requests.post(
-                GEMINI_ENDPOINT,
-                headers=headers,
-                data=json.dumps(payload),
-                timeout=30,
-            )
-            if response.status_code == 200:
-                data = response.json()
-                text = (
-                    data.get("candidates", [{}])[0]
-                    .get("content", {})
-                    .get("parts", [{}])[0]
-                    .get("text", "")
-                    .strip()
-                )
-                if text:
-                    return text
-                print(f"[AIRA] Respuesta vacía en intento {attempt + 1}.")
-            else:
-                print(
-                    f"[AIRA] HTTP {response.status_code} en intento {attempt + 1}: "
-                    f"{response.text[:200]}"
-                )
-        except requests.exceptions.Timeout:
-            print(f"[AIRA] Timeout en intento {attempt + 1}.")
-        except requests.exceptions.ConnectionError as ce:
-            print(f"[AIRA] Error de conexión en intento {attempt + 1}: {ce}")
-        except Exception as exc:
-            print(f"[AIRA] Error inesperado en intento {attempt + 1}: {exc}")
- 
-        # Backoff exponencial: 1 s, 2 s, 4 s, 8 s, 16 s
-        if attempt < AI_MAX_RETRIES - 1:
-            delay = AI_BASE_DELAY_SECONDS * (2 ** attempt)
-            print(f"[AIRA] Reintentando en {delay} s...")
-            time.sleep(delay)
- 
-    print(f"[AIRA] Todos los {AI_MAX_RETRIES} intentos fallaron.")
-    return None
- 
- 
-def _save_recommendation_supabase(recommendation: str, action_required: bool) -> bool:
-    """Persiste la recomendación generada en la tabla ai_recommendations de Supabase."""
+```
+
+**Importancia:**  
+La calidad de la respuesta de AIRA depende del contexto entregado. Por eso el prompt incluye el escenario, los valores actuales, la causa detectada y restricciones explícitas para evitar respuestas exageradas o poco sustentadas.
+
+---
+
+### 12.7 Generación de Recomendaciones con Gemini
+
+La función de generación verifica que Gemini esté configurado, construye el prompt y solicita la recomendación al modelo.
+
+```python
+def generate_ai_recommendation(row, trigger_source):
+    if gemini_client is None:
+        print("AIRA no configurada. No se generará recomendación.")
+        return None
+
+    try:
+        prompt = build_ai_prompt(row, trigger_source)
+
+        response = gemini_client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=prompt
+        )
+
+        recommendation = response.text.strip()
+
+        if not recommendation:
+            print("AIRA generó una respuesta vacía.")
+            return None
+
+        return recommendation
+
+    except Exception as e:
+        print(f"Error generando recomendación AIRA: {e}")
+        return None
+```
+
+---
+
+### 12.8 Persistencia de Recomendaciones en Supabase
+
+Las recomendaciones generadas por AIRA se almacenan en la tabla `ai_recommendations`.
+
+```python
+def save_ai_recommendation(row, recommendation, trigger_source):
     if supabase is None:
         return False
+
     try:
-        supabase.table("ai_recommendations").insert({
-            "generated_at":    datetime.now(timezone.utc).isoformat(),
-            "recommendation":  recommendation,
-            "confidence":      "high",
-            "action_required": action_required,
-        }).execute()
+        payload = {
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "recommendation": recommendation,
+            "trigger_source": trigger_source,
+            "estado": row.get("estado"),
+            "causa": row.get("causa"),
+            "pm25": row.get("pm25"),
+            "pm10": row.get("pm10"),
+            "nh3": row.get("nh3")
+        }
+
+        supabase.table("ai_recommendations").insert(payload).execute()
         return True
+
     except Exception as e:
-        print(f"[AIRA] Error al guardar recomendación en Supabase: {e}")
+        print(f"Error guardando recomendación AIRA en Supabase: {e}")
         return False
- 
- 
-def process_aira_logic(row: dict, manual: bool = False) -> bool:
-    """
-    Punto de entrada del módulo AIRA.
- 
-    Parámetros:
-        row    : Diccionario con los valores de telemetría del mensaje MQTT actual.
-        manual : True si la llamada proviene de una consulta manual del dashboard.
- 
-    Flujo:
-        1. Verificar que el estado sea 'Peligro' (automático) o que sea manual.
-        2. Evaluar el cooldown correspondiente (automático: 600 s / manual: 60 s).
-        3. Construir el prompt con contexto de Chía periurbano.
-        4. Llamar a Gemini con backoff exponencial (hasta 5 intentos).
-        5. Persistir la recomendación en Supabase.
-        6. Actualizar el timestamp del último llamado exitoso.
- 
-    Retorna:
-        True si se generó y guardó una recomendación exitosamente, False en otro caso.
-    """
-    global _last_auto_call_ts, _last_manual_call_ts
- 
-    estado = str(row.get("estado", "")).lower()
- 
-    # ── Verificación de elegibilidad ────────────────────────────────────────
-    if not manual and "peligro" not in estado:
-        # Sólo se activa automáticamente ante estado Peligro
+```
+
+Tabla recomendada en Supabase:
+
+```sql
+CREATE TABLE IF NOT EXISTS public.ai_recommendations (
+  id BIGSERIAL PRIMARY KEY,
+  generated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  recommendation TEXT NOT NULL,
+  trigger_source TEXT,
+  estado TEXT,
+  causa TEXT,
+  pm25 NUMERIC,
+  pm10 NUMERIC,
+  nh3 NUMERIC
+);
+```
+
+Política de lectura para el dashboard:
+
+```sql
+ALTER TABLE public.ai_recommendations ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "ai_recommendations_select_anon"
+ON public.ai_recommendations
+FOR SELECT
+TO anon
+USING (true);
+```
+
+---
+
+### 12.9 Activación Automática ante Estado Peligro
+
+AIRA se activa automáticamente solo cuando el sistema detecta estado `Peligro`. Si el estado es `Normal` o `Precaucion`, no se llama a Gemini.
+
+```python
+def should_generate_danger_ai(row):
+    global last_danger_ai_time
+
+    estado = str(row.get("estado") or "").lower()
+
+    if "peligro" not in estado:
         return False
- 
-    now_ts = time.time()
- 
-    if manual:
-        elapsed = now_ts - _last_manual_call_ts
-        if elapsed < AI_MANUAL_COOLDOWN_SECONDS:
-            remaining = int(AI_MANUAL_COOLDOWN_SECONDS - elapsed)
-            print(f"[AIRA] Cooldown manual activo — {remaining} s restantes.")
-            return False
-    else:
-        elapsed = now_ts - _last_auto_call_ts
-        if elapsed < AI_DANGER_COOLDOWN_SECONDS:
-            remaining = int(AI_DANGER_COOLDOWN_SECONDS - elapsed)
-            print(f"[AIRA] Cooldown automático activo — {remaining} s restantes.")
-            return False
- 
-    # ── Generar recomendación ────────────────────────────────────────────────
-    print(f"[AIRA] Invocando Gemini ({GEMINI_MODEL}) — Estado: {row.get('estado')}")
-    prompt         = _build_prompt(row)
-    recommendation = _call_gemini_with_backoff(prompt)
- 
-    if not recommendation:
+
+    now = time.time()
+
+    if now - last_danger_ai_time < AI_DANGER_COOLDOWN_SECONDS:
+        remaining = int(AI_DANGER_COOLDOWN_SECONDS - (now - last_danger_ai_time))
+        print(f"AIRA cooldown automático activo. Faltan {remaining} s.")
         return False
- 
-    print(f"[AIRA] Recomendación generada ({len(recommendation.split())} palabras).")
- 
-    # ── Persistencia y actualización de timestamps ──────────────────────────
-    action_required = "peligro" in estado
-    _save_recommendation_supabase(recommendation, action_required)
- 
-    if manual:
-        _last_manual_call_ts = time.time()
-    else:
-        _last_auto_call_ts = time.time()
- 
+
+    last_danger_ai_time = now
     return True
 ```
- 
-### 12.4 Diagrama del Pipeline AIRA
- 
+
+Flujo automático:
+
+```python
+def process_ai_logic(row):
+    if not should_generate_danger_ai(row):
+        return False
+
+    recommendation = generate_ai_recommendation(row, trigger_source="auto_danger")
+
+    if recommendation is None:
+        return False
+
+    return save_ai_recommendation(row, recommendation, trigger_source="auto_danger")
+```
+
+---
+
+### 12.10 Activación Manual desde el Dashboard Global
+
+El dashboard global permite que el usuario solicite una recomendación manual. Para no exponer la clave de Gemini en el navegador, el frontend no llama directamente a Gemini. En su lugar, inserta una solicitud en Supabase.
+
+Tabla recomendada:
+
+```sql
+CREATE TABLE IF NOT EXISTS public.ai_requests (
+  id BIGSERIAL PRIMARY KEY,
+  request_type TEXT NOT NULL DEFAULT 'manual',
+  status TEXT NOT NULL DEFAULT 'pending',
+  source TEXT DEFAULT 'dashboard',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  processed_at TIMESTAMPTZ,
+  error TEXT
+);
+```
+
+Política para permitir solicitudes desde el dashboard:
+
+```sql
+ALTER TABLE public.ai_requests ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "ai_requests_insert_anon"
+ON public.ai_requests
+FOR INSERT
+TO anon
+WITH CHECK (
+  request_type = 'manual'
+  AND status = 'pending'
+);
+```
+
+El dashboard inserta una solicitud pendiente:
+
+```javascript
+await supabase.from("ai_requests").insert({
+  request_type: "manual",
+  status: "pending",
+  source: "dashboard"
+});
+```
+
+La Raspberry consulta solicitudes pendientes, genera la recomendación y luego marca la solicitud como `processed`.
+
+```python
+def process_pending_ai_request(latest_row):
+    global last_manual_ai_time
+
+    if supabase is None:
+        return False
+
+    now = time.time()
+
+    if now - last_manual_ai_time < AI_MANUAL_COOLDOWN_SECONDS:
+        return False
+
+    try:
+        response = (
+            supabase
+            .table("ai_requests")
+            .select("*")
+            .eq("status", "pending")
+            .order("created_at", desc=False)
+            .limit(1)
+            .execute()
+        )
+
+        if not response.data:
+            return False
+
+        request = response.data[0]
+
+        recommendation = generate_ai_recommendation(
+            latest_row,
+            trigger_source="manual_dashboard"
+        )
+
+        if recommendation is None:
+            supabase.table("ai_requests").update({
+                "status": "error",
+                "processed_at": datetime.now(timezone.utc).isoformat(),
+                "error": "No se pudo generar recomendación"
+            }).eq("id", request["id"]).execute()
+            return False
+
+        save_ai_recommendation(
+            latest_row,
+            recommendation,
+            trigger_source="manual_dashboard"
+        )
+
+        supabase.table("ai_requests").update({
+            "status": "processed",
+            "processed_at": datetime.now(timezone.utc).isoformat()
+        }).eq("id", request["id"]).execute()
+
+        last_manual_ai_time = now
+        return True
+
+    except Exception as e:
+        print(f"Error procesando solicitud manual AIRA: {e}")
+        return False
+```
+
+---
+
+### 12.11 Diagrama del Pipeline AIRA
+
 ```mermaid
 flowchart TD
-    A([Mensaje MQTT recibido]) --> B{Estado == Peligro?}
-    B -- No --> C([Fin — Sin acción AIRA])
-    B -- Sí --> D{Cooldown automático<br/>activo? 600 s}
-    D -- Sí --> E([Fin — Log cooldown])
-    D -- No --> F[Construir prompt<br/>con contexto Chía]
-    F --> G[POST Gemini API<br/>gemini-2.5-flash-preview-09-2025<br/>Backoff exponencial — hasta 5 intentos]
-    G --> H{¿Respuesta exitosa?}
-    H -- No --> I([Log error / Fin])
-    H -- Sí --> J[Extraer texto<br/>máx. 90 palabras]
-    J --> K[INSERT ai_recommendations<br/>en Supabase]
-    K --> L[Actualizar _last_auto_call_ts]
-    L --> M([Dashboard muestra recomendación])
- 
+    A["Mensaje MQTT recibido en Raspberry"] --> B["Normalizar lectura ambiental"]
+    B --> C["Guardar en SQLite"]
+    C --> D["Sincronizar lectura con Supabase"]
+    D --> E{"Estado == Peligro?"}
+
+    E -- "No" --> F["No activar AIRA automática"]
+    E -- "Sí" --> G{"Cooldown automático activo?"}
+    G -- "Sí" --> H["No llamar Gemini"]
+    G -- "No" --> I["Construir prompt contextual"]
+
+    I --> J["Llamar Gemini API desde Raspberry"]
+    J --> K{"¿Respuesta válida?"}
+    K -- "No" --> L["Registrar error en logs"]
+    K -- "Sí" --> M["Guardar recomendación en ai_recommendations"]
+    M --> N["Dashboard GitHub Pages muestra recomendación"]
+
+    O["Usuario solicita AIRA en dashboard"] --> P["INSERT en ai_requests"]
+    P --> Q["Raspberry procesa solicitud pendiente"]
+    Q --> R{"Cooldown manual activo?"}
+    R -- "Sí" --> S["Esperar nueva ventana de consulta"]
+    R -- "No" --> I
+
     style A fill:#2d6a4f,color:#fff
-    style G fill:#e9c46a,color:#000
-    style K fill:#2a9d8f,color:#fff
-    style M fill:#264653,color:#fff
-    style E fill:#e63946,color:#fff
+    style J fill:#e9c46a,color:#000
+    style M fill:#2a9d8f,color:#fff
+    style N fill:#264653,color:#fff
+    style O fill:#457b9d,color:#fff
 ```
- 
-**Evidencia de funcionamiento — Dashboard de GitHub Pages con AIRA:**
- 
-![Evidencia del Dashboard Avanzado de GitHub Pages con AIRA](WhatsApp%20Image%202026-05-24%20at%201.49.32%20PM.jpeg)
- 
-### 12.5 Lógica de Cooldown — Análisis Detallado
- 
-**Cooldown Automático (600 s — 10 min):** Se activa solo ante estado `"Peligro"`. Sin este mecanismo, la API Gemini recibiría una solicitud cada 2 segundos (frecuencia MQTT), agotando la cuota gratuita en minutos.
- 
-**Cooldown Manual (60 s — 1 min):** Se activa cuando el operador hace clic en "Consultar AIRA" desde el dashboard. El período más corto refleja la naturaleza interactiva de la consulta, pero evita abuso por peticiones rápidas repetidas.
- 
-**Backoff Exponencial (hasta 5 reintentos):** Ante fallos de conectividad a la API, el módulo reintenta con delays crecientes de $1\text{ s}$, $2\text{ s}$, $4\text{ s}$, $8\text{ s}$ y $16\text{ s}$ ($\text{delay} = 1 \cdot 2^{\text{intento}}$), protegiéndose contra errores transitorios de red sin bloquear indefinidamente el proceso del gateway.
- 
+
 ---
+
+### 12.12 Evidencia de Funcionamiento
+
+La evidencia esperada para validar AIRA incluye:
+
+- Registro nuevo en `ai_recommendations`.
+- Log de Raspberry indicando generación de recomendación.
+- Dashboard de GitHub Pages mostrando la recomendación.
+- Cooldown automático funcionando ante estados `Peligro` consecutivos.
+- Solicitud manual registrada en `ai_requests` y marcada como `processed`.
+
+Ejemplo de log esperado:
+
+```text
+AIRA configurada: SI
+AIRA cooldown automático activo. Faltan 542 s.
+Recomendación AIRA generada y guardada en Supabase.
+```
+
+---
+
+### 12.13 Consideraciones Técnicas
+
+AIRA está diseñada como un módulo de apoyo a la toma de decisiones, no como un sistema certificado de emergencia ambiental. Sus recomendaciones deben interpretarse como orientación preventiva basada en sensores de bajo costo.
+
+El sensor MQ135 se usa como indicador cualitativo de carga gaseosa, no como instrumento certificado de medición selectiva de `NH3`. Por esta razón, AIRA evita emitir diagnósticos absolutos y se limita a recomendar acciones verificables, como revisar el área, reducir fuentes probables, ventilar espacios o activar protocolos internos de observación.
+
+En producción, se recomienda:
+
+- Calibrar sensores contra instrumentos certificados.
+- Guardar versión del prompt usado en cada recomendación.
+- Registrar errores de Gemini en una tabla de auditoría.
+- Agregar límites diarios de uso de API.
+- Incluir revisión humana antes de emitir decisiones críticas.
  
 ## 13. Demonización con systemd
  
@@ -1270,7 +1619,7 @@ Los prompts completos enviados a las herramientas de IA están externalizados en
  
 ### Anexo A — Video Demostrativo
  
-> **Video de validación del prototipo AIRA:** `[Enlace al video en Teams — pendiente de carga]`
+> **Video de validación del prototipo AIRA:** `[[Enlace al video en Teams](https://drive.google.com/file/d/1XNZS4fAONfbN_SeJ5ZadpEEYg7jFd0Me/view?usp=drive_link)]`
  
 El video incluye la demostración del flujo completo (ESP32 → Mosquitto → Raspberry Pi → SQLite → Ubidots → GitHub Pages → AIRA), evidencia de alarmas in-situ (LED RGB + buzzer), alarma de voz en el navegador y consulta al módulo AIRA con respuesta de Gemini. Todos los integrantes aparecen con cámara encendida.
  
