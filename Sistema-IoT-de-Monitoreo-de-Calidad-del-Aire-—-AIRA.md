@@ -1629,7 +1629,9 @@ El video incluye la demostración del flujo completo (ESP32 → Mosquitto → Ra
  
 ### Anexo C — Actas de Reunión del Equipo
  
-Las tres actas de reunión del equipo se encuentran adjuntas en la entrega de Teams y disponibles en el repositorio en `docs/actas/`.
+**Acta de reunión #1:** [Acta de reunión #1](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/actas/ACTA%20_1_RETO3_OT%2014-05-2026.pdf)
+**Acta de reunión #2:** [Acta de reunión #2](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/actas/ACTA%20_2-_RETO3_OT%2019-05-2026.pdf)
+**Acta de reunión #3:** [Acta de reunión #3](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/actas/ACTA%20_3_RETO3_OT%2019-05-2026%20(Recuperado).pdf)
  
 ---
  
