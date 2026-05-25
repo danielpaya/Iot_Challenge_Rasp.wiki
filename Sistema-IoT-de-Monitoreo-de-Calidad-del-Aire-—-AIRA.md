@@ -941,10 +941,6 @@ setInterval(async () => {
  
 > **Nota:** Chrome requiere interacción previa del usuario antes de sintetizar voz (política de autoplay). El dashboard muestra un botón "Activar alarmas de voz" en el primer acceso para cumplir esta restricción.
  
-**Evidencia de funcionamiento — Inserción y Persistencia Remota en Supabase:**
- 
-![Evidencia de Inserción y Persistencia Remota en Supabase](WhatsApp%20Image%202026-05-24%20at%201.48.55%20PM%20(1).jpeg)
- 
 ---
  
 ## 12. Módulo de Inteligencia Artificial — AIRA
@@ -1621,14 +1617,15 @@ Los prompts completos enviados a las herramientas de IA están externalizados en
  
 ### Anexo A — Video Demostrativo
  
-> **Video de validación del prototipo AIRA:** `[[Enlace al video en Teams](https://drive.google.com/file/d/1XNZS4fAONfbN_SeJ5ZadpEEYg7jFd0Me/view?usp=drive_link)]`
+**Video de validación del prototipo AIRA:** [Enlace al video en Teams](https://drive.google.com/file/d/1XNZS4fAONfbN_SeJ5ZadpEEYg7jFd0Me/view?usp=drive_link)
  
 El video incluye la demostración del flujo completo (ESP32 → Mosquitto → Raspberry Pi → SQLite → Ubidots → GitHub Pages → AIRA), evidencia de alarmas in-situ (LED RGB + buzzer), alarma de voz en el navegador y consulta al módulo AIRA con respuesta de Gemini. Todos los integrantes aparecen con cámara encendida.
  
 ### Anexo B — Enlace al Repositorio
  
-> **Repositorio GitHub:** `https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Sistema-IoT-de-Monitoreo-de-Calidad-del-Aire-%E2%80%94-AIRA`
-> **Dashboard GitHub Pages:** `https://danielpaya.github.io/Iot_Challenge_Rasp/`
+**Repositorio GitHub:** [Repositorio GitHub](https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Sistema-IoT-de-Monitoreo-de-Calidad-del-Aire-%E2%80%94-AIRA)
+
+**Dashboard GitHub Pages:** [Dashboard GitHub Pages](https://danielpaya.github.io/Iot_Challenge_Rasp/)
  
 ### Anexo C — Actas de Reunión del Equipo
  
