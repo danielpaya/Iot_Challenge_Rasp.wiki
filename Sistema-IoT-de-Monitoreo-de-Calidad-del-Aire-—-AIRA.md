@@ -1604,7 +1604,7 @@ Los prompts completos enviados a las herramientas de IA están externalizados en
  
 - **[Ver Prompt de Generación de la Wiki](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/prompt_wiki.txt)**
 - **[Ver Prompt de Desarrollo del Dashboard](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/Dashboard_prompt.txt)**
-- **[Ver Prompt del Módulo AIRA (gateway_ai.py)](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/aira_module_prompt_prompt.txt)**
+- **[Ver Prompt del Módulo AIRA](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/docs/ai_prompts/aira_module_prompt_prompt.txt)**
 ### 18.3 Validación de las Respuestas de IA
  
 - **Código:** Cada fragmento generado fue ejecutado en el hardware real (ESP32 + Raspberry Pi) y verificado contra los criterios de la Matriz de Pruebas (Sección 16.2).
