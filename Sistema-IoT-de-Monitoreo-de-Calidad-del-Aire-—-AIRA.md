@@ -1623,14 +1623,17 @@ El video incluye la demostración del flujo completo (ESP32 → Mosquitto → Ra
  
 ### Anexo B — Enlace al Repositorio
  
-**Repositorio GitHub:** [Repositorio GitHub](https://github.com/danielpaya/Iot_Challenge_Rasp/wiki/Sistema-IoT-de-Monitoreo-de-Calidad-del-Aire-%E2%80%94-AIRA)
+**Prueba.ino:** [Prueba.ino](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/esp/prueba.ino)      
+**gateway_local.py:** [gateway_local.py](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/raspberry/gateway_local.py)      
+**iot-gateway.service:** [iot-gateway.service](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/raspberry/iot-gateway.service)     
+
 
 **Dashboard GitHub Pages:** [Dashboard GitHub Pages](https://danielpaya.github.io/Iot_Challenge_Rasp/)
  
 ### Anexo C — Actas de Reunión del Equipo
  
-**Acta de reunión #1:** [Acta de reunión #1](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/actas/ACTA%20_1_RETO3_OT%2014-05-2026.pdf)
-**Acta de reunión #2:** [Acta de reunión #2](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/actas/ACTA%20_2-_RETO3_OT%2019-05-2026.pdf)
+**Acta de reunión #1:** [Acta de reunión #1](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/actas/ACTA%20_1_RETO3_OT%2014-05-2026.pdf)      
+**Acta de reunión #2:** [Acta de reunión #2](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/actas/ACTA%20_2-_RETO3_OT%2019-05-2026.pdf)     
 **Acta de reunión #3:** [Acta de reunión #3](https://github.com/danielpaya/Iot_Challenge_Rasp/blob/main/actas/ACTA%20_3_RETO3_OT%2019-05-2026%20(Recuperado).pdf)
  
 ---
