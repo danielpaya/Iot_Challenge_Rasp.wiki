@@ -221,6 +221,8 @@ graph TD
     style AIRA fill:#e9c46a,color:#000
     style SUPABASE_CMD fill:#f4a261,color:#000
     style VOZ fill:#8338ec,color:#fff
+
+```
 ---
  
 ## 6. Diseño de Hardware
